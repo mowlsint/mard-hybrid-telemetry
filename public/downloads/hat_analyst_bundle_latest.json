@@ -1,6 +1,6 @@
 {
   "schema": "mard-hat-analyst-download-bundle-v1",
-  "generated_at": "2026-11-30T00:45:34.692Z",
+  "generated_at": "2026-11-30T06:43:41.052Z",
   "scoring_version": "0.2.0",
   "data_quality": {
     "state": "valid",
@@ -11,31 +11,31 @@
   },
   "created_for": "analyst re-use; no secrets; no raw Auth-Key material",
   "score": {
-    "hat_score": 65,
-    "level": "high",
+    "hat_score": 59,
+    "level": "watch",
     "interpretation": {
-      "percentage": 65,
-      "label": "high",
-      "color": "deep orange",
-      "css": "high",
-      "meaning": "high contextual pressure",
+      "percentage": 59,
+      "label": "watch",
+      "color": "orange",
+      "css": "watch",
+      "meaning": "watch-level contextual pressure",
       "scale": "0-100 contextual pressure; not probability"
     },
     "trend": "stable",
     "confidence": "low",
     "baseline": {
       "status": "active",
-      "points": 47,
+      "points": 48,
       "minimum_days": 14,
-      "mean_hat_score": 57.7,
-      "delta_from_mean": 7.3
+      "mean_hat_score": 57.9,
+      "delta_from_mean": 1.1
     },
     "score_parts": {
       "kev_recent_7d": 100,
       "kev_recent_30d": 100,
       "kev_epss_mean": 11,
-      "threatfox_ioc_current": 65,
-      "threatfox_botnet_c2_36h": 47
+      "threatfox_ioc_current": 38,
+      "threatfox_botnet_c2_36h": 48
     },
     "context_parts": {
       "epss_hot_global": 100,
@@ -51,31 +51,31 @@
     "finding": "reported malware infrastructure indicators; no social-bot or attribution finding",
     "basis": {
       "threshold_percentile": 75,
-      "ioc_current_percentile": 89,
-      "botnet_c2_current_percentile": 38,
+      "ioc_current_percentile": 38,
+      "botnet_c2_current_percentile": 48,
       "ioc_36h_percentile": 85,
-      "botnet_c2_36h_percentile": 47,
-      "ioc_36h_count": 3349,
-      "botnet_c2_36h_count": 794,
+      "botnet_c2_36h_percentile": 48,
+      "ioc_36h_count": 3372,
+      "botnet_c2_36h_count": 818,
       "percentile_baselines": {
         "current_ioc_percentile": {
           "source": "valid_local_daily_history",
-          "days": 47,
+          "days": 48,
           "window_hours": 24
         },
         "current_botnet_c2_percentile": {
           "source": "valid_local_daily_history",
-          "days": 47,
+          "days": 48,
           "window_hours": 24
         },
         "trailing_36h_ioc_percentile": {
           "source": "valid_local_daily_history",
-          "days": 47,
+          "days": 48,
           "window_hours": 36
         },
         "trailing_36h_botnet_c2_percentile": {
           "source": "valid_local_daily_history",
-          "days": 47,
+          "days": 48,
           "window_hours": 36
         }
       }
@@ -93,7 +93,7 @@
     "schema": "mard-hat-obscuration-context-v1",
     "level": "low",
     "signals": [
-      "794 botnet/C2-like indicators in the current 36h window",
+      "818 botnet/C2-like indicators in the current 36h window",
       "partial/degraded source access: threatfox_optional, gdelt_fimi, euvsdisinfo_case_watch, disarm_aligned_taxonomy"
     ],
     "explanation": "This is not proof that botnets or narratives are intentionally hiding maritime events. It marks conditions compatible with information fog or obscuration: elevated botnet/C2 proxy telemetry can support access, spam, amplification or disruption infrastructure, while broad narrative volume can bury or blur maritime/security signals. Source rate-limits or partial fetches can add analytical blind spots.",
@@ -127,92 +127,93 @@
       "weighted_article_count": 0,
       "rejected_samples": [
         {
-          "title": "Субмарина РФ із Цирконами аналітик пояснив загрозу для країн НАТО",
-          "domain": "24tv.ua",
+          "title": "Baltik se zatvara prema Rusiji , jezivo upozorenje Moskve",
+          "domain": "blic.rs",
+          "reason": "missing_required_maritime_threat_region_combination",
+          "matched": {
+            "maritime": [],
+            "threat_fimi": [],
+            "region": [],
+            "global_spillover": []
+          }
+        },
+        {
+          "title": "Борис Пісторіус : хто це і що сказав про Балтику",
+          "domain": "uapress.info",
+          "reason": "missing_required_maritime_threat_region_combination",
+          "matched": {
+            "maritime": [],
+            "threat_fimi": [],
+            "region": [],
+            "global_spillover": []
+          }
+        },
+        {
+          "title": "Россия обозначила пределы допустимого на Балтике Стёре и Стубб ищут диалога с Путиным ( Steigan blogger , Норвегия )",
+          "domain": "inosmi.ru",
           "reason": "missing_required_maritime_threat_region_combination",
           "matched": {
             "maritime": [],
             "threat_fimi": [
-              "нато"
+              "россия"
+            ],
+            "region": [
+              "норвегия"
+            ],
+            "global_spillover": []
+          }
+        },
+        {
+          "title": "海丝盛典文艺汇演献上视听盛宴",
+          "domain": "news.fznews.com.cn",
+          "reason": "missing_required_maritime_threat_region_combination",
+          "matched": {
+            "maritime": [],
+            "threat_fimi": [],
+            "region": [],
+            "global_spillover": []
+          }
+        },
+        {
+          "title": "В Бундестаге призвали не ограничивать Украину в ударах по РФ",
+          "domain": "korrespondent.net",
+          "reason": "missing_required_maritime_threat_region_combination",
+          "matched": {
+            "maritime": [],
+            "threat_fimi": [
+              "ukraine"
             ],
             "region": [],
             "global_spillover": []
           }
         },
         {
-          "title": "« Провоцирование конфликта »: у границ России начались военные учения НАТО Lapland Steel 26",
-          "domain": "news.mail.ru",
+          "title": "Російський корвет Меркурій майже напевно знищено в Лівії , - ЗМІ",
+          "domain": "kontrakty.ua",
+          "reason": "missing_required_maritime_threat_region_combination",
+          "matched": {
+            "maritime": [],
+            "threat_fimi": [],
+            "region": [],
+            "global_spillover": []
+          }
+        },
+        {
+          "title": "У Бундестазі закликали не обмежувати Україну в ударах по РФ",
+          "domain": "ua.korrespondent.net",
           "reason": "missing_required_maritime_threat_region_combination",
           "matched": {
             "maritime": [],
             "threat_fimi": [
-              "нато"
+              "ukraine"
             ],
             "region": [],
             "global_spillover": []
           }
         },
         {
-          "title": "Ukraine - Krieg im Liveticker : +++ 21 : 44 Bürgermeister : Russischer Geheimdienst bot 250 Dollar für provokante Graffiti an Warschauer Denkmälern +++",
-          "domain": "n-tv.de",
-          "reason": "missing_required_maritime_threat_region_combination",
-          "matched": {
-            "maritime": [],
-            "threat_fimi": [
-              "ukraine",
-              "russischer"
-            ],
-            "region": [],
-            "global_spillover": []
-          }
-        },
-        {
-          "title": "New power station will increase dependence on volatile gas",
-          "domain": "barryanddistrictnews.co.uk",
-          "reason": "noise_domain",
-          "matched": {
-            "maritime": [],
-            "threat_fimi": [],
-            "region": [],
-            "global_spillover": []
-          }
-        },
-        {
-          "title": "Ukrainischer Botschafter : Keine Angriffe in deutschen Gewässern",
-          "domain": "finanznachrichten.de",
-          "reason": "missing_required_maritime_threat_region_combination",
-          "matched": {
-            "maritime": [],
-            "threat_fimi": [],
-            "region": [],
-            "global_spillover": []
-          }
-        },
-        {
-          "title": "Историк Матвеев назвал одно из самых страшных злодеяний нацистов",
-          "domain": "news.mail.ru",
-          "reason": "missing_required_maritime_threat_region_combination",
-          "matched": {
-            "maritime": [],
-            "threat_fimi": [],
-            "region": [],
-            "global_spillover": []
-          }
-        },
-        {
-          "title": "Терентьева отреагировала мемом с Буруновым на потерю 4 - го места на Кубке мира",
-          "domain": "news.mail.ru",
-          "reason": "missing_required_maritime_threat_region_combination",
-          "matched": {
-            "maritime": [],
-            "threat_fimi": [],
-            "region": [],
-            "global_spillover": []
-          }
-        },
-        {
-          "title": "Не забуваймо про війну на морі . росія має обмежені можливості розширити ескалацію на морі у відповідь на атаки України – Філліпс О Брайен",
-          "domain": "ipress.ua",
+          "title": "Самое восточное село России находится ближе к США , чем к Москве : как живут люди в Уэлене на краю Евразии",
+          "domain": "24smi.org",
           "reason": "missing_required_maritime_threat_region_combination",
           "matched": {
             "maritime": [],
@@ -256,44 +257,44 @@
   },
   "threatfox_summary": {
     "enabled": true,
-    "ioc_count_1d": 2569,
-    "ioc_count_7d": 18133,
-    "botnet_c2_count_1d": 519,
-    "botnet_c2_count_7d": 10668,
+    "ioc_count_1d": 1502,
+    "ioc_count_7d": 17943,
+    "botnet_c2_count_1d": 548,
+    "botnet_c2_count_7d": 10786,
     "threat_types_1d": [
       {
         "name": "payload",
-        "count": 1884
+        "count": 780
       },
       {
         "name": "botnet_cc",
-        "count": 515
+        "count": 543
       },
       {
         "name": "payload_delivery",
-        "count": 170
+        "count": 179
       }
     ],
     "malware_families_1d": [
       {
         "name": "Unknown malware",
-        "count": 1565
+        "count": 484
       },
       {
         "name": "Unknown Stealer",
-        "count": 339
+        "count": 349
       },
       {
         "name": "Mirai",
-        "count": 102
-      },
-      {
-        "name": "Coinminer",
-        "count": 54
+        "count": 87
       },
       {
         "name": "ClearFake",
-        "count": 52
+        "count": 59
+      },
+      {
+        "name": "Coinminer",
+        "count": 53
       },
       {
         "name": "SalatStealer",
@@ -301,41 +302,41 @@
       },
       {
         "name": "Vidar",
-        "count": 36
+        "count": 35
       },
       {
-        "name": "Quasar RAT",
-        "count": 30
-      },
-      {
-        "name": "AMOS",
+        "name": "IClickFix",
         "count": 28
       },
       {
-        "name": "AsyncRAT",
-        "count": 23
+        "name": "Quasar RAT",
+        "count": 28
+      },
+      {
+        "name": "AMOS",
+        "count": 25
       }
     ],
     "botnet_families_7d": [
       {
         "name": "Unknown malware",
-        "count": 9056
-      },
-      {
-        "name": "Vidar",
-        "count": 272
+        "count": 9166
       },
       {
         "name": "Cobalt Strike",
-        "count": 250
+        "count": 254
+      },
+      {
+        "name": "Vidar",
+        "count": 242
       },
       {
         "name": "WARDENStealer",
-        "count": 124
+        "count": 125
       },
       {
         "name": "VShell",
-        "count": 113
+        "count": 115
       },
       {
         "name": "PureRAT",
@@ -343,19 +344,19 @@
       },
       {
         "name": "XWorm",
-        "count": 83
+        "count": 90
       },
       {
         "name": "AsyncRAT",
-        "count": 82
+        "count": 83
       },
       {
         "name": "Jackskid",
-        "count": 72
+        "count": 81
       },
       {
         "name": "Sliver",
-        "count": 62
+        "count": 67
       }
     ],
     "historical": {
@@ -367,31 +368,31 @@
       "days_with_iocs": 0,
       "bot_activity_hours": 36,
       "time_filter_valid": true,
-      "current_36h_ioc_count": 3349,
-      "current_36h_botnet_c2_count": 794,
-      "current_ioc_percentile": 89,
-      "current_botnet_c2_percentile": 38,
+      "current_36h_ioc_count": 3372,
+      "current_36h_botnet_c2_count": 818,
+      "current_ioc_percentile": 38,
+      "current_botnet_c2_percentile": 48,
       "trailing_36h_ioc_percentile": 85,
-      "trailing_36h_botnet_c2_percentile": 47,
+      "trailing_36h_botnet_c2_percentile": 48,
       "percentile_baselines": {
         "current_ioc_percentile": {
           "source": "valid_local_daily_history",
-          "days": 47,
+          "days": 48,
           "window_hours": 24
         },
         "current_botnet_c2_percentile": {
           "source": "valid_local_daily_history",
-          "days": 47,
+          "days": 48,
           "window_hours": 24
         },
         "trailing_36h_ioc_percentile": {
           "source": "valid_local_daily_history",
-          "days": 47,
+          "days": 48,
           "window_hours": 36
         },
         "trailing_36h_botnet_c2_percentile": {
           "source": "valid_local_daily_history",
-          "days": 47,
+          "days": 48,
           "window_hours": 36
         }
       }
@@ -526,14 +527,14 @@
       "source": "threatfox_optional",
       "status": "partial",
       "recent_api_status": "ok",
-      "count": 2569,
-      "count_7d": 18133,
-      "botnet_cc_count": 10668,
+      "count": 1502,
+      "count_7d": 17943,
+      "botnet_cc_count": 10786,
       "historical_export_status": "error",
       "historical_export_count": 0,
       "historical_export_format": null,
-      "hash_1d": "e4bf2964144327442d860fa06560e1884bef02c4769103ceb3f9edad4f2ec641",
-      "hash_7d": "fd43db251844072477acb69c45556090d66af8c46af0c0b47632f7e813993a03",
+      "hash_1d": "e0a2bfac03b4e3f8ef23f44d444f708b1a08aabf93e4f6dd7e55574b4dc2a5b7",
+      "hash_7d": "b13d3695e668ec504e134bbc2bc9fe74a80fceae96f69db7d544094448e32d59",
       "export_hash": null,
       "export_error": "json:threatfox_full_json_export: HTTP 403 | json:threatfox_full_json_export: HTTP 403 | csv:threatfox_full_csv_export: HTTP 403 | csv:threatfox_full_csv_export: HTTP 403"
     },
@@ -563,8 +564,8 @@
       "failed_queries": 2,
       "method": "gdelt_domain_restricted_artlist",
       "errors": [
-        "euvsdisinfo_case_watch_1: missing ArticleList articles array",
-        "euvsdisinfo_case_watch_2: HTTP 429"
+        "euvsdisinfo_case_watch_1: HTTP 429",
+        "euvsdisinfo_case_watch_2: missing ArticleList articles array"
       ]
     },
     {
@@ -582,8 +583,8 @@
     "42 CISA KEV additions in the last 30 days",
     "250 EPSS entries above the configured hot percentile query window (context only)",
     "Mean EPSS of recent KEV items: 0.113",
-    "2569 ThreatFox IOCs in the last 1 day",
-    "10668 ThreatFox botnet/C2-like indicators in the last 7 days",
+    "1502 ThreatFox IOCs in the last 1 day",
+    "10786 ThreatFox botnet/C2-like indicators in the last 7 days",
     "ThreatFox historical approximation not fully active; conservative fallback scoring is capped and BAB/BWB should be read cautiously",
     "Bot state: BIL — C2 indicators below threshold",
     "Maritime narrative alert: not assessable (not_assessable)",
@@ -597,6 +598,6 @@
     "no_proof_by_itself": true
   },
   "evidence_cards": [
-    "evidence_cards/20261130T004534_open_source_exploit_ioc_botstate_pressure.json"
+    "evidence_cards/20261130T064341_open_source_exploit_ioc_botstate_pressure.json"
   ]
 }
