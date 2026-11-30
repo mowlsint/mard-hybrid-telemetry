@@ -9,7 +9,7 @@
     "source": "first_epss_top",
     "status": "ok",
     "count": 250,
-    "hash": "da5e93105d8876e15bb7137a644287a70db6ebfff38f3a032750853fd8995e6c"
+    "hash": "68cb61baaadbd3bbe446490d430218921a8f6605a79b0d2e29e64f75568ca590"
   },
   {
     "source": "first_epss_kev_enrichment",
@@ -21,33 +21,32 @@
     "source": "threatfox_optional",
     "status": "partial",
     "recent_api_status": "ok",
-    "count": 1361,
-    "count_7d": 18127,
-    "botnet_cc_count": 11029,
+    "count": 1565,
+    "count_7d": 18236,
+    "botnet_cc_count": 11076,
     "historical_export_status": "error",
     "historical_export_count": 0,
     "historical_export_format": null,
-    "hash_1d": "150139c1ee67ec160c89bf1968f9c0af8cc2edadf3a052cb69971310f0b4ed8e",
-    "hash_7d": "8d4c7581f1a9f1665bbe23a3e6b9de5f80e4082d48a0b5d80f513789e99be11f",
+    "hash_1d": "2f5dad64cc8b02ca01a56077c917e5d97c94477db716d86478f0e49d18a1a6c5",
+    "hash_7d": "45d248dbdf22e6656c2c3e5cbf37a228992d3acf06c37d0d3c3b755faa31f39c",
     "export_hash": null,
     "export_error": "json:threatfox_full_json_export: HTTP 403 | json:threatfox_full_json_export: HTTP 403 | csv:threatfox_full_csv_export: HTTP 403 | csv:threatfox_full_csv_export: HTTP 403"
   },
   {
     "source": "gdelt_fimi",
-    "status": "error",
-    "count": 0,
-    "raw_count": 0,
-    "core_count": 0,
+    "status": "partial",
+    "count": 1,
+    "raw_count": 75,
+    "core_count": 1,
     "global_spillover_count": 0,
-    "rejected_count": 0,
-    "weighted_count": 0,
+    "rejected_count": 74,
+    "weighted_count": 1,
     "queries": 3,
-    "ok_queries": 0,
-    "failed_queries": 3,
+    "ok_queries": 1,
+    "failed_queries": 2,
     "errors": [
-      "gdelt_fimi_1: HTTP 429",
-      "gdelt_fimi_2: request failed (TypeError)",
-      "gdelt_fimi_3: request failed (TypeError)"
+      "gdelt_fimi_2: HTTP 429",
+      "gdelt_fimi_3: HTTP 429"
     ]
   },
   {
@@ -59,7 +58,7 @@
     "failed_queries": 2,
     "method": "gdelt_domain_restricted_artlist",
     "errors": [
-      "euvsdisinfo_case_watch_1: request failed (TypeError)",
+      "euvsdisinfo_case_watch_1: HTTP 429",
       "euvsdisinfo_case_watch_2: request failed (TypeError)"
     ]
   },
@@ -70,6 +69,6 @@
     "independent_evidence": false,
     "count": 0,
     "method": "local_topic_keyword_mapping; no falsehood or TTP finding",
-    "applied_to_articles": 0
+    "applied_to_articles": 1
   }
 ]

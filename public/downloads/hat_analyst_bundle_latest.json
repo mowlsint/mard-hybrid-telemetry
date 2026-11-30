@@ -1,6 +1,6 @@
 {
   "schema": "mard-hat-analyst-download-bundle-v1",
-  "generated_at": "2026-11-30T12:29:14.363Z",
+  "generated_at": "2026-11-30T18:27:15.564Z",
   "scoring_version": "0.2.0",
   "data_quality": {
     "state": "valid",
@@ -11,14 +11,14 @@
   },
   "created_for": "analyst re-use; no secrets; no raw Auth-Key material",
   "score": {
-    "hat_score": 58,
-    "level": "watch",
+    "hat_score": 64,
+    "level": "high",
     "interpretation": {
-      "percentage": 58,
-      "label": "watch",
-      "color": "orange",
-      "css": "watch",
-      "meaning": "watch-level contextual pressure",
+      "percentage": 64,
+      "label": "high",
+      "color": "deep orange",
+      "css": "high",
+      "meaning": "high contextual pressure",
       "scale": "0-100 contextual pressure; not probability"
     },
     "trend": "stable",
@@ -28,35 +28,35 @@
       "points": 48,
       "minimum_days": 14,
       "mean_hat_score": 57.8,
-      "delta_from_mean": 0.2
+      "delta_from_mean": 6.2
     },
     "score_parts": {
       "kev_recent_7d": 100,
       "kev_recent_30d": 100,
       "kev_epss_mean": 11,
-      "threatfox_ioc_current": 15,
+      "threatfox_ioc_current": 46,
       "threatfox_botnet_c2_36h": 65
     },
     "context_parts": {
       "epss_hot_global": 100,
-      "source_coverage": 58.333333333333336
+      "source_coverage": 66.66666666666666
     }
   },
   "bot_activity_state": {
     "schema": "mard-hat-c2-state-v2",
-    "primary_code": "BIL",
-    "primary_number": 0,
-    "primary_label": "C2 indicators below threshold",
+    "primary_code": "BAB",
+    "primary_number": 2,
+    "primary_label": "Current C2 indicator pressure elevated",
     "confidence": "low",
     "finding": "reported malware infrastructure indicators; no social-bot or attribution finding",
     "basis": {
       "threshold_percentile": 75,
-      "ioc_current_percentile": 15,
-      "botnet_c2_current_percentile": 73,
-      "ioc_36h_percentile": 83,
+      "ioc_current_percentile": 46,
+      "botnet_c2_current_percentile": 77,
+      "ioc_36h_percentile": 46,
       "botnet_c2_36h_percentile": 65,
-      "ioc_36h_count": 3326,
-      "botnet_c2_36h_count": 1074,
+      "ioc_36h_count": 2543,
+      "botnet_c2_36h_count": 1058,
       "percentile_baselines": {
         "current_ioc_percentile": {
           "source": "valid_local_daily_history",
@@ -91,9 +91,11 @@
   },
   "obscuration_context": {
     "schema": "mard-hat-obscuration-context-v1",
-    "level": "low",
+    "level": "watch",
     "signals": [
-      "1074 botnet/C2-like indicators in the current 36h window",
+      "current bot/IOC proxy telemetry is elevated (BAB)",
+      "1058 botnet/C2-like indicators in the current 36h window",
+      "1 score-relevant Core MARD-Eu maritime/FIMI articles",
       "partial/degraded source access: threatfox_optional, gdelt_fimi, euvsdisinfo_case_watch, disarm_aligned_taxonomy"
     ],
     "explanation": "This is not proof that botnets or narratives are intentionally hiding maritime events. It marks conditions compatible with information fog or obscuration: elevated botnet/C2 proxy telemetry can support access, spam, amplification or disruption infrastructure, while broad narrative volume can bury or blur maritime/security signals. Source rate-limits or partial fetches can add analytical blind spots.",
@@ -102,16 +104,16 @@
   "maritime_fimi": {
     "score": null,
     "data_quality": {
-      "state": "unavailable",
+      "state": "partial",
       "score_valid": false,
-      "successful_queries": 0,
+      "successful_queries": 1,
       "expected_queries": 5,
-      "coverage_ratio": 0,
+      "coverage_ratio": 0.2,
       "sources": {
-        "gdelt_fimi": "error",
+        "gdelt_fimi": "partial",
         "euvsdisinfo_case_watch": "error"
       },
-      "sample_limited": false
+      "sample_limited": true
     },
     "last_successful": null,
     "confidence": "low",
@@ -119,30 +121,188 @@
     "maritime_filter": {
       "schema": "mard-hat-maritime-filter-v1",
       "rule": "score only if headline or URL path contains a maritime anchor and a threat/FIMI anchor; Core MARD-Eu also requires a North/Baltic/Northern Europe anchor; Global Maritime Spillover is retained but down-weighted.",
-      "raw_unique_articles": 0,
-      "accepted_articles": 0,
-      "core_mard_eu_articles": 0,
+      "raw_unique_articles": 75,
+      "accepted_articles": 1,
+      "core_mard_eu_articles": 1,
       "global_maritime_spillover_articles": 0,
-      "rejected_as_noise_or_broad_context": 0,
-      "weighted_article_count": 0,
-      "rejected_samples": []
+      "rejected_as_noise_or_broad_context": 74,
+      "weighted_article_count": 1,
+      "rejected_samples": [
+        {
+          "title": "Seidenschwänze auf Supermarkt - Parkplatz : Ansturm auf Vögel",
+          "domain": "hna.de",
+          "reason": "missing_required_maritime_threat_region_combination",
+          "matched": {
+            "maritime": [],
+            "threat_fimi": [],
+            "region": [],
+            "global_spillover": []
+          }
+        },
+        {
+          "title": "Seidenschwänze auf Supermarkt - Parkplatz : Ansturm auf Vögel",
+          "domain": "az-online.de",
+          "reason": "missing_required_maritime_threat_region_combination",
+          "matched": {
+            "maritime": [],
+            "threat_fimi": [],
+            "region": [],
+            "global_spillover": []
+          }
+        },
+        {
+          "title": "Удар по российскому флоту у берегов Ливии – Зеленский прокомментировал",
+          "domain": "24tv.ua",
+          "reason": "missing_required_maritime_threat_region_combination",
+          "matched": {
+            "maritime": [],
+            "threat_fimi": [],
+            "region": [],
+            "global_spillover": []
+          }
+        },
+        {
+          "title": "Baltik se zatvara prema Rusiji , jezivo upozorenje Moskve",
+          "domain": "blic.rs",
+          "reason": "missing_required_maritime_threat_region_combination",
+          "matched": {
+            "maritime": [],
+            "threat_fimi": [],
+            "region": [],
+            "global_spillover": []
+          }
+        },
+        {
+          "title": "Борис Пісторіус : хто це і що сказав про Балтику",
+          "domain": "uapress.info",
+          "reason": "missing_required_maritime_threat_region_combination",
+          "matched": {
+            "maritime": [],
+            "threat_fimi": [],
+            "region": [],
+            "global_spillover": []
+          }
+        },
+        {
+          "title": "Россия обозначила пределы допустимого на Балтике Стёре и Стубб ищут диалога с Путиным ( Steigan blogger , Норвегия )",
+          "domain": "inosmi.ru",
+          "reason": "missing_required_maritime_threat_region_combination",
+          "matched": {
+            "maritime": [],
+            "threat_fimi": [
+              "россия"
+            ],
+            "region": [
+              "норвегия"
+            ],
+            "global_spillover": []
+          }
+        },
+        {
+          "title": "海丝盛典文艺汇演献上视听盛宴",
+          "domain": "news.fznews.com.cn",
+          "reason": "missing_required_maritime_threat_region_combination",
+          "matched": {
+            "maritime": [],
+            "threat_fimi": [],
+            "region": [],
+            "global_spillover": []
+          }
+        },
+        {
+          "title": "В Бундестаге призвали не ограничивать Украину в ударах по РФ",
+          "domain": "korrespondent.net",
+          "reason": "missing_required_maritime_threat_region_combination",
+          "matched": {
+            "maritime": [],
+            "threat_fimi": [
+              "ukraine"
+            ],
+            "region": [],
+            "global_spillover": []
+          }
+        }
+      ]
     },
     "gdelt_summary": {
       "timespan": "36h",
       "query_count": 3,
-      "article_count": 0,
+      "article_count": 75,
       "unique_articles_raw": null,
       "unique_articles": null,
-      "observed_articles": 0,
-      "sample_limited": false,
-      "core_mard_eu_articles": 0,
+      "observed_articles": 75,
+      "sample_limited": true,
+      "core_mard_eu_articles": 1,
       "global_maritime_spillover_articles": 0,
-      "rejected_articles": 0,
+      "rejected_articles": 74,
       "weighted_articles": null,
       "historical_percentile": null,
-      "top_domains": [],
-      "sample": [],
-      "articles": []
+      "top_domains": [
+        {
+          "name": "mignews.com",
+          "count": 1
+        }
+      ],
+      "sample": [
+        {
+          "title": "Украина не будет атаковать российские корабли в водах Германии",
+          "url": "https://mignews.com/news/politic/ukraina-ne-budet-atakovat-rossijskie-korabli-v-vodah-germanii.html",
+          "domain": "mignews.com",
+          "language": "Russian",
+          "source_country": null,
+          "seen_date": "20261130T113000Z",
+          "query": "(\"Baltic Sea\" OR \"North Sea\" OR \"undersea cable\" OR \"submarine cable\" OR \"Nord Stream\" OR Balticconnector) (sabotage OR attack OR Russia OR NATO OR Ukraine OR \"false flag\" OR piracy)",
+          "maritime_relevance": {
+            "accepted": true,
+            "classification_basis": "headline_and_url_path_only",
+            "classification": "core_mard_eu",
+            "weight": 1,
+            "reason": "maritime+threat+regional_anchor",
+            "matched": {
+              "maritime": [
+                "корабли"
+              ],
+              "threat_fimi": [
+                "российские"
+              ],
+              "region": [
+                "германии"
+              ],
+              "global_spillover": []
+            }
+          }
+        }
+      ],
+      "articles": [
+        {
+          "title": "Украина не будет атаковать российские корабли в водах Германии",
+          "url": "https://mignews.com/news/politic/ukraina-ne-budet-atakovat-rossijskie-korabli-v-vodah-germanii.html",
+          "domain": "mignews.com",
+          "language": "Russian",
+          "source_country": null,
+          "seen_date": "20261130T113000Z",
+          "query": "(\"Baltic Sea\" OR \"North Sea\" OR \"undersea cable\" OR \"submarine cable\" OR \"Nord Stream\" OR Balticconnector) (sabotage OR attack OR Russia OR NATO OR Ukraine OR \"false flag\" OR piracy)",
+          "maritime_relevance": {
+            "accepted": true,
+            "classification_basis": "headline_and_url_path_only",
+            "classification": "core_mard_eu",
+            "weight": 1,
+            "reason": "maritime+threat+regional_anchor",
+            "matched": {
+              "maritime": [
+                "корабли"
+              ],
+              "threat_fimi": [
+                "российские"
+              ],
+              "region": [
+                "германии"
+              ],
+              "global_spillover": []
+            }
+          }
+        }
+      ]
     },
     "euvsdisinfo_summary": {
       "timespan": "90d",
@@ -160,55 +320,51 @@
   },
   "threatfox_summary": {
     "enabled": true,
-    "ioc_count_1d": 1361,
-    "ioc_count_7d": 18127,
-    "botnet_c2_count_1d": 734,
-    "botnet_c2_count_7d": 11029,
+    "ioc_count_1d": 1565,
+    "ioc_count_7d": 18236,
+    "botnet_c2_count_1d": 798,
+    "botnet_c2_count_7d": 11076,
     "threat_types_1d": [
       {
         "name": "botnet_cc",
-        "count": 730
-      },
-      {
-        "name": "payload",
-        "count": 480
+        "count": 794
       },
       {
         "name": "payload_delivery",
-        "count": 151
+        "count": 391
+      },
+      {
+        "name": "payload",
+        "count": 380
       }
     ],
     "malware_families_1d": [
       {
         "name": "Unknown malware",
-        "count": 592
+        "count": 652
       },
       {
-        "name": "Vidar",
-        "count": 77
+        "name": "IClickFix",
+        "count": 215
       },
       {
         "name": "Mirai",
-        "count": 73
+        "count": 75
+      },
+      {
+        "name": "Vidar",
+        "count": 69
       },
       {
         "name": "ClearFake",
-        "count": 59
-      },
-      {
-        "name": "Coinminer",
-        "count": 53
+        "count": 66
       },
       {
         "name": "Unknown Stealer",
-        "count": 40
+        "count": 49
       },
       {
-        "name": "SalatStealer",
-        "count": 39
-      },
-      {
-        "name": "Quasar RAT",
+        "name": "StrelaStealer",
         "count": 27
       },
       {
@@ -216,30 +372,34 @@
         "count": 24
       },
       {
-        "name": "IClickFix",
+        "name": "AMOS",
         "count": 23
+      },
+      {
+        "name": "Raven Stealer",
+        "count": 21
       }
     ],
     "botnet_families_7d": [
       {
         "name": "Unknown malware",
-        "count": 9381
+        "count": 9429
       },
       {
         "name": "Vidar",
-        "count": 279
+        "count": 276
       },
       {
         "name": "Cobalt Strike",
-        "count": 260
+        "count": 253
       },
       {
         "name": "WARDENStealer",
-        "count": 126
+        "count": 123
       },
       {
         "name": "VShell",
-        "count": 116
+        "count": 117
       },
       {
         "name": "PureRAT",
@@ -247,7 +407,7 @@
       },
       {
         "name": "Jackskid",
-        "count": 85
+        "count": 86
       },
       {
         "name": "AsyncRAT",
@@ -259,7 +419,7 @@
       },
       {
         "name": "Unknown Stealer",
-        "count": 55
+        "count": 56
       }
     ],
     "historical": {
@@ -271,11 +431,11 @@
       "days_with_iocs": 0,
       "bot_activity_hours": 36,
       "time_filter_valid": true,
-      "current_36h_ioc_count": 3326,
-      "current_36h_botnet_c2_count": 1074,
-      "current_ioc_percentile": 15,
-      "current_botnet_c2_percentile": 73,
-      "trailing_36h_ioc_percentile": 83,
+      "current_36h_ioc_count": 2543,
+      "current_36h_botnet_c2_count": 1058,
+      "current_ioc_percentile": 46,
+      "current_botnet_c2_percentile": 77,
+      "trailing_36h_ioc_percentile": 46,
       "trailing_36h_botnet_c2_percentile": 65,
       "percentile_baselines": {
         "current_ioc_percentile": {
@@ -305,7 +465,7 @@
     "total_kev": 1808,
     "recent_7d": 16,
     "recent_30d": 42,
-    "epss_mean_recent_kev": 0.113,
+    "epss_mean_recent_kev": 0.1139,
     "epss_enriched_count": 40,
     "epss_enrichment_coverage": 0.9523809523809523,
     "top_recent_kev_by_epss": [
@@ -418,7 +578,7 @@
       "source": "first_epss_top",
       "status": "ok",
       "count": 250,
-      "hash": "da5e93105d8876e15bb7137a644287a70db6ebfff38f3a032750853fd8995e6c"
+      "hash": "68cb61baaadbd3bbe446490d430218921a8f6605a79b0d2e29e64f75568ca590"
     },
     {
       "source": "first_epss_kev_enrichment",
@@ -430,33 +590,32 @@
       "source": "threatfox_optional",
       "status": "partial",
       "recent_api_status": "ok",
-      "count": 1361,
-      "count_7d": 18127,
-      "botnet_cc_count": 11029,
+      "count": 1565,
+      "count_7d": 18236,
+      "botnet_cc_count": 11076,
       "historical_export_status": "error",
       "historical_export_count": 0,
       "historical_export_format": null,
-      "hash_1d": "150139c1ee67ec160c89bf1968f9c0af8cc2edadf3a052cb69971310f0b4ed8e",
-      "hash_7d": "8d4c7581f1a9f1665bbe23a3e6b9de5f80e4082d48a0b5d80f513789e99be11f",
+      "hash_1d": "2f5dad64cc8b02ca01a56077c917e5d97c94477db716d86478f0e49d18a1a6c5",
+      "hash_7d": "45d248dbdf22e6656c2c3e5cbf37a228992d3acf06c37d0d3c3b755faa31f39c",
       "export_hash": null,
       "export_error": "json:threatfox_full_json_export: HTTP 403 | json:threatfox_full_json_export: HTTP 403 | csv:threatfox_full_csv_export: HTTP 403 | csv:threatfox_full_csv_export: HTTP 403"
     },
     {
       "source": "gdelt_fimi",
-      "status": "error",
-      "count": 0,
-      "raw_count": 0,
-      "core_count": 0,
+      "status": "partial",
+      "count": 1,
+      "raw_count": 75,
+      "core_count": 1,
       "global_spillover_count": 0,
-      "rejected_count": 0,
-      "weighted_count": 0,
+      "rejected_count": 74,
+      "weighted_count": 1,
       "queries": 3,
-      "ok_queries": 0,
-      "failed_queries": 3,
+      "ok_queries": 1,
+      "failed_queries": 2,
       "errors": [
-        "gdelt_fimi_1: HTTP 429",
-        "gdelt_fimi_2: request failed (TypeError)",
-        "gdelt_fimi_3: request failed (TypeError)"
+        "gdelt_fimi_2: HTTP 429",
+        "gdelt_fimi_3: HTTP 429"
       ]
     },
     {
@@ -468,7 +627,7 @@
       "failed_queries": 2,
       "method": "gdelt_domain_restricted_artlist",
       "errors": [
-        "euvsdisinfo_case_watch_1: request failed (TypeError)",
+        "euvsdisinfo_case_watch_1: HTTP 429",
         "euvsdisinfo_case_watch_2: request failed (TypeError)"
       ]
     },
@@ -479,20 +638,23 @@
       "independent_evidence": false,
       "count": 0,
       "method": "local_topic_keyword_mapping; no falsehood or TTP finding",
-      "applied_to_articles": 0
+      "applied_to_articles": 1
     }
   ],
   "drivers": [
     "16 CISA KEV additions in the last 7 days",
     "42 CISA KEV additions in the last 30 days",
     "250 EPSS entries above the configured hot percentile query window (context only)",
-    "Mean EPSS of recent KEV items: 0.113",
-    "1361 ThreatFox IOCs in the last 1 day",
-    "11029 ThreatFox botnet/C2-like indicators in the last 7 days",
+    "Mean EPSS of recent KEV items: 0.1139",
+    "1565 ThreatFox IOCs in the last 1 day",
+    "11076 ThreatFox botnet/C2-like indicators in the last 7 days",
     "ThreatFox historical approximation not fully active; conservative fallback scoring is capped and BAB/BWB should be read cautiously",
-    "Bot state: BIL — C2 indicators below threshold",
+    "Bot state: BAB — Current C2 indicator pressure elevated",
     "Maritime narrative alert: not assessable (not_assessable)",
-    "FIMI-lite sources degraded or rate-limited; no corroborating source signal detected in this run"
+    "Maritime narrative pressure: not assessable (low confidence)",
+    "GDELT maritime/FIMI watch: 0 score-relevant articles in 36h after local maritime filtering",
+    "Maritime filter: 1 Core MARD-Eu, 0 Global Maritime Spillover, 74 rejected as broad/noisy context",
+    "EUvsDisinfo case watch: 0 maritime/FIMI candidate items in 90d"
   ],
   "assessment": {
     "label": "open-source cyber/exploit, IOC, bot-state and FIMI-lite telemetry",
@@ -502,6 +664,6 @@
     "no_proof_by_itself": true
   },
   "evidence_cards": [
-    "evidence_cards/20261130T122914_open_source_exploit_ioc_botstate_pressure.json"
+    "evidence_cards/20261130T182715_open_source_exploit_ioc_botstate_pressure.json"
   ]
 }
