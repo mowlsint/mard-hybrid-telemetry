@@ -21,31 +21,30 @@
     "source": "threatfox_optional",
     "status": "partial",
     "recent_api_status": "ok",
-    "count": 2014,
-    "count_7d": 13763,
-    "botnet_cc_count": 6459,
+    "count": 2293,
+    "count_7d": 14111,
+    "botnet_cc_count": 6509,
     "historical_export_status": "error",
     "historical_export_count": 0,
     "historical_export_format": null,
-    "hash_1d": "fe47af6687bd1e16fb5ef4b756d6ea1f9d390a30289b0e4502d75a637baa1c9a",
-    "hash_7d": "25ec7047f08aa5d6279d62f02d4296bc8aa919106bf5688d4b2a86a33b2a3b95",
+    "hash_1d": "5f5689b834261879eb44c9bba6d2b74d25fc37e89405ba3febd34eef05d72f50",
+    "hash_7d": "83373eaa955bf1b6bfff0e93849a5d8089d273be58f06915f7c93e1a8ee41c12",
     "export_hash": null,
     "export_error": "json:threatfox_full_json_export: HTTP 403 | json:threatfox_full_json_export: HTTP 403 | csv:threatfox_full_csv_export: HTTP 403 | csv:threatfox_full_csv_export: HTTP 403"
   },
   {
     "source": "gdelt_fimi",
     "status": "partial",
-    "count": 4,
-    "raw_count": 61,
+    "count": 5,
+    "raw_count": 125,
     "core_count": 0,
-    "global_spillover_count": 4,
-    "rejected_count": 57,
-    "weighted_count": 1.6,
+    "global_spillover_count": 5,
+    "rejected_count": 120,
+    "weighted_count": 2,
     "queries": 3,
-    "ok_queries": 1,
-    "failed_queries": 2,
+    "ok_queries": 2,
+    "failed_queries": 1,
     "errors": [
-      "gdelt_fimi_1: HTTP 429",
       "gdelt_fimi_3: HTTP 429"
     ]
   },
@@ -58,8 +57,8 @@
     "failed_queries": 2,
     "method": "gdelt_domain_restricted_artlist",
     "errors": [
-      "euvsdisinfo_case_watch_1: request failed (TypeError)",
-      "euvsdisinfo_case_watch_2: missing ArticleList articles array"
+      "euvsdisinfo_case_watch_1: missing ArticleList articles array",
+      "euvsdisinfo_case_watch_2: HTTP 429"
     ]
   },
   {
@@ -69,6 +68,6 @@
     "independent_evidence": false,
     "count": 1,
     "method": "local_topic_keyword_mapping; no falsehood or TTP finding",
-    "applied_to_articles": 4
+    "applied_to_articles": 5
   }
 ]
