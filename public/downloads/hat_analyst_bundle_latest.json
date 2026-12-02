@@ -1,6 +1,6 @@
 {
   "schema": "mard-hat-analyst-download-bundle-v1",
-  "generated_at": "2026-12-02T06:42:29.357Z",
+  "generated_at": "2026-12-02T12:37:21.509Z",
   "scoring_version": "0.2.0",
   "data_quality": {
     "state": "valid",
@@ -51,12 +51,12 @@
     "finding": "reported malware infrastructure indicators; no social-bot or attribution finding",
     "basis": {
       "threshold_percentile": 75,
-      "ioc_current_percentile": 70,
-      "botnet_c2_current_percentile": 78,
-      "ioc_36h_percentile": 64,
-      "botnet_c2_36h_percentile": 82,
-      "ioc_36h_count": 3022,
-      "botnet_c2_36h_count": 1471,
+      "ioc_current_percentile": 90,
+      "botnet_c2_current_percentile": 84,
+      "ioc_36h_percentile": 80,
+      "botnet_c2_36h_percentile": 84,
+      "ioc_36h_count": 3288,
+      "botnet_c2_36h_count": 1696,
       "percentile_baselines": {
         "current_ioc_percentile": {
           "source": "valid_local_daily_history",
@@ -94,7 +94,8 @@
     "level": "low",
     "signals": [
       "current bot/IOC proxy telemetry is elevated (BAB)",
-      "1471 botnet/C2-like indicators in the current 36h window",
+      "1696 botnet/C2-like indicators in the current 36h window",
+      "1 Global Maritime Spillover articles retained with lower weight",
       "partial/degraded source access: threatfox_optional, gdelt_fimi, euvsdisinfo_case_watch, disarm_aligned_taxonomy"
     ],
     "explanation": "This is not proof that botnets or narratives are intentionally hiding maritime events. It marks conditions compatible with information fog or obscuration: elevated botnet/C2 proxy telemetry can support access, spam, amplification or disruption infrastructure, while broad narrative volume can bury or blur maritime/security signals. Source rate-limits or partial fetches can add analytical blind spots.",
@@ -105,9 +106,9 @@
     "data_quality": {
       "state": "partial",
       "score_valid": false,
-      "successful_queries": 2,
+      "successful_queries": 1,
       "expected_queries": 5,
-      "coverage_ratio": 0.4,
+      "coverage_ratio": 0.2,
       "sources": {
         "gdelt_fimi": "partial",
         "euvsdisinfo_case_watch": "error"
@@ -120,16 +121,27 @@
     "maritime_filter": {
       "schema": "mard-hat-maritime-filter-v1",
       "rule": "score only if headline or URL path contains a maritime anchor and a threat/FIMI anchor; Core MARD-Eu also requires a North/Baltic/Northern Europe anchor; Global Maritime Spillover is retained but down-weighted.",
-      "raw_unique_articles": 132,
-      "accepted_articles": 0,
+      "raw_unique_articles": 75,
+      "accepted_articles": 1,
       "core_mard_eu_articles": 0,
-      "global_maritime_spillover_articles": 0,
-      "rejected_as_noise_or_broad_context": 132,
-      "weighted_article_count": 0,
+      "global_maritime_spillover_articles": 1,
+      "rejected_as_noise_or_broad_context": 74,
+      "weighted_article_count": 0.4,
       "rejected_samples": [
         {
-          "title": "Ukraine - Krieg im Liveticker : +++ 05 : 46 Nato - Außenminister beraten über Ukraine - Hilfe +++",
-          "domain": "n-tv.de",
+          "title": "【 扶搖會客室 】 習近平打出朝鮮牌 ！ 金正恩卻另有算盤 ？ | 巴菲特",
+          "domain": "ntdtv.com",
+          "reason": "missing_required_maritime_threat_region_combination",
+          "matched": {
+            "maritime": [],
+            "threat_fimi": [],
+            "region": [],
+            "global_spillover": []
+          }
+        },
+        {
+          "title": "Rubio heads to NATO amid growing frustration over US handling of Ukraine war",
+          "domain": "tribune.com.pk",
           "reason": "missing_required_maritime_threat_region_combination",
           "matched": {
             "maritime": [],
@@ -142,21 +154,37 @@
           }
         },
         {
-          "title": "Direkt – Kriget i Ukraina – Polen : Avvärjt ryskt spaningsplan över Östersjön",
-          "domain": "dn.se",
+          "title": "Europe Fight Against Russia Shadow Oil Fleet – Chennaionline",
+          "domain": "chennaionline.com",
           "reason": "missing_required_maritime_threat_region_combination",
           "matched": {
-            "maritime": [],
-            "threat_fimi": [],
-            "region": [
-              "polen"
+            "maritime": [
+              "fleet"
             ],
+            "threat_fimi": [
+              "russia"
+            ],
+            "region": [],
             "global_spillover": []
           }
         },
         {
-          "title": "第三次世界大战正在逼近 ？《 纽约时报 》 警告 ： 全球冲突加速交织 危险信号不容忽视 _ 汇市观察 _ 外汇 _ 中金在线",
-          "domain": "forex.cnfol.com",
+          "title": "Спецназ ЕС впервые досмотрел танкер теневого флота РФ в Аравийском море",
+          "domain": "dialog.ua",
+          "reason": "missing_required_maritime_threat_region_combination",
+          "matched": {
+            "maritime": [
+              "tanker",
+              "танкер"
+            ],
+            "threat_fimi": [],
+            "region": [],
+            "global_spillover": []
+          }
+        },
+        {
+          "title": "Iraqi Security Forces Announce Continued Crackdown on Oil Smuggling",
+          "domain": "english.aawsat.com",
           "reason": "missing_required_maritime_threat_region_combination",
           "matched": {
             "maritime": [],
@@ -166,21 +194,8 @@
           }
         },
         {
-          "title": "Один чемодан и пакет . Ирина воспользовалась последним шансом и ушла из НАТО в Россию ( Seznam zprávy , Чехия )",
-          "domain": "inosmi.ru",
-          "reason": "missing_required_maritime_threat_region_combination",
-          "matched": {
-            "maritime": [],
-            "threat_fimi": [
-              "нато"
-            ],
-            "region": [],
-            "global_spillover": []
-          }
-        },
-        {
-          "title": "Polonya : Rusyanın saldırması halinde ilk destek veren ülke olacağız",
-          "domain": "yeniasya.com.tr",
+          "title": "4 Pengeroyok Reza Bandung Kembali Ditangkap , 1 Masih Buron",
+          "domain": "merdeka.com",
           "reason": "missing_required_maritime_threat_region_combination",
           "matched": {
             "maritime": [],
@@ -190,45 +205,23 @@
           }
         },
         {
-          "title": "Украинская логистика трещит по швам ( Steigan blogger , Норвегия )",
-          "domain": "inosmi.ru",
+          "title": "İranda qış öncəsi enerji həyəcanı : Qaz çatışmazlığı 430 milyon kubmetrə çata bilər",
+          "domain": "az.trend.az",
           "reason": "missing_required_maritime_threat_region_combination",
           "matched": {
             "maritime": [],
             "threat_fimi": [],
-            "region": [
-              "норвегия"
-            ],
+            "region": [],
             "global_spillover": []
           }
         },
         {
-          "title": "Marschflugkörper in Polen : Nato sucht Antworten auf russische Angriffe",
-          "domain": "mz.de",
+          "title": "【 時事金掃描 】 楊蘭蘭酒駕案大反轉 黃仁勳國會聽證獻投名狀 | 英偉達 | 芯片 | AI",
+          "domain": "ntdtv.com",
           "reason": "missing_required_maritime_threat_region_combination",
           "matched": {
             "maritime": [],
-            "threat_fimi": [
-              "nato",
-              "russische"
-            ],
-            "region": [
-              "deutschland",
-              "polen"
-            ],
-            "global_spillover": []
-          }
-        },
-        {
-          "title": "Nato sucht Antworten auf russische Angriffe - Politik",
-          "domain": "rheinpfalz.de",
-          "reason": "missing_required_maritime_threat_region_combination",
-          "matched": {
-            "maritime": [],
-            "threat_fimi": [
-              "nato",
-              "russische"
-            ],
+            "threat_fimi": [],
             "region": [],
             "global_spillover": []
           }
@@ -238,19 +231,82 @@
     "gdelt_summary": {
       "timespan": "36h",
       "query_count": 3,
-      "article_count": 150,
+      "article_count": 75,
       "unique_articles_raw": null,
       "unique_articles": null,
-      "observed_articles": 132,
+      "observed_articles": 75,
       "sample_limited": true,
       "core_mard_eu_articles": 0,
-      "global_maritime_spillover_articles": 0,
-      "rejected_articles": 132,
+      "global_maritime_spillover_articles": 1,
+      "rejected_articles": 74,
       "weighted_articles": null,
       "historical_percentile": null,
-      "top_domains": [],
-      "sample": [],
-      "articles": []
+      "top_domains": [
+        {
+          "name": "algemeiner.com",
+          "count": 1
+        }
+      ],
+      "sample": [
+        {
+          "title": "Iran Will Soon Carry Out Plans to Counter US Blockade , Guard Navy Official Says",
+          "url": "https://www.algemeiner.com/2026/12/01/iran-soon-carry-out-plans-counter-us-blockade-guards-navy-official-says/",
+          "domain": "algemeiner.com",
+          "language": "English",
+          "source_country": "Israel",
+          "seen_date": "20261201T223000Z",
+          "query": "(\"Russian-linked ships\" OR \"shadow fleet\" OR tanker OR sanctions OR \"oil tanker\") (NATO OR EU OR piracy OR sabotage OR blockade OR inspection)",
+          "maritime_relevance": {
+            "accepted": true,
+            "classification_basis": "headline_and_url_path_only",
+            "classification": "global_maritime_spillover",
+            "weight": 0.4,
+            "reason": "maritime+threat+global_spillover_anchor",
+            "matched": {
+              "maritime": [
+                "navy"
+              ],
+              "threat_fimi": [
+                "blockade"
+              ],
+              "region": [],
+              "global_spillover": [
+                "iran"
+              ]
+            }
+          }
+        }
+      ],
+      "articles": [
+        {
+          "title": "Iran Will Soon Carry Out Plans to Counter US Blockade , Guard Navy Official Says",
+          "url": "https://www.algemeiner.com/2026/12/01/iran-soon-carry-out-plans-counter-us-blockade-guards-navy-official-says/",
+          "domain": "algemeiner.com",
+          "language": "English",
+          "source_country": "Israel",
+          "seen_date": "20261201T223000Z",
+          "query": "(\"Russian-linked ships\" OR \"shadow fleet\" OR tanker OR sanctions OR \"oil tanker\") (NATO OR EU OR piracy OR sabotage OR blockade OR inspection)",
+          "maritime_relevance": {
+            "accepted": true,
+            "classification_basis": "headline_and_url_path_only",
+            "classification": "global_maritime_spillover",
+            "weight": 0.4,
+            "reason": "maritime+threat+global_spillover_anchor",
+            "matched": {
+              "maritime": [
+                "navy"
+              ],
+              "threat_fimi": [
+                "blockade"
+              ],
+              "region": [],
+              "global_spillover": [
+                "iran"
+              ]
+            }
+          }
+        }
+      ]
     },
     "euvsdisinfo_summary": {
       "timespan": "90d",
@@ -262,76 +318,85 @@
     },
     "disarm_aligned": {
       "method": "local transparent keyword mapping; no official DISARM technique IDs claimed",
-      "tag_count": 0,
-      "tags": []
+      "tag_count": 1,
+      "tags": [
+        {
+          "id": "maritime_legal_topics",
+          "label": "Maritime law and sanctions topics",
+          "count": 1,
+          "matched_keywords": [
+            "blockade"
+          ]
+        }
+      ]
     }
   },
   "threatfox_summary": {
     "enabled": true,
-    "ioc_count_1d": 2164,
-    "ioc_count_7d": 14086,
-    "botnet_c2_count_1d": 884,
-    "botnet_c2_count_7d": 6449,
+    "ioc_count_1d": 2389,
+    "ioc_count_7d": 14212,
+    "botnet_c2_count_1d": 1022,
+    "botnet_c2_count_7d": 6482,
     "threat_types_1d": [
       {
         "name": "botnet_cc",
-        "count": 883
+        "count": 1020
       },
       {
         "name": "payload",
-        "count": 834
+        "count": 864
       },
       {
         "name": "payload_delivery",
-        "count": 447
+        "count": 505
       }
     ],
     "malware_families_1d": [
       {
         "name": "Unknown malware",
-        "count": 1012
+        "count": 1160
       },
       {
         "name": "IClickFix",
-        "count": 274
+        "count": 258
       },
       {
-        "name": "Mirai",
-        "count": 89
+        "name": "Unknown Stealer",
+        "count": 97
       },
       {
         "name": "stealler",
         "count": 81
       },
       {
-        "name": "Unknown Stealer",
+        "name": "Mirai",
         "count": 72
       },
       {
+        "name": "AMOS",
+        "count": 60
+      },
+      {
         "name": "Remcos",
-        "count": 66
+        "count": 56
       },
       {
         "name": "Vidar",
-        "count": 44
+        "count": 46
       },
       {
-        "name": "AdaptixC2",
-        "count": 43
+        "name": "VShell",
+        "count": 45
       },
       {
         "name": "ClearFake",
-        "count": 32
-      },
-      {
-        "name": "AMOS",
-        "count": 29
+        "count": 44
       }
     ],
     "botnet_families_7d": [
       {
         "name": "Unknown malware",
-        "count": 4668
+        "count": 4583
       },
       {
         "name": "Vidar",
@@ -339,35 +404,35 @@
       },
       {
         "name": "Cobalt Strike",
-        "count": 206
+        "count": 201
       },
       {
         "name": "WARDENStealer",
-        "count": 187
+        "count": 194
       },
       {
         "name": "Jackskid",
-        "count": 127
+        "count": 135
       },
       {
         "name": "VShell",
-        "count": 115
+        "count": 113
       },
       {
         "name": "Remcos",
-        "count": 95
+        "count": 108
       },
       {
         "name": "PureRAT",
-        "count": 86
+        "count": 95
       },
       {
         "name": "AsyncRAT",
-        "count": 71
+        "count": 75
       },
       {
-        "name": "AdaptixC2",
-        "count": 55
+        "name": "Unknown Stealer",
+        "count": 60
       }
     ],
     "historical": {
@@ -379,12 +444,12 @@
       "days_with_iocs": 0,
       "bot_activity_hours": 36,
       "time_filter_valid": true,
-      "current_36h_ioc_count": 3022,
-      "current_36h_botnet_c2_count": 1471,
-      "current_ioc_percentile": 70,
-      "current_botnet_c2_percentile": 78,
-      "trailing_36h_ioc_percentile": 64,
-      "trailing_36h_botnet_c2_percentile": 82,
+      "current_36h_ioc_count": 3288,
+      "current_36h_botnet_c2_count": 1696,
+      "current_ioc_percentile": 90,
+      "current_botnet_c2_percentile": 84,
+      "trailing_36h_ioc_percentile": 80,
+      "trailing_36h_botnet_c2_percentile": 84,
       "percentile_baselines": {
         "current_ioc_percentile": {
           "source": "valid_local_daily_history",
@@ -538,31 +603,32 @@
       "source": "threatfox_optional",
       "status": "partial",
       "recent_api_status": "ok",
-      "count": 2164,
-      "count_7d": 14086,
-      "botnet_cc_count": 6449,
+      "count": 2389,
+      "count_7d": 14212,
+      "botnet_cc_count": 6482,
       "historical_export_status": "error",
       "historical_export_count": 0,
       "historical_export_format": null,
-      "hash_1d": "5709edbed28a08b05d139b3229979aa2336a07187932479a6960ba69ec30ad49",
-      "hash_7d": "e10e3a36a6f8001883ea346660f38eff96f216e3cb8b3aa247d0942e09a9782a",
+      "hash_1d": "6c4a5adb9d6d6a17c82e3ecfa09bd24e927b0ea06c1adee5c630d115ddf40beb",
+      "hash_7d": "6785832a53f158f97e7d2f34856a1561e3e17b60f15b8ceec1dff218ff7a9eef",
       "export_hash": null,
       "export_error": "json:threatfox_full_json_export: HTTP 403 | json:threatfox_full_json_export: HTTP 403 | csv:threatfox_full_csv_export: HTTP 403 | csv:threatfox_full_csv_export: HTTP 403"
     },
     {
       "source": "gdelt_fimi",
       "status": "partial",
-      "count": 0,
-      "raw_count": 132,
+      "count": 1,
+      "raw_count": 75,
       "core_count": 0,
-      "global_spillover_count": 0,
-      "rejected_count": 132,
-      "weighted_count": 0,
+      "global_spillover_count": 1,
+      "rejected_count": 74,
+      "weighted_count": 0.4,
       "queries": 3,
-      "ok_queries": 2,
-      "failed_queries": 1,
+      "ok_queries": 1,
+      "failed_queries": 2,
       "errors": [
-        "gdelt_fimi_2: HTTP 429"
+        "gdelt_fimi_1: HTTP 429",
+        "gdelt_fimi_3: HTTP 429"
       ]
     },
     {
@@ -575,7 +641,7 @@
       "method": "gdelt_domain_restricted_artlist",
       "errors": [
         "euvsdisinfo_case_watch_1: HTTP 429",
-        "euvsdisinfo_case_watch_2: request failed (TypeError)"
+        "euvsdisinfo_case_watch_2: missing ArticleList articles array"
       ]
     },
     {
@@ -583,9 +649,9 @@
       "status": "partial",
       "derived": true,
       "independent_evidence": false,
-      "count": 0,
+      "count": 1,
       "method": "local_topic_keyword_mapping; no falsehood or TTP finding",
-      "applied_to_articles": 0
+      "applied_to_articles": 1
     }
   ],
   "drivers": [
@@ -593,12 +659,16 @@
     "44 CISA KEV additions in the last 30 days",
     "250 EPSS entries above the configured hot percentile query window (context only)",
     "Mean EPSS of recent KEV items: 0.1983",
-    "2164 ThreatFox IOCs in the last 1 day",
-    "6449 ThreatFox botnet/C2-like indicators in the last 7 days",
+    "2389 ThreatFox IOCs in the last 1 day",
+    "6482 ThreatFox botnet/C2-like indicators in the last 7 days",
     "ThreatFox historical approximation not fully active; conservative fallback scoring is capped and BAB/BWB should be read cautiously",
     "Bot state: BAB — Current C2 indicator pressure elevated",
     "Maritime narrative alert: not assessable (not_assessable)",
-    "FIMI-lite sources degraded or rate-limited; no corroborating source signal detected in this run"
+    "Maritime narrative pressure: not assessable (low confidence)",
+    "GDELT maritime/FIMI watch: 0 score-relevant articles in 36h after local maritime filtering",
+    "Maritime filter: 0 Core MARD-Eu, 1 Global Maritime Spillover, 74 rejected as broad/noisy context",
+    "EUvsDisinfo case watch: 0 maritime/FIMI candidate items in 90d",
+    "Narrative topic tags observed: Maritime law and sanctions topics"
   ],
   "assessment": {
     "label": "open-source cyber/exploit, IOC, bot-state and FIMI-lite telemetry",
@@ -608,6 +678,6 @@
     "no_proof_by_itself": true
   },
   "evidence_cards": [
-    "evidence_cards/20261202T064229_open_source_exploit_ioc_botstate_pressure.json"
+    "evidence_cards/20261202T123721_open_source_exploit_ioc_botstate_pressure.json"
   ]
 }
