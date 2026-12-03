@@ -1,6 +1,6 @@
 {
   "schema": "mard-hat-analyst-download-bundle-v1",
-  "generated_at": "2026-12-02T18:34:07.133Z",
+  "generated_at": "2026-12-03T00:56:01.972Z",
   "scoring_version": "0.2.0",
   "data_quality": {
     "state": "valid",
@@ -33,13 +33,13 @@
     "score_parts": {
       "kev_recent_7d": 63,
       "kev_recent_30d": 100,
-      "kev_epss_mean": 21,
+      "kev_epss_mean": 20,
       "threatfox_ioc_current": 65,
       "threatfox_botnet_c2_36h": 65
     },
     "context_parts": {
       "epss_hot_global": 100,
-      "source_coverage": 58.333333333333336
+      "source_coverage": 66.66666666666666
     }
   },
   "bot_activity_state": {
@@ -52,11 +52,11 @@
     "basis": {
       "threshold_percentile": 75,
       "ioc_current_percentile": 90,
-      "botnet_c2_current_percentile": 80,
-      "ioc_36h_percentile": 90,
-      "botnet_c2_36h_percentile": 80,
-      "ioc_36h_count": 3768,
-      "botnet_c2_36h_count": 1408,
+      "botnet_c2_current_percentile": 86,
+      "ioc_36h_percentile": 92,
+      "botnet_c2_36h_percentile": 82,
+      "ioc_36h_count": 3969,
+      "botnet_c2_36h_count": 1578,
       "percentile_baselines": {
         "current_ioc_percentile": {
           "source": "valid_local_daily_history",
@@ -94,7 +94,7 @@
     "level": "low",
     "signals": [
       "current bot/IOC proxy telemetry is elevated (BAB)",
-      "1408 botnet/C2-like indicators in the current 36h window",
+      "1578 botnet/C2-like indicators in the current 36h window",
       "partial/degraded source access: threatfox_optional, gdelt_fimi, euvsdisinfo_case_watch, disarm_aligned_taxonomy"
     ],
     "explanation": "This is not proof that botnets or narratives are intentionally hiding maritime events. It marks conditions compatible with information fog or obscuration: elevated botnet/C2 proxy telemetry can support access, spam, amplification or disruption infrastructure, while broad narrative volume can bury or blur maritime/security signals. Source rate-limits or partial fetches can add analytical blind spots.",
@@ -103,16 +103,16 @@
   "maritime_fimi": {
     "score": null,
     "data_quality": {
-      "state": "unavailable",
+      "state": "partial",
       "score_valid": false,
-      "successful_queries": 0,
+      "successful_queries": 1,
       "expected_queries": 5,
-      "coverage_ratio": 0,
+      "coverage_ratio": 0.2,
       "sources": {
-        "gdelt_fimi": "error",
+        "gdelt_fimi": "partial",
         "euvsdisinfo_case_watch": "error"
       },
-      "sample_limited": false
+      "sample_limited": true
     },
     "last_successful": null,
     "confidence": "low",
@@ -120,25 +120,119 @@
     "maritime_filter": {
       "schema": "mard-hat-maritime-filter-v1",
       "rule": "score only if headline or URL path contains a maritime anchor and a threat/FIMI anchor; Core MARD-Eu also requires a North/Baltic/Northern Europe anchor; Global Maritime Spillover is retained but down-weighted.",
-      "raw_unique_articles": 0,
+      "raw_unique_articles": 75,
       "accepted_articles": 0,
       "core_mard_eu_articles": 0,
       "global_maritime_spillover_articles": 0,
-      "rejected_as_noise_or_broad_context": 0,
+      "rejected_as_noise_or_broad_context": 75,
       "weighted_article_count": 0,
-      "rejected_samples": []
+      "rejected_samples": [
+        {
+          "title": "Biotech CTO Urges Congress to Back Internet of Health",
+          "domain": "bankinfosecurity.com",
+          "reason": "missing_required_maritime_threat_region_combination",
+          "matched": {
+            "maritime": [
+              "ais"
+            ],
+            "threat_fimi": [],
+            "region": [],
+            "global_spillover": []
+          }
+        },
+        {
+          "title": "24hod . sk - Technika",
+          "domain": "24hod.sk",
+          "reason": "missing_required_maritime_threat_region_combination",
+          "matched": {
+            "maritime": [],
+            "threat_fimi": [],
+            "region": [],
+            "global_spillover": []
+          }
+        },
+        {
+          "title": "Risk of war in the Mediterranean , the League alarm pressing on the allies : Kiev action is unacceptable",
+          "domain": "odnako.org",
+          "reason": "missing_required_maritime_threat_region_combination",
+          "matched": {
+            "maritime": [],
+            "threat_fimi": [],
+            "region": [],
+            "global_spillover": []
+          }
+        },
+        {
+          "title": "Німеччина відповість на удар РФ по Києву , заявив Борис Руге",
+          "domain": "rbc.ua",
+          "reason": "missing_required_maritime_threat_region_combination",
+          "matched": {
+            "maritime": [],
+            "threat_fimi": [],
+            "region": [],
+            "global_spillover": []
+          }
+        },
+        {
+          "title": "Меркурис назвал условие отказа Зеленского от переговоров с Россией",
+          "domain": "mk.ru",
+          "reason": "missing_required_maritime_threat_region_combination",
+          "matched": {
+            "maritime": [],
+            "threat_fimi": [],
+            "region": [],
+            "global_spillover": []
+          }
+        },
+        {
+          "title": "Rubio warns of Russia - Ukraine war spillover with unimaginable dangers",
+          "domain": "newscenter1.tv",
+          "reason": "missing_required_maritime_threat_region_combination",
+          "matched": {
+            "maritime": [],
+            "threat_fimi": [
+              "russia",
+              "ukraine"
+            ],
+            "region": [],
+            "global_spillover": []
+          }
+        },
+        {
+          "title": "Dronele au vizat din nou industria militară rusă și infrastructura portuară",
+          "domain": "stiripesurse.ro",
+          "reason": "missing_required_maritime_threat_region_combination",
+          "matched": {
+            "maritime": [],
+            "threat_fimi": [],
+            "region": [],
+            "global_spillover": []
+          }
+        },
+        {
+          "title": "Tonko votes against bill to rewrite federal environmental law | Political",
+          "domain": "dailygazette.com",
+          "reason": "missing_required_maritime_threat_region_combination",
+          "matched": {
+            "maritime": [],
+            "threat_fimi": [],
+            "region": [],
+            "global_spillover": []
+          }
+        }
+      ]
     },
     "gdelt_summary": {
       "timespan": "36h",
       "query_count": 3,
-      "article_count": 0,
+      "article_count": 75,
       "unique_articles_raw": null,
       "unique_articles": null,
-      "observed_articles": 0,
-      "sample_limited": false,
+      "observed_articles": 75,
+      "sample_limited": true,
       "core_mard_eu_articles": 0,
       "global_maritime_spillover_articles": 0,
-      "rejected_articles": 0,
+      "rejected_articles": 75,
       "weighted_articles": null,
       "historical_percentile": null,
       "top_domains": [],
@@ -161,40 +255,40 @@
   },
   "threatfox_summary": {
     "enabled": true,
-    "ioc_count_1d": 2656,
-    "ioc_count_7d": 14387,
-    "botnet_c2_count_1d": 954,
-    "botnet_c2_count_7d": 6409,
+    "ioc_count_1d": 2642,
+    "ioc_count_7d": 14351,
+    "botnet_c2_count_1d": 1142,
+    "botnet_c2_count_7d": 6801,
     "threat_types_1d": [
       {
         "name": "payload",
-        "count": 1173
+        "count": 1201
       },
       {
         "name": "botnet_cc",
-        "count": 951
+        "count": 1139
       },
       {
         "name": "payload_delivery",
-        "count": 532
+        "count": 302
       }
     ],
     "malware_families_1d": [
       {
         "name": "Unknown malware",
-        "count": 1313
-      },
-      {
-        "name": "IClickFix",
-        "count": 253
+        "count": 1458
       },
       {
         "name": "Unknown Stealer",
-        "count": 98
+        "count": 105
       },
       {
         "name": "stealler",
         "count": 97
+      },
+      {
+        "name": "Mirai",
+        "count": 73
       },
       {
         "name": "VShell",
@@ -202,37 +296,37 @@
       },
       {
         "name": "AMOS",
-        "count": 58
-      },
-      {
-        "name": "Remcos",
-        "count": 53
+        "count": 62
       },
       {
         "name": "Vidar",
-        "count": 53
+        "count": 58
       },
       {
         "name": "ClearFake",
-        "count": 49
+        "count": 54
       },
       {
-        "name": "Mirai",
-        "count": 49
+        "name": "Remcos",
+        "count": 47
+      },
+      {
+        "name": "PureRAT",
+        "count": 38
       }
     ],
     "botnet_families_7d": [
       {
         "name": "Unknown malware",
-        "count": 4514
+        "count": 4814
       },
       {
         "name": "Vidar",
-        "count": 278
+        "count": 283
       },
       {
         "name": "Cobalt Strike",
-        "count": 196
+        "count": 204
       },
       {
         "name": "WARDENStealer",
@@ -240,27 +334,27 @@
       },
       {
         "name": "Jackskid",
-        "count": 147
-      },
-      {
-        "name": "VShell",
-        "count": 111
+        "count": 149
       },
       {
         "name": "Remcos",
-        "count": 104
+        "count": 124
       },
       {
         "name": "PureRAT",
-        "count": 95
+        "count": 116
+      },
+      {
+        "name": "VShell",
+        "count": 113
       },
       {
         "name": "AsyncRAT",
-        "count": 75
+        "count": 79
       },
       {
-        "name": "Unknown Stealer",
-        "count": 59
+        "name": "Sliver",
+        "count": 61
       }
     ],
     "historical": {
@@ -272,12 +366,12 @@
       "days_with_iocs": 0,
       "bot_activity_hours": 36,
       "time_filter_valid": true,
-      "current_36h_ioc_count": 3768,
-      "current_36h_botnet_c2_count": 1408,
+      "current_36h_ioc_count": 3969,
+      "current_36h_botnet_c2_count": 1578,
       "current_ioc_percentile": 90,
-      "current_botnet_c2_percentile": 80,
-      "trailing_36h_ioc_percentile": 90,
-      "trailing_36h_botnet_c2_percentile": 80,
+      "current_botnet_c2_percentile": 86,
+      "trailing_36h_ioc_percentile": 92,
+      "trailing_36h_botnet_c2_percentile": 82,
       "percentile_baselines": {
         "current_ioc_percentile": {
           "source": "valid_local_daily_history",
@@ -305,9 +399,9 @@
   "kev_summary": {
     "total_kev": 1810,
     "recent_7d": 5,
-    "recent_30d": 44,
-    "epss_mean_recent_kev": 0.2099,
-    "epss_enriched_count": 44,
+    "recent_30d": 43,
+    "epss_mean_recent_kev": 0.2015,
+    "epss_enriched_count": 43,
     "epss_enrichment_coverage": 1,
     "top_recent_kev_by_epss": [
       {
@@ -367,14 +461,6 @@
         "epss": 0.6022
       },
       {
-        "cve": "CVE-2026-119977",
-        "vendor_project": "WordPress",
-        "product": "WordPress Core",
-        "vulnerability_name": "WordPress WordPress Core Time-of-check Time-of-use (TOCTOU) Race Condition Vulnerability",
-        "date_added": "2026-11-03",
-        "epss": 0.57072
-      },
-      {
         "cve": "CVE-2026-129448",
         "vendor_project": "Apache",
         "product": "Roller",
@@ -405,6 +491,14 @@
         "vulnerability_name": "Vates Xen Orchestra Improper Validation of Specified Type of Input Vulnerability",
         "date_added": "2026-11-25",
         "epss": 0.33324
+      },
+      {
+        "cve": "CVE-2026-124194",
+        "vendor_project": "Microsoft",
+        "product": "Office",
+        "vulnerability_name": "Microsoft Office Outlook Missing User Interaction for Potentially Unsafe Action Vulnerability",
+        "date_added": "2026-11-10",
+        "epss": 0.24894
       }
     ]
   },
@@ -424,40 +518,39 @@
     {
       "source": "first_epss_kev_enrichment",
       "status": "ok",
-      "count": 44,
+      "count": 43,
       "coverage_ratio": 1
     },
     {
       "source": "threatfox_optional",
       "status": "partial",
       "recent_api_status": "ok",
-      "count": 2656,
-      "count_7d": 14387,
-      "botnet_cc_count": 6409,
+      "count": 2642,
+      "count_7d": 14351,
+      "botnet_cc_count": 6801,
       "historical_export_status": "error",
       "historical_export_count": 0,
       "historical_export_format": null,
-      "hash_1d": "e7604f2dfe4e19880c9763fc298d7ada9910f61e513ac7b2002ad7dcea042443",
-      "hash_7d": "4ba0bb53e21929563769df5354c632952627a227c64fece19159ee9b53251804",
+      "hash_1d": "ca672d9647d135a0b71a70a219ab2aaab6fb8172f697a0f092c0d821a2e0539f",
+      "hash_7d": "3a8ed57711e4aaecabd4d474fbf77e8f5a46815298eb4bc9fe0cd2c438809949",
       "export_hash": null,
       "export_error": "json:threatfox_full_json_export: HTTP 403 | json:threatfox_full_json_export: HTTP 403 | csv:threatfox_full_csv_export: HTTP 403 | csv:threatfox_full_csv_export: HTTP 403"
     },
     {
       "source": "gdelt_fimi",
-      "status": "error",
+      "status": "partial",
       "count": 0,
-      "raw_count": 0,
+      "raw_count": 75,
       "core_count": 0,
       "global_spillover_count": 0,
-      "rejected_count": 0,
+      "rejected_count": 75,
       "weighted_count": 0,
       "queries": 3,
-      "ok_queries": 0,
-      "failed_queries": 3,
+      "ok_queries": 1,
+      "failed_queries": 2,
       "errors": [
         "gdelt_fimi_1: HTTP 429",
-        "gdelt_fimi_2: HTTP 429",
-        "gdelt_fimi_3: HTTP 429"
+        "gdelt_fimi_2: HTTP 429"
       ]
     },
     {
@@ -485,11 +578,11 @@
   ],
   "drivers": [
     "5 CISA KEV additions in the last 7 days",
-    "44 CISA KEV additions in the last 30 days",
+    "43 CISA KEV additions in the last 30 days",
     "250 EPSS entries above the configured hot percentile query window (context only)",
-    "Mean EPSS of recent KEV items: 0.2099",
-    "2656 ThreatFox IOCs in the last 1 day",
-    "6409 ThreatFox botnet/C2-like indicators in the last 7 days",
+    "Mean EPSS of recent KEV items: 0.2015",
+    "2642 ThreatFox IOCs in the last 1 day",
+    "6801 ThreatFox botnet/C2-like indicators in the last 7 days",
     "ThreatFox historical approximation not fully active; conservative fallback scoring is capped and BAB/BWB should be read cautiously",
     "Bot state: BAB — Current C2 indicator pressure elevated",
     "Maritime narrative alert: not assessable (not_assessable)",
@@ -503,6 +596,6 @@
     "no_proof_by_itself": true
   },
   "evidence_cards": [
-    "evidence_cards/20261202T183407_open_source_exploit_ioc_botstate_pressure.json"
+    "evidence_cards/20261203T005601_open_source_exploit_ioc_botstate_pressure.json"
   ]
 }
