@@ -21,30 +21,32 @@
     "source": "threatfox_optional",
     "status": "partial",
     "recent_api_status": "ok",
-    "count": 2721,
-    "count_7d": 14334,
-    "botnet_cc_count": 6858,
+    "count": 2573,
+    "count_7d": 14274,
+    "botnet_cc_count": 6822,
     "historical_export_status": "error",
     "historical_export_count": 0,
     "historical_export_format": null,
-    "hash_1d": "6bac985ef0e0c7966ddee5c921db4bf81e1b496f8c64186a73779ed0f01dc183",
-    "hash_7d": "ed5a943901ef96c66e3be7bf1d3a962359c98566ea96f7edd29672a087ac776b",
+    "hash_1d": "17d7d529996afd1df59760173cb85a7a67c629d26a1da2a69d9abaeb645e142f",
+    "hash_7d": "b86bafd83b0afaf2e9865f4889e188157352f970f91e1a7ec0b607a3b1af4864",
     "export_hash": null,
     "export_error": "json:threatfox_full_json_export: HTTP 403 | json:threatfox_full_json_export: HTTP 403 | csv:threatfox_full_csv_export: HTTP 403 | csv:threatfox_full_csv_export: HTTP 403"
   },
   {
     "source": "gdelt_fimi",
-    "status": "ok",
-    "count": 1,
-    "raw_count": 194,
+    "status": "partial",
+    "count": 0,
+    "raw_count": 113,
     "core_count": 0,
-    "global_spillover_count": 1,
-    "rejected_count": 193,
-    "weighted_count": 0.4,
+    "global_spillover_count": 0,
+    "rejected_count": 113,
+    "weighted_count": 0,
     "queries": 3,
-    "ok_queries": 3,
-    "failed_queries": 0,
-    "errors": []
+    "ok_queries": 2,
+    "failed_queries": 1,
+    "errors": [
+      "gdelt_fimi_3: HTTP 429"
+    ]
   },
   {
     "source": "euvsdisinfo_case_watch",
@@ -55,7 +57,7 @@
     "failed_queries": 2,
     "method": "gdelt_domain_restricted_artlist",
     "errors": [
-      "euvsdisinfo_case_watch_1: missing ArticleList articles array",
+      "euvsdisinfo_case_watch_1: HTTP 429",
       "euvsdisinfo_case_watch_2: request failed (TypeError)"
     ]
   },
@@ -64,8 +66,8 @@
     "status": "partial",
     "derived": true,
     "independent_evidence": false,
-    "count": 1,
+    "count": 0,
     "method": "local_topic_keyword_mapping; no falsehood or TTP finding",
-    "applied_to_articles": 1
+    "applied_to_articles": 0
   }
 ]
