@@ -1,18 +1,18 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-02T18:59:11.970Z",
+  "generated_at": "2026-12-03T01:12:29.150Z",
   "title": "MARD Influence & Narrative Watch",
   "level": "elevated",
   "confidence": "low",
   "data_quality": {
     "state": "best_effort",
-    "successful_sources": 169,
+    "successful_sources": 121,
     "expected_sources": 268,
-    "coverage_ratio": 0.6305970149253731,
+    "coverage_ratio": 0.45149253731343286,
     "platforms": {
       "website": {
         "expected_sources": 131,
-        "successful_sources": 92,
+        "successful_sources": 95,
         "state": "partial_or_best_effort"
       },
       "instagram": {
@@ -27,13 +27,13 @@
       },
       "x": {
         "expected_sources": 63,
-        "successful_sources": 57,
-        "state": "partial_or_best_effort"
+        "successful_sources": 0,
+        "state": "unavailable"
       },
       "youtube": {
         "expected_sources": 9,
-        "successful_sources": 0,
-        "state": "unavailable"
+        "successful_sources": 6,
+        "state": "partial_or_best_effort"
       },
       "pattern": {
         "expected_sources": 9,
@@ -70,28 +70,28 @@
   "score_integration": false,
   "source_stage": "website_rss_telegram_bluesky_youtube_and_best_effort_x",
   "history": {
-    "total_items": 73403,
-    "current_run_items": 2297,
-    "items_24h": 1468,
-    "items_7d": 8279,
-    "items_28d": 35256,
+    "total_items": 73616,
+    "current_run_items": 1278,
+    "items_24h": 1447,
+    "items_7d": 8258,
+    "items_28d": 35154,
     "timestamp_basis": "published_at_only; website snapshots retained as context",
-    "undated_observations": 6858,
+    "undated_observations": 6861,
     "oldest_item_at": "2026-09-04T15:06:44.000Z",
-    "newest_item_at": "2026-12-02T23:00:00.000Z",
+    "newest_item_at": "2026-12-03T01:12:15.419Z",
     "retained_days": 90,
     "max_items": 100000,
     "max_bytes": 64000000,
-    "actual_bytes": 58824498
+    "actual_bytes": 58990835
   },
   "activity": {
-    "active_actors_7d": 81,
+    "active_actors_7d": 80,
     "provisional_10_per_week_actors": 62,
     "final_selection_decisions": 0
   },
   "clusters": {
-    "total": 38,
-    "elevated": 30,
+    "total": 39,
+    "elevated": 31,
     "strong": 21,
     "top": [
       {
@@ -1101,6 +1101,44 @@
         "restricted_item_count": 0
       },
       {
+        "cluster_id": "70a5b96b2e4497d4bb5bb865",
+        "assessment": {
+          "label": "elevated_amplification_pattern",
+          "coordination_indicator_score": 68,
+          "confidence": "low_medium",
+          "attribution_grade": false,
+          "automation_finding": false
+        },
+        "counts": {
+          "items": 2,
+          "actors": 2,
+          "endpoints": 2,
+          "unique_content_hashes": 1,
+          "pair_edges": 1
+        },
+        "time": {
+          "start_at": "2026-12-02T16:43:44.000Z",
+          "end_at": "2026-12-02T22:44:01.000Z",
+          "span_minutes": 360
+        },
+        "signals": [
+          "exact_content_hash",
+          "shared_referenced_domain"
+        ],
+        "platforms": {
+          "telegram": 2
+        },
+        "countries": {
+          "RU": 2
+        },
+        "actor_classes": {
+          "known_fimi_infrastructure": 1,
+          "milblogger": 1
+        },
+        "shared_domain_count": 2,
+        "restricted_item_count": 0
+      },
+      {
         "cluster_id": "3534c562c180aeb59c15ddda",
         "assessment": {
           "label": "elevated_amplification_pattern",
@@ -1214,45 +1252,6 @@
         },
         "actor_classes": {
           "milblogger": 2
-        },
-        "shared_domain_count": 1,
-        "restricted_item_count": 0
-      },
-      {
-        "cluster_id": "ca4994bb0e2f50d7b5af7ea0",
-        "assessment": {
-          "label": "elevated_amplification_pattern",
-          "coordination_indicator_score": 65,
-          "confidence": "low_medium",
-          "attribution_grade": false,
-          "automation_finding": false
-        },
-        "counts": {
-          "items": 2,
-          "actors": 2,
-          "endpoints": 2,
-          "unique_content_hashes": 2,
-          "pair_edges": 1
-        },
-        "time": {
-          "start_at": "2026-12-01T06:30:00.000Z",
-          "end_at": "2026-12-01T07:00:00.000Z",
-          "span_minutes": 30
-        },
-        "signals": [
-          "similar_text",
-          "shared_referenced_domain",
-          "within_90_minutes"
-        ],
-        "platforms": {
-          "x": 2
-        },
-        "countries": {
-          "DE": 2
-        },
-        "actor_classes": {
-          "party_channel": 1,
-          "political_actor": 1
         },
         "shared_domain_count": 1,
         "restricted_item_count": 0
