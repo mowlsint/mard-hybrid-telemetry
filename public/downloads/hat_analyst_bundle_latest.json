@@ -1,6 +1,6 @@
 {
   "schema": "mard-hat-analyst-download-bundle-v1",
-  "generated_at": "2026-12-04T06:32:03.999Z",
+  "generated_at": "2026-12-04T12:28:26.573Z",
   "scoring_version": "0.2.0",
   "data_quality": {
     "state": "valid",
@@ -39,7 +39,7 @@
     },
     "context_parts": {
       "epss_hot_global": 100,
-      "source_coverage": 58.333333333333336
+      "source_coverage": 75
     }
   },
   "bot_activity_state": {
@@ -51,12 +51,12 @@
     "finding": "reported malware infrastructure indicators; no social-bot or attribution finding",
     "basis": {
       "threshold_percentile": 75,
-      "ioc_current_percentile": 94,
+      "ioc_current_percentile": 96,
       "botnet_c2_current_percentile": 75,
-      "ioc_36h_percentile": 92,
-      "botnet_c2_36h_percentile": 87,
-      "ioc_36h_count": 4218,
-      "botnet_c2_36h_count": 1740,
+      "ioc_36h_percentile": 94,
+      "botnet_c2_36h_percentile": 79,
+      "ioc_36h_count": 4786,
+      "botnet_c2_36h_count": 1548,
       "percentile_baselines": {
         "current_ioc_percentile": {
           "source": "valid_local_daily_history",
@@ -91,11 +91,13 @@
   },
   "obscuration_context": {
     "schema": "mard-hat-obscuration-context-v1",
-    "level": "low",
+    "level": "watch",
     "signals": [
       "current bot/IOC proxy telemetry is elevated (BAB)",
-      "1740 botnet/C2-like indicators in the current 36h window",
-      "partial/degraded source access: threatfox_optional, gdelt_fimi, euvsdisinfo_case_watch, disarm_aligned_taxonomy"
+      "1548 botnet/C2-like indicators in the current 36h window",
+      "2 score-relevant Core MARD-Eu maritime/FIMI articles",
+      "1 Global Maritime Spillover articles retained with lower weight",
+      "partial/degraded source access: threatfox_optional, euvsdisinfo_case_watch, disarm_aligned_taxonomy"
     ],
     "explanation": "This is not proof that botnets or narratives are intentionally hiding maritime events. It marks conditions compatible with information fog or obscuration: elevated botnet/C2 proxy telemetry can support access, spam, amplification or disruption infrastructure, while broad narrative volume can bury or blur maritime/security signals. Source rate-limits or partial fetches can add analytical blind spots.",
     "claim_limit": "Context only. No attribution, no proof of coordination, and no proof of sabotage or disinformation by itself."
@@ -103,16 +105,16 @@
   "maritime_fimi": {
     "score": null,
     "data_quality": {
-      "state": "unavailable",
+      "state": "partial",
       "score_valid": false,
-      "successful_queries": 0,
+      "successful_queries": 3,
       "expected_queries": 5,
-      "coverage_ratio": 0,
+      "coverage_ratio": 0.6,
       "sources": {
-        "gdelt_fimi": "error",
+        "gdelt_fimi": "ok",
         "euvsdisinfo_case_watch": "error"
       },
-      "sample_limited": false
+      "sample_limited": true
     },
     "last_successful": null,
     "confidence": "low",
@@ -120,30 +122,314 @@
     "maritime_filter": {
       "schema": "mard-hat-maritime-filter-v1",
       "rule": "score only if headline or URL path contains a maritime anchor and a threat/FIMI anchor; Core MARD-Eu also requires a North/Baltic/Northern Europe anchor; Global Maritime Spillover is retained but down-weighted.",
-      "raw_unique_articles": 0,
-      "accepted_articles": 0,
-      "core_mard_eu_articles": 0,
-      "global_maritime_spillover_articles": 0,
-      "rejected_as_noise_or_broad_context": 0,
-      "weighted_article_count": 0,
-      "rejected_samples": []
+      "raw_unique_articles": 174,
+      "accepted_articles": 3,
+      "core_mard_eu_articles": 2,
+      "global_maritime_spillover_articles": 1,
+      "rejected_as_noise_or_broad_context": 171,
+      "weighted_article_count": 2.4,
+      "rejected_samples": [
+        {
+          "title": "Литва остановила переброску войск к Калининграду : причины , реакция эксперта , риски для стран Балтии",
+          "domain": "news.mail.ru",
+          "reason": "missing_required_maritime_threat_region_combination",
+          "matched": {
+            "maritime": [],
+            "threat_fimi": [],
+            "region": [
+              "литва"
+            ],
+            "global_spillover": []
+          }
+        },
+        {
+          "title": "В Кремле усомнились в целесообразности участия Европы в переговорах по Украине",
+          "domain": "m24.ru",
+          "reason": "missing_required_maritime_threat_region_combination",
+          "matched": {
+            "maritime": [],
+            "threat_fimi": [],
+            "region": [],
+            "global_spillover": []
+          }
+        },
+        {
+          "title": "「 微特稿 」 三艘油轮全部改道 美俄柴油协议难落地",
+          "domain": "baijiahao.baidu.com",
+          "reason": "missing_required_maritime_threat_region_combination",
+          "matched": {
+            "maritime": [],
+            "threat_fimi": [],
+            "region": [],
+            "global_spillover": []
+          }
+        },
+        {
+          "title": "Песков : Расширение географии конфликта на Балтику опасно",
+          "domain": "rg.ru",
+          "reason": "missing_required_maritime_threat_region_combination",
+          "matched": {
+            "maritime": [],
+            "threat_fimi": [],
+            "region": [],
+            "global_spillover": []
+          }
+        },
+        {
+          "title": "Таллин проболтался . Эстония купила победу в виртуальной « войне с Россией »",
+          "domain": "aif.ru",
+          "reason": "missing_required_maritime_threat_region_combination",
+          "matched": {
+            "maritime": [],
+            "threat_fimi": [],
+            "region": [
+              "эстония"
+            ],
+            "global_spillover": []
+          }
+        },
+        {
+          "title": "Песков предупредил об опасности расширения конфликта на Балтику",
+          "domain": "vesti.ru",
+          "reason": "missing_required_maritime_threat_region_combination",
+          "matched": {
+            "maritime": [],
+            "threat_fimi": [],
+            "region": [],
+            "global_spillover": []
+          }
+        },
+        {
+          "title": "European plan to isolate and annex Kaliningrad . Russia also accuses Italy ( without evidence ) and threatens a military response",
+          "domain": "thevermilion.com",
+          "reason": "missing_required_maritime_threat_region_combination",
+          "matched": {
+            "maritime": [],
+            "threat_fimi": [
+              "russia"
+            ],
+            "region": [
+              "kaliningrad"
+            ],
+            "global_spillover": []
+          }
+        },
+        {
+          "title": "Песков прокомментировал гибель пяти человек в ядерном центре в Сарове",
+          "domain": "vesti.az",
+          "reason": "missing_required_maritime_threat_region_combination",
+          "matched": {
+            "maritime": [],
+            "threat_fimi": [],
+            "region": [],
+            "global_spillover": []
+          }
+        }
+      ]
     },
     "gdelt_summary": {
       "timespan": "36h",
       "query_count": 3,
-      "article_count": 0,
-      "unique_articles_raw": null,
-      "unique_articles": null,
-      "observed_articles": 0,
-      "sample_limited": false,
-      "core_mard_eu_articles": 0,
-      "global_maritime_spillover_articles": 0,
-      "rejected_articles": 0,
-      "weighted_articles": null,
+      "article_count": 200,
+      "unique_articles_raw": 174,
+      "unique_articles": 3,
+      "observed_articles": 174,
+      "sample_limited": true,
+      "core_mard_eu_articles": 2,
+      "global_maritime_spillover_articles": 1,
+      "rejected_articles": 171,
+      "weighted_articles": 2.4,
       "historical_percentile": null,
-      "top_domains": [],
-      "sample": [],
-      "articles": []
+      "top_domains": [
+        {
+          "name": "rhein-zeitung.de",
+          "count": 1
+        },
+        {
+          "name": "volksstimme.de",
+          "count": 1
+        },
+        {
+          "name": "yalibnan.com",
+          "count": 1
+        }
+      ],
+      "sample": [
+        {
+          "title": "Ukraine - Krieg : Westen will stärker gegen Russlands Schattenflotte vorgehen",
+          "url": "https://www.rhein-zeitung.de/deutschland-welt/politik/westen-will-staerker-gegen-russlands-schattenflotte-vorgehen_arid-4175165.html",
+          "domain": "rhein-zeitung.de",
+          "language": "German",
+          "source_country": "Germany",
+          "seen_date": "20261204T063000Z",
+          "query": "(\"Baltic Sea\" OR \"North Sea\" OR \"undersea cable\" OR \"submarine cable\" OR \"Nord Stream\" OR Balticconnector) (sabotage OR attack OR Russia OR NATO OR Ukraine OR \"false flag\" OR piracy)",
+          "maritime_relevance": {
+            "accepted": true,
+            "classification_basis": "headline_and_url_path_only",
+            "classification": "core_mard_eu",
+            "weight": 1,
+            "reason": "maritime+threat+regional_anchor",
+            "matched": {
+              "maritime": [
+                "schattenflotte"
+              ],
+              "threat_fimi": [
+                "ukraine"
+              ],
+              "region": [
+                "deutschland"
+              ],
+              "global_spillover": []
+            }
+          }
+        },
+        {
+          "title": "Ukraine - Krieg : Westen will stärker gegen Russlands Schattenflotte vorgehen",
+          "url": "https://www.volksstimme.de/deutschland-und-welt/politik/westen-will-starker-gegen-russlands-schattenflotte-vorgehen-4367708",
+          "domain": "volksstimme.de",
+          "language": "German",
+          "source_country": "Germany",
+          "seen_date": "20261204T063000Z",
+          "query": "(\"Baltic Sea\" OR \"North Sea\" OR \"undersea cable\" OR \"submarine cable\" OR \"Nord Stream\" OR Balticconnector) (sabotage OR attack OR Russia OR NATO OR Ukraine OR \"false flag\" OR piracy)",
+          "maritime_relevance": {
+            "accepted": true,
+            "classification_basis": "headline_and_url_path_only",
+            "classification": "core_mard_eu",
+            "weight": 1,
+            "reason": "maritime+threat+regional_anchor",
+            "matched": {
+              "maritime": [
+                "schattenflotte"
+              ],
+              "threat_fimi": [
+                "ukraine"
+              ],
+              "region": [
+                "deutschland"
+              ],
+              "global_spillover": []
+            }
+          }
+        },
+        {
+          "title": "Live Updates : Iran claims more tankers hitting sea mines in Hormuz as US blockade continues to redirect vessels – Ya Libnan",
+          "url": "https://yalibnan.com/2026/12/04/live-updates-iran-claims-more-tankers-hitting-irgc-sea-mines-in-hormuz-as-us-blockade-continues-to-redirect-vessels/",
+          "domain": "yalibnan.com",
+          "language": "English",
+          "source_country": "Syria",
+          "seen_date": "20261204T053000Z",
+          "query": "(\"Russian-linked ships\" OR \"shadow fleet\" OR tanker OR sanctions OR \"oil tanker\") (NATO OR EU OR piracy OR sabotage OR blockade OR inspection)",
+          "maritime_relevance": {
+            "accepted": true,
+            "classification_basis": "headline_and_url_path_only",
+            "classification": "global_maritime_spillover",
+            "weight": 0.4,
+            "reason": "maritime+threat+global_spillover_anchor",
+            "matched": {
+              "maritime": [
+                "vessels",
+                "tankers"
+              ],
+              "threat_fimi": [
+                "blockade"
+              ],
+              "region": [],
+              "global_spillover": [
+                "hormuz",
+                "iran"
+              ]
+            }
+          }
+        }
+      ],
+      "articles": [
+        {
+          "title": "Ukraine - Krieg : Westen will stärker gegen Russlands Schattenflotte vorgehen",
+          "url": "https://www.rhein-zeitung.de/deutschland-welt/politik/westen-will-staerker-gegen-russlands-schattenflotte-vorgehen_arid-4175165.html",
+          "domain": "rhein-zeitung.de",
+          "language": "German",
+          "source_country": "Germany",
+          "seen_date": "20261204T063000Z",
+          "query": "(\"Baltic Sea\" OR \"North Sea\" OR \"undersea cable\" OR \"submarine cable\" OR \"Nord Stream\" OR Balticconnector) (sabotage OR attack OR Russia OR NATO OR Ukraine OR \"false flag\" OR piracy)",
+          "maritime_relevance": {
+            "accepted": true,
+            "classification_basis": "headline_and_url_path_only",
+            "classification": "core_mard_eu",
+            "weight": 1,
+            "reason": "maritime+threat+regional_anchor",
+            "matched": {
+              "maritime": [
+                "schattenflotte"
+              ],
+              "threat_fimi": [
+                "ukraine"
+              ],
+              "region": [
+                "deutschland"
+              ],
+              "global_spillover": []
+            }
+          }
+        },
+        {
+          "title": "Ukraine - Krieg : Westen will stärker gegen Russlands Schattenflotte vorgehen",
+          "url": "https://www.volksstimme.de/deutschland-und-welt/politik/westen-will-starker-gegen-russlands-schattenflotte-vorgehen-4367708",
+          "domain": "volksstimme.de",
+          "language": "German",
+          "source_country": "Germany",
+          "seen_date": "20261204T063000Z",
+          "query": "(\"Baltic Sea\" OR \"North Sea\" OR \"undersea cable\" OR \"submarine cable\" OR \"Nord Stream\" OR Balticconnector) (sabotage OR attack OR Russia OR NATO OR Ukraine OR \"false flag\" OR piracy)",
+          "maritime_relevance": {
+            "accepted": true,
+            "classification_basis": "headline_and_url_path_only",
+            "classification": "core_mard_eu",
+            "weight": 1,
+            "reason": "maritime+threat+regional_anchor",
+            "matched": {
+              "maritime": [
+                "schattenflotte"
+              ],
+              "threat_fimi": [
+                "ukraine"
+              ],
+              "region": [
+                "deutschland"
+              ],
+              "global_spillover": []
+            }
+          }
+        },
+        {
+          "title": "Live Updates : Iran claims more tankers hitting sea mines in Hormuz as US blockade continues to redirect vessels – Ya Libnan",
+          "url": "https://yalibnan.com/2026/12/04/live-updates-iran-claims-more-tankers-hitting-irgc-sea-mines-in-hormuz-as-us-blockade-continues-to-redirect-vessels/",
+          "domain": "yalibnan.com",
+          "language": "English",
+          "source_country": "Syria",
+          "seen_date": "20261204T053000Z",
+          "query": "(\"Russian-linked ships\" OR \"shadow fleet\" OR tanker OR sanctions OR \"oil tanker\") (NATO OR EU OR piracy OR sabotage OR blockade OR inspection)",
+          "maritime_relevance": {
+            "accepted": true,
+            "classification_basis": "headline_and_url_path_only",
+            "classification": "global_maritime_spillover",
+            "weight": 0.4,
+            "reason": "maritime+threat+global_spillover_anchor",
+            "matched": {
+              "maritime": [
+                "vessels",
+                "tankers"
+              ],
+              "threat_fimi": [
+                "blockade"
+              ],
+              "region": [],
+              "global_spillover": [
+                "hormuz",
+                "iran"
+              ]
+            }
+          }
+        }
+      ]
     },
     "euvsdisinfo_summary": {
       "timespan": "90d",
@@ -155,96 +441,113 @@
     },
     "disarm_aligned": {
       "method": "local transparent keyword mapping; no official DISARM technique IDs claimed",
-      "tag_count": 0,
-      "tags": []
+      "tag_count": 2,
+      "tags": [
+        {
+          "id": "attribution_topics",
+          "label": "Attribution and responsibility topics",
+          "count": 1,
+          "matched_keywords": [
+            "ukraine"
+          ]
+        },
+        {
+          "id": "maritime_legal_topics",
+          "label": "Maritime law and sanctions topics",
+          "count": 1,
+          "matched_keywords": [
+            "blockade"
+          ]
+        }
+      ]
     }
   },
   "threatfox_summary": {
     "enabled": true,
-    "ioc_count_1d": 2995,
-    "ioc_count_7d": 15501,
-    "botnet_c2_count_1d": 870,
-    "botnet_c2_count_7d": 6632,
+    "ioc_count_1d": 3785,
+    "ioc_count_7d": 16165,
+    "botnet_c2_count_1d": 912,
+    "botnet_c2_count_7d": 6506,
     "threat_types_1d": [
       {
         "name": "payload_delivery",
-        "count": 1435
+        "count": 2072
       },
       {
         "name": "botnet_cc",
-        "count": 867
+        "count": 909
       },
       {
         "name": "payload",
-        "count": 693
+        "count": 804
       }
     ],
     "malware_families_1d": [
       {
         "name": "VShell",
-        "count": 1153
+        "count": 1524
       },
       {
         "name": "Unknown malware",
-        "count": 973
+        "count": 945
       },
       {
         "name": "Mirai",
-        "count": 140
+        "count": 213
       },
       {
-        "name": "Unknown Stealer",
-        "count": 77
-      },
-      {
-        "name": "Unknown Loader",
-        "count": 72
-      },
-      {
-        "name": "Vidar",
-        "count": 61
-      },
-      {
-        "name": "Unknown RAT",
-        "count": 51
-      },
-      {
-        "name": "Remcos",
-        "count": 40
+        "name": "SalatStealer",
+        "count": 192
       },
       {
         "name": "SNOWLIGHT",
-        "count": 27
+        "count": 95
       },
       {
-        "name": "IClickFix",
-        "count": 22
+        "name": "Cobalt Strike",
+        "count": 94
+      },
+      {
+        "name": "Unknown Stealer",
+        "count": 74
+      },
+      {
+        "name": "Unknown Loader",
+        "count": 73
+      },
+      {
+        "name": "Vidar",
+        "count": 60
+      },
+      {
+        "name": "Unknown RAT",
+        "count": 52
       }
     ],
     "botnet_families_7d": [
       {
         "name": "Unknown malware",
-        "count": 4672
+        "count": 4518
       },
       {
         "name": "Vidar",
-        "count": 287
+        "count": 286
       },
       {
         "name": "WARDENStealer",
-        "count": 199
+        "count": 186
       },
       {
         "name": "Remcos",
-        "count": 157
+        "count": 174
       },
       {
         "name": "Cobalt Strike",
-        "count": 156
+        "count": 158
       },
       {
         "name": "Jackskid",
-        "count": 136
+        "count": 135
       },
       {
         "name": "PureRAT",
@@ -252,15 +555,15 @@
       },
       {
         "name": "VShell",
-        "count": 107
+        "count": 98
       },
       {
-        "name": "Unknown RAT",
-        "count": 60
+        "name": "Drifter",
+        "count": 62
       },
       {
         "name": "Unknown Stealer",
-        "count": 60
+        "count": 59
       }
     ],
     "historical": {
@@ -272,12 +575,12 @@
       "days_with_iocs": 0,
       "bot_activity_hours": 36,
       "time_filter_valid": true,
-      "current_36h_ioc_count": 4218,
-      "current_36h_botnet_c2_count": 1740,
-      "current_ioc_percentile": 94,
+      "current_36h_ioc_count": 4786,
+      "current_36h_botnet_c2_count": 1548,
+      "current_ioc_percentile": 96,
       "current_botnet_c2_percentile": 75,
-      "trailing_36h_ioc_percentile": 92,
-      "trailing_36h_botnet_c2_percentile": 87,
+      "trailing_36h_ioc_percentile": 94,
+      "trailing_36h_botnet_c2_percentile": 79,
       "percentile_baselines": {
         "current_ioc_percentile": {
           "source": "valid_local_daily_history",
@@ -431,34 +734,30 @@
       "source": "threatfox_optional",
       "status": "partial",
       "recent_api_status": "ok",
-      "count": 2995,
-      "count_7d": 15501,
-      "botnet_cc_count": 6632,
+      "count": 3785,
+      "count_7d": 16165,
+      "botnet_cc_count": 6506,
       "historical_export_status": "error",
       "historical_export_count": 0,
       "historical_export_format": null,
-      "hash_1d": "e9cad7431226d024afa36636836fff3e463307acaa84c33862bf470edce1b640",
-      "hash_7d": "faacee4b91df8a1810dbf519f17d57b886d67ca320d316eb11aadbe0cc65f0c0",
+      "hash_1d": "dd32df2c1b30f607d08d3b6fb2af99234314fbf207f3347a837f29e0a44c94cd",
+      "hash_7d": "e2b6232f4d9b6376376a1734bd1fdd78985aa8eb745e3cd3b2db3a2aba231d3e",
       "export_hash": null,
       "export_error": "json:threatfox_full_json_export: HTTP 403 | json:threatfox_full_json_export: HTTP 403 | csv:threatfox_full_csv_export: HTTP 403 | csv:threatfox_full_csv_export: HTTP 403"
     },
     {
       "source": "gdelt_fimi",
-      "status": "error",
-      "count": 0,
-      "raw_count": 0,
-      "core_count": 0,
-      "global_spillover_count": 0,
-      "rejected_count": 0,
-      "weighted_count": 0,
+      "status": "ok",
+      "count": 3,
+      "raw_count": 174,
+      "core_count": 2,
+      "global_spillover_count": 1,
+      "rejected_count": 171,
+      "weighted_count": 2.4,
       "queries": 3,
-      "ok_queries": 0,
-      "failed_queries": 3,
-      "errors": [
-        "gdelt_fimi_1: HTTP 429",
-        "gdelt_fimi_2: HTTP 429",
-        "gdelt_fimi_3: request failed (TypeError)"
-      ]
+      "ok_queries": 3,
+      "failed_queries": 0,
+      "errors": []
     },
     {
       "source": "euvsdisinfo_case_watch",
@@ -469,7 +768,7 @@
       "failed_queries": 2,
       "method": "gdelt_domain_restricted_artlist",
       "errors": [
-        "euvsdisinfo_case_watch_1: missing ArticleList articles array",
+        "euvsdisinfo_case_watch_1: request failed (TypeError)",
         "euvsdisinfo_case_watch_2: request failed (TypeError)"
       ]
     },
@@ -478,9 +777,9 @@
       "status": "partial",
       "derived": true,
       "independent_evidence": false,
-      "count": 0,
+      "count": 2,
       "method": "local_topic_keyword_mapping; no falsehood or TTP finding",
-      "applied_to_articles": 0
+      "applied_to_articles": 3
     }
   ],
   "drivers": [
@@ -488,12 +787,16 @@
     "43 CISA KEV additions in the last 30 days",
     "250 EPSS entries above the configured hot percentile query window (context only)",
     "Mean EPSS of recent KEV items: 0.2194",
-    "2995 ThreatFox IOCs in the last 1 day",
-    "6632 ThreatFox botnet/C2-like indicators in the last 7 days",
+    "3785 ThreatFox IOCs in the last 1 day",
+    "6506 ThreatFox botnet/C2-like indicators in the last 7 days",
     "ThreatFox historical approximation not fully active; conservative fallback scoring is capped and BAB/BWB should be read cautiously",
     "Bot state: BAB — Current C2 indicator pressure elevated",
     "Maritime narrative alert: not assessable (not_assessable)",
-    "FIMI-lite sources degraded or rate-limited; no corroborating source signal detected in this run"
+    "Maritime narrative pressure: not assessable (low confidence)",
+    "GDELT maritime/FIMI watch: 3 score-relevant articles in 36h after local maritime filtering",
+    "Maritime filter: 2 Core MARD-Eu, 1 Global Maritime Spillover, 171 rejected as broad/noisy context",
+    "EUvsDisinfo case watch: 0 maritime/FIMI candidate items in 90d",
+    "Narrative topic tags observed: Attribution and responsibility topics, Maritime law and sanctions topics"
   ],
   "assessment": {
     "label": "open-source cyber/exploit, IOC, bot-state and FIMI-lite telemetry",
@@ -503,6 +806,6 @@
     "no_proof_by_itself": true
   },
   "evidence_cards": [
-    "evidence_cards/20261204T063203_open_source_exploit_ioc_botstate_pressure.json"
+    "evidence_cards/20261204T122826_open_source_exploit_ioc_botstate_pressure.json"
   ]
 }
