@@ -9,42 +9,44 @@
     "source": "first_epss_top",
     "status": "ok",
     "count": 250,
-    "hash": "fd5815b6a6771cc9ffb8340367106c91bbe097cda259b7241232a90ddab65865"
+    "hash": "ef79e181a2f3e22800ac82103c382ab15ebfeef52b521416379bf4c30dc6b57f"
   },
   {
     "source": "first_epss_kev_enrichment",
     "status": "ok",
-    "count": 42,
-    "coverage_ratio": 0.9767441860465116
+    "count": 43,
+    "coverage_ratio": 1
   },
   {
     "source": "threatfox_optional",
     "status": "partial",
     "recent_api_status": "ok",
-    "count": 3785,
-    "count_7d": 16165,
-    "botnet_cc_count": 6506,
+    "count": 3926,
+    "count_7d": 16379,
+    "botnet_cc_count": 6404,
     "historical_export_status": "error",
     "historical_export_count": 0,
     "historical_export_format": null,
-    "hash_1d": "dd32df2c1b30f607d08d3b6fb2af99234314fbf207f3347a837f29e0a44c94cd",
-    "hash_7d": "e2b6232f4d9b6376376a1734bd1fdd78985aa8eb745e3cd3b2db3a2aba231d3e",
+    "hash_1d": "2e90f47a2f172eb04f7990035ee37162bd4b8d8e36b5855f221beb84013c8cb4",
+    "hash_7d": "1658ea267a892bb55cf84ff9bc674e8cde53e1dc7b70134701514a77d7b5a861",
     "export_hash": null,
     "export_error": "json:threatfox_full_json_export: HTTP 403 | json:threatfox_full_json_export: HTTP 403 | csv:threatfox_full_csv_export: HTTP 403 | csv:threatfox_full_csv_export: HTTP 403"
   },
   {
     "source": "gdelt_fimi",
-    "status": "ok",
+    "status": "partial",
     "count": 3,
-    "raw_count": 174,
+    "raw_count": 135,
     "core_count": 2,
     "global_spillover_count": 1,
-    "rejected_count": 171,
+    "rejected_count": 132,
     "weighted_count": 2.4,
     "queries": 3,
-    "ok_queries": 3,
-    "failed_queries": 0,
-    "errors": []
+    "ok_queries": 2,
+    "failed_queries": 1,
+    "errors": [
+      "gdelt_fimi_1: HTTP 429"
+    ]
   },
   {
     "source": "euvsdisinfo_case_watch",
@@ -55,7 +57,7 @@
     "failed_queries": 2,
     "method": "gdelt_domain_restricted_artlist",
     "errors": [
-      "euvsdisinfo_case_watch_1: request failed (TypeError)",
+      "euvsdisinfo_case_watch_1: missing ArticleList articles array",
       "euvsdisinfo_case_watch_2: request failed (TypeError)"
     ]
   },
