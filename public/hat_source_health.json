@@ -2,8 +2,8 @@
   {
     "source": "cisa_kev",
     "status": "ok",
-    "count": 1810,
-    "hash": "c376a07bbfb5b1b9e59210b4836b47fa7bd3008671f74b925a62e5821538f69f"
+    "count": 1811,
+    "hash": "7c7386ea07bfd9704f802f930eec81bf14f70f3f103cd441f1c9e14e60b2a27e"
   },
   {
     "source": "first_epss_top",
@@ -15,38 +15,39 @@
     "source": "first_epss_kev_enrichment",
     "status": "ok",
     "count": 42,
-    "coverage_ratio": 1
+    "coverage_ratio": 0.9767441860465116
   },
   {
     "source": "threatfox_optional",
     "status": "partial",
     "recent_api_status": "ok",
-    "count": 2025,
-    "count_7d": 14590,
-    "botnet_cc_count": 6938,
+    "count": 2995,
+    "count_7d": 15501,
+    "botnet_cc_count": 6632,
     "historical_export_status": "error",
     "historical_export_count": 0,
     "historical_export_format": null,
-    "hash_1d": "8d2172c477b6ce406fff5a5a3c4ba50594e6d0564319e7a56c178156d9c3ca34",
-    "hash_7d": "bdff92177362280cafd80fb1744b00d18c7c6401fb0c5e42b1e6e6b10a26e03c",
+    "hash_1d": "e9cad7431226d024afa36636836fff3e463307acaa84c33862bf470edce1b640",
+    "hash_7d": "faacee4b91df8a1810dbf519f17d57b886d67ca320d316eb11aadbe0cc65f0c0",
     "export_hash": null,
     "export_error": "json:threatfox_full_json_export: HTTP 403 | json:threatfox_full_json_export: HTTP 403 | csv:threatfox_full_csv_export: HTTP 403 | csv:threatfox_full_csv_export: HTTP 403"
   },
   {
     "source": "gdelt_fimi",
-    "status": "partial",
+    "status": "error",
     "count": 0,
-    "raw_count": 68,
+    "raw_count": 0,
     "core_count": 0,
     "global_spillover_count": 0,
-    "rejected_count": 68,
+    "rejected_count": 0,
     "weighted_count": 0,
     "queries": 3,
-    "ok_queries": 1,
-    "failed_queries": 2,
+    "ok_queries": 0,
+    "failed_queries": 3,
     "errors": [
-      "gdelt_fimi_1: request failed (TypeError)",
-      "gdelt_fimi_2: HTTP 429"
+      "gdelt_fimi_1: HTTP 429",
+      "gdelt_fimi_2: HTTP 429",
+      "gdelt_fimi_3: request failed (TypeError)"
     ]
   },
   {
@@ -58,8 +59,8 @@
     "failed_queries": 2,
     "method": "gdelt_domain_restricted_artlist",
     "errors": [
-      "euvsdisinfo_case_watch_1: HTTP 429",
-      "euvsdisinfo_case_watch_2: HTTP 429"
+      "euvsdisinfo_case_watch_1: missing ArticleList articles array",
+      "euvsdisinfo_case_watch_2: request failed (TypeError)"
     ]
   },
   {
