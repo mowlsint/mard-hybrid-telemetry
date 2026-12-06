@@ -21,31 +21,32 @@
     "source": "threatfox_optional",
     "status": "partial",
     "recent_api_status": "ok",
-    "count": 2281,
-    "count_7d": 17410,
-    "botnet_cc_count": 6348,
+    "count": 2590,
+    "count_7d": 17117,
+    "botnet_cc_count": 7033,
     "historical_export_status": "error",
     "historical_export_count": 0,
     "historical_export_format": null,
-    "hash_1d": "852c76cf3416520c99c5c8f6213de88f5cd9fcbbf61b81909c89fb2e8aeb622d",
-    "hash_7d": "67b2c7c29a3b2bc5a6189c4d24d080112453375f62be186257a761a225e84c48",
+    "hash_1d": "6aebfc9f96b0d27fa62cfe07c8a9bb06941f80a6d14bf797752b2aa0398a6b7d",
+    "hash_7d": "fcb2d941b2cbfb34f8ae7e7b274dccfa756537dac10f605e6b5544e62ae5b4a6",
     "export_hash": null,
     "export_error": "json:threatfox_full_json_export: HTTP 403 | json:threatfox_full_json_export: HTTP 403 | csv:threatfox_full_csv_export: HTTP 403 | csv:threatfox_full_csv_export: HTTP 403"
   },
   {
     "source": "gdelt_fimi",
-    "status": "partial",
-    "count": 1,
-    "raw_count": 3,
-    "core_count": 1,
+    "status": "error",
+    "count": 0,
+    "raw_count": 0,
+    "core_count": 0,
     "global_spillover_count": 0,
-    "rejected_count": 2,
-    "weighted_count": 1,
+    "rejected_count": 0,
+    "weighted_count": 0,
     "queries": 3,
-    "ok_queries": 1,
-    "failed_queries": 2,
+    "ok_queries": 0,
+    "failed_queries": 3,
     "errors": [
-      "gdelt_fimi_2: HTTP 429",
+      "gdelt_fimi_1: request failed (TypeError)",
+      "gdelt_fimi_2: request failed (TypeError)",
       "gdelt_fimi_3: request failed (TypeError)"
     ]
   },
@@ -59,7 +60,7 @@
     "method": "gdelt_domain_restricted_artlist",
     "errors": [
       "euvsdisinfo_case_watch_1: missing ArticleList articles array",
-      "euvsdisinfo_case_watch_2: HTTP 429"
+      "euvsdisinfo_case_watch_2: request failed (TypeError)"
     ]
   },
   {
@@ -69,6 +70,6 @@
     "independent_evidence": false,
     "count": 0,
     "method": "local_topic_keyword_mapping; no falsehood or TTP finding",
-    "applied_to_articles": 1
+    "applied_to_articles": 0
   }
 ]
