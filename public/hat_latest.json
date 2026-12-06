@@ -10,7 +10,7 @@
     "threatfox_baseline_limited": true
   },
   "observed_partial_score": null,
-  "generated_at": "2026-12-06T12:25:39.093Z",
+  "generated_at": "2026-12-06T18:23:25.671Z",
   "window_days": 30,
   "hat_score": 64,
   "level": "high",
@@ -51,12 +51,12 @@
     "finding": "reported malware infrastructure indicators; no social-bot or attribution finding",
     "basis": {
       "threshold_percentile": 75,
-      "ioc_current_percentile": 87,
-      "botnet_c2_current_percentile": 91,
-      "ioc_36h_percentile": 87,
-      "botnet_c2_36h_percentile": 87,
-      "ioc_36h_count": 3841,
-      "botnet_c2_36h_count": 1887,
+      "ioc_current_percentile": 91,
+      "botnet_c2_current_percentile": 83,
+      "ioc_36h_percentile": 89,
+      "botnet_c2_36h_percentile": 81,
+      "ioc_36h_count": 4089,
+      "botnet_c2_36h_count": 1652,
       "percentile_baselines": {
         "current_ioc_percentile": {
           "source": "valid_local_daily_history",
@@ -283,74 +283,74 @@
     },
     "threatfox": {
       "enabled": true,
-      "ioc_count_1d": 2562,
-      "ioc_count_7d": 17023,
-      "botnet_c2_count_1d": 1336,
-      "botnet_c2_count_7d": 6939,
+      "ioc_count_1d": 2778,
+      "ioc_count_7d": 17608,
+      "botnet_c2_count_1d": 1146,
+      "botnet_c2_count_7d": 7031,
       "threat_types_1d": [
         {
           "name": "botnet_cc",
-          "count": 1334
+          "count": 1143
         },
         {
           "name": "payload",
-          "count": 782
+          "count": 834
         },
         {
           "name": "payload_delivery",
-          "count": 446
+          "count": 801
         }
       ],
       "malware_families_1d": [
         {
           "name": "Unknown malware",
-          "count": 1146
-        },
-        {
-          "name": "Mirai",
-          "count": 203
-        },
-        {
-          "name": "StrelaStealer",
-          "count": 190
-        },
-        {
-          "name": "SalatStealer",
-          "count": 162
+          "count": 1187
         },
         {
           "name": "Unknown Loader",
-          "count": 130
+          "count": 475
         },
         {
-          "name": "Drifter",
-          "count": 73
+          "name": "StrelaStealer",
+          "count": 188
+        },
+        {
+          "name": "Coinminer",
+          "count": 186
+        },
+        {
+          "name": "Mirai",
+          "count": 111
         },
         {
           "name": "VShell",
-          "count": 62
+          "count": 88
+        },
+        {
+          "name": "Vidar",
+          "count": 73
         },
         {
           "name": "ClearFake",
-          "count": 61
+          "count": 55
         },
         {
           "name": "Unknown RAT",
-          "count": 54
+          "count": 53
         },
         {
           "name": "Mozi",
-          "count": 40
+          "count": 42
         }
       ],
       "botnet_families_7d": [
         {
           "name": "Unknown malware",
-          "count": 4673
+          "count": 4676
         },
         {
           "name": "Vidar",
-          "count": 286
+          "count": 347
         },
         {
           "name": "Remcos",
@@ -358,7 +358,7 @@
         },
         {
           "name": "Drifter",
-          "count": 160
+          "count": 163
         },
         {
           "name": "SalatStealer",
@@ -366,23 +366,23 @@
         },
         {
           "name": "Cobalt Strike",
-          "count": 144
+          "count": 148
         },
         {
           "name": "WARDENStealer",
-          "count": 120
+          "count": 119
         },
         {
           "name": "PureRAT",
-          "count": 101
+          "count": 102
         },
         {
           "name": "Jackskid",
-          "count": 93
+          "count": 92
         },
         {
           "name": "Mirai",
-          "count": 89
+          "count": 90
         }
       ],
       "historical": {
@@ -394,12 +394,12 @@
         "days_with_iocs": 0,
         "bot_activity_hours": 36,
         "time_filter_valid": true,
-        "current_36h_ioc_count": 3841,
-        "current_36h_botnet_c2_count": 1887,
-        "current_ioc_percentile": 87,
-        "current_botnet_c2_percentile": 91,
-        "trailing_36h_ioc_percentile": 87,
-        "trailing_36h_botnet_c2_percentile": 87,
+        "current_36h_ioc_count": 4089,
+        "current_36h_botnet_c2_count": 1652,
+        "current_ioc_percentile": 91,
+        "current_botnet_c2_percentile": 83,
+        "trailing_36h_ioc_percentile": 89,
+        "trailing_36h_botnet_c2_percentile": 81,
         "percentile_baselines": {
           "current_ioc_percentile": {
             "source": "valid_local_daily_history",
@@ -426,15 +426,15 @@
     },
     "optional_abusech": {
       "threatfox_enabled": true,
-      "threatfox_count": 2562,
-      "botnet_cc_count": 6939,
+      "threatfox_count": 2778,
+      "botnet_cc_count": 7031,
       "historical_export_status": "error"
     },
     "fimi_lite": {
       "enabled": true,
       "status": "partial",
       "score": null,
-      "observed_partial_score": 0,
+      "observed_partial_score": 1,
       "data_quality": {
         "state": "partial",
         "score_valid": false,
@@ -445,7 +445,7 @@
           "gdelt_fimi": "partial",
           "euvsdisinfo_case_watch": "error"
         },
-        "sample_limited": false
+        "sample_limited": true
       },
       "last_successful": null,
       "last_successful_age_hours": null,
@@ -454,27 +454,27 @@
       "source_state": {
         "external_ok": true,
         "external_errors": true,
-        "source_signal_present": false,
-        "note": "GDELT/EUvsDisinfo source access was degraded or rate-limited and no score-relevant maritime FIMI-lite signal was detected."
+        "source_signal_present": true,
+        "note": "FIMI-lite source state derived from open-source crawl health and score-relevant maritime/FIMI source signals."
       },
       "score_parts": {
-        "gdelt_narrative_pressure": 0,
+        "gdelt_narrative_pressure": 1,
         "euvsdisinfo_case_signal": 0,
         "disarm_tag_relevance": 0
       },
       "maritime_filter": {
         "schema": "mard-hat-maritime-filter-v1",
         "rule": "score only if headline or URL path contains a maritime anchor and a threat/FIMI anchor; Core MARD-Eu also requires a North/Baltic/Northern Europe anchor; Global Maritime Spillover is retained but down-weighted.",
-        "raw_unique_articles": 22,
-        "accepted_articles": 0,
-        "core_mard_eu_articles": 0,
+        "raw_unique_articles": 75,
+        "accepted_articles": 1,
+        "core_mard_eu_articles": 1,
         "global_maritime_spillover_articles": 0,
-        "rejected_as_noise_or_broad_context": 22,
-        "weighted_article_count": 0,
+        "rejected_as_noise_or_broad_context": 74,
+        "weighted_article_count": 1,
         "rejected_samples": [
           {
-            "title": "银河证券钢铁行业2027年度策略 ： 需求有望触底回升 ， 静待业绩改善",
-            "domain": "finance.jrj.com.cn",
+            "title": "Rusko chystá nové útoky , chce úplný black - out na Ukrajině , varoval Zelenskyj",
+            "domain": "ceskenoviny.cz",
             "reason": "missing_required_maritime_threat_region_combination",
             "matched": {
               "maritime": [],
@@ -484,72 +484,8 @@
             }
           },
           {
-            "title": "CIA chief says Russia wont end Ukraine war this winter , touts Trump strategic patience on Iran",
-            "domain": "bozemandailychronicle.com",
-            "reason": "missing_required_maritime_threat_region_combination",
-            "matched": {
-              "maritime": [],
-              "threat_fimi": [
-                "russia",
-                "ukraine"
-              ],
-              "region": [],
-              "global_spillover": [
-                "iran"
-              ]
-            }
-          },
-          {
-            "title": "CIA chief says Russia wont end Ukraine war this winter , touts Trump strategic patience on Iran | Nation",
-            "domain": "cecildaily.com",
-            "reason": "missing_required_maritime_threat_region_combination",
-            "matched": {
-              "maritime": [],
-              "threat_fimi": [
-                "russia",
-                "ukraine"
-              ],
-              "region": [],
-              "global_spillover": [
-                "iran"
-              ]
-            }
-          },
-          {
-            "title": "CIA chief says Russia wont end Ukraine war this winter , touts Trump strategic patience on Iran | National",
-            "domain": "union-bulletin.com",
-            "reason": "missing_required_maritime_threat_region_combination",
-            "matched": {
-              "maritime": [],
-              "threat_fimi": [
-                "russia",
-                "ukraine"
-              ],
-              "region": [],
-              "global_spillover": [
-                "iran"
-              ]
-            }
-          },
-          {
-            "title": "Trump says US waiting on Iran , claims blockade cost Tehran more than $30 billion in oil revenue",
-            "domain": "peakoil.com",
-            "reason": "missing_required_maritime_threat_region_combination",
-            "matched": {
-              "maritime": [],
-              "threat_fimi": [
-                "blockade"
-              ],
-              "region": [],
-              "global_spillover": [
-                "iran",
-                "tehran"
-              ]
-            }
-          },
-          {
-            "title": "Drejtori i CIA - s : Irani do të mbetet pa asnjë të ardhur nga nafta deri në fund të vitit , për herë të parë në 47 vjet",
-            "domain": "24-ore.com",
+            "title": "2027 m . rinkimai : jautrios temos ir politikų manipuliacijos",
+            "domain": "delfi.lt",
             "reason": "missing_required_maritime_threat_region_combination",
             "matched": {
               "maritime": [],
@@ -559,24 +495,65 @@
             }
           },
           {
-            "title": "IRAN STANDOFF : Foreign Minister Admits U . S . Sanctions Are Hurting Tehran , Warns Renewed War Could Erupt At Any Moment",
-            "domain": "theyeshivaworld.com",
+            "title": "Niepokojące doniesienia . Putin wydał polecenie na wypadek wojny z NATO",
+            "domain": "wiadomosci.dziennik.pl",
             "reason": "missing_required_maritime_threat_region_combination",
             "matched": {
               "maritime": [],
               "threat_fimi": [
-                "sanctions"
+                "nato"
               ],
               "region": [],
-              "global_spillover": [
-                "iran",
-                "tehran"
-              ]
+              "global_spillover": []
             }
           },
           {
-            "title": "Лавров коротко описал глобальную стратегию России в мире",
-            "domain": "news.mail.ru",
+            "title": "MI6 : Προειδοποίηση για κλιμάκωση ρωσικού υβριδικού πολέμου",
+            "domain": "euro2day.gr",
+            "reason": "missing_required_maritime_threat_region_combination",
+            "matched": {
+              "maritime": [],
+              "threat_fimi": [],
+              "region": [],
+              "global_spillover": []
+            }
+          },
+          {
+            "title": "В Тверской области РФ после атаки дронов горит стратегический химический завод",
+            "domain": "glavred.info",
+            "reason": "missing_required_maritime_threat_region_combination",
+            "matched": {
+              "maritime": [],
+              "threat_fimi": [],
+              "region": [],
+              "global_spillover": []
+            }
+          },
+          {
+            "title": "З окупованої Херсонщини врятували ще чотирьох дітей – Bring Kids Back UA",
+            "domain": "obozrevatel.com",
+            "reason": "missing_required_maritime_threat_region_combination",
+            "matched": {
+              "maritime": [],
+              "threat_fimi": [],
+              "region": [],
+              "global_spillover": []
+            }
+          },
+          {
+            "title": "러시아 드론 , 우크라 크리스마스 트리 앞 사람들 공격 … 아기 2명 등 5명 부상",
+            "domain": "segye.com",
+            "reason": "missing_required_maritime_threat_region_combination",
+            "matched": {
+              "maritime": [],
+              "threat_fimi": [],
+              "region": [],
+              "global_spillover": []
+            }
+          },
+          {
+            "title": "US defense chief presses for massive Pentagon spending boost",
+            "domain": "kelo.com",
             "reason": "missing_required_maritime_threat_region_combination",
             "matched": {
               "maritime": [],
@@ -590,19 +567,82 @@
       "gdelt": {
         "timespan": "36h",
         "query_count": 3,
-        "article_count": 22,
+        "article_count": 75,
         "unique_articles_raw": null,
         "unique_articles": null,
-        "observed_articles": 22,
-        "sample_limited": false,
-        "core_mard_eu_articles": 0,
+        "observed_articles": 75,
+        "sample_limited": true,
+        "core_mard_eu_articles": 1,
         "global_maritime_spillover_articles": 0,
-        "rejected_articles": 22,
+        "rejected_articles": 74,
         "weighted_articles": null,
         "historical_percentile": null,
-        "top_domains": [],
-        "sample": [],
-        "articles": []
+        "top_domains": [
+          {
+            "name": "helsinkitimes.com",
+            "count": 1
+          }
+        ],
+        "sample": [
+          {
+            "title": "Finland confirms explosion on Russian warship near its maritime border",
+            "url": "https://www.helsinkitimes.com/world-int/29482-finland-confirms-explosion-on-russian-warship-near-its-maritime-border.html",
+            "domain": "helsinkitimes.com",
+            "language": "English",
+            "source_country": null,
+            "seen_date": "20261205T123000Z",
+            "query": "(GPS OR GNSS OR jamming OR drones OR \"critical infrastructure\") (Baltic OR maritime OR port OR cable OR pipeline OR NATO OR Russia)",
+            "maritime_relevance": {
+              "accepted": true,
+              "classification_basis": "headline_and_url_path_only",
+              "classification": "core_mard_eu",
+              "weight": 1,
+              "reason": "maritime+threat+regional_anchor",
+              "matched": {
+                "maritime": [
+                  "maritime"
+                ],
+                "threat_fimi": [
+                  "russian"
+                ],
+                "region": [
+                  "finland"
+                ],
+                "global_spillover": []
+              }
+            }
+          }
+        ],
+        "articles": [
+          {
+            "title": "Finland confirms explosion on Russian warship near its maritime border",
+            "url": "https://www.helsinkitimes.com/world-int/29482-finland-confirms-explosion-on-russian-warship-near-its-maritime-border.html",
+            "domain": "helsinkitimes.com",
+            "language": "English",
+            "source_country": null,
+            "seen_date": "20261205T123000Z",
+            "query": "(GPS OR GNSS OR jamming OR drones OR \"critical infrastructure\") (Baltic OR maritime OR port OR cable OR pipeline OR NATO OR Russia)",
+            "maritime_relevance": {
+              "accepted": true,
+              "classification_basis": "headline_and_url_path_only",
+              "classification": "core_mard_eu",
+              "weight": 1,
+              "reason": "maritime+threat+regional_anchor",
+              "matched": {
+                "maritime": [
+                  "maritime"
+                ],
+                "threat_fimi": [
+                  "russian"
+                ],
+                "region": [
+                  "finland"
+                ],
+                "global_spillover": []
+              }
+            }
+          }
+        ]
       },
       "euvsdisinfo": {
         "timespan": "90d",
@@ -622,18 +662,18 @@
         {
           "source": "gdelt_fimi",
           "status": "partial",
-          "count": 0,
-          "raw_count": 22,
-          "core_count": 0,
+          "count": 1,
+          "raw_count": 75,
+          "core_count": 1,
           "global_spillover_count": 0,
-          "rejected_count": 22,
-          "weighted_count": 0,
+          "rejected_count": 74,
+          "weighted_count": 1,
           "queries": 3,
           "ok_queries": 1,
           "failed_queries": 2,
           "errors": [
             "gdelt_fimi_1: HTTP 429",
-            "gdelt_fimi_3: HTTP 429"
+            "gdelt_fimi_2: HTTP 429"
           ]
         },
         {
@@ -645,7 +685,7 @@
           "failed_queries": 2,
           "method": "gdelt_domain_restricted_artlist",
           "errors": [
-            "euvsdisinfo_case_watch_1: HTTP 429",
+            "euvsdisinfo_case_watch_1: missing ArticleList articles array",
             "euvsdisinfo_case_watch_2: HTTP 429"
           ]
         },
@@ -656,7 +696,7 @@
           "independent_evidence": false,
           "count": 0,
           "method": "local_topic_keyword_mapping; no falsehood or TTP finding",
-          "applied_to_articles": 0
+          "applied_to_articles": 1
         }
       ],
       "history": {
@@ -671,12 +711,15 @@
     "45 CISA KEV additions in the last 30 days",
     "250 EPSS entries above the configured hot percentile query window (context only)",
     "Mean EPSS of recent KEV items: 0.2041",
-    "2562 ThreatFox IOCs in the last 1 day",
-    "6939 ThreatFox botnet/C2-like indicators in the last 7 days",
+    "2778 ThreatFox IOCs in the last 1 day",
+    "7031 ThreatFox botnet/C2-like indicators in the last 7 days",
     "ThreatFox historical approximation not fully active; conservative fallback scoring is capped and BAB/BWB should be read cautiously",
     "Bot state: BAB — Current C2 indicator pressure elevated",
     "Maritime narrative alert: not assessable (not_assessable)",
-    "FIMI-lite sources degraded or rate-limited; no corroborating source signal detected in this run"
+    "Maritime narrative pressure: not assessable (low confidence)",
+    "GDELT maritime/FIMI watch: 0 score-relevant articles in 36h after local maritime filtering",
+    "Maritime filter: 1 Core MARD-Eu, 0 Global Maritime Spillover, 74 rejected as broad/noisy context",
+    "EUvsDisinfo case watch: 0 maritime/FIMI candidate items in 90d"
   ],
   "source_health": [
     {
@@ -701,32 +744,32 @@
       "source": "threatfox_optional",
       "status": "partial",
       "recent_api_status": "ok",
-      "count": 2562,
-      "count_7d": 17023,
-      "botnet_cc_count": 6939,
+      "count": 2778,
+      "count_7d": 17608,
+      "botnet_cc_count": 7031,
       "historical_export_status": "error",
       "historical_export_count": 0,
       "historical_export_format": null,
-      "hash_1d": "6ef60857332eaf2140bdf707fdf0a0cd63a4133d1331ef75cece6d44516db9b7",
-      "hash_7d": "140dcedcf4814d387304a13a09f86627fa98558a3e37c6a22ea9f1c5e3cac19a",
+      "hash_1d": "b9d41352087ddb06d6a1d2261a8ed93825e9085f70d194e1d8064fe1c46e0398",
+      "hash_7d": "43a2b54aab7e7f0d411b726ef815c24e2e394b07d229cb8537e0facc7735f2df",
       "export_hash": null,
       "export_error": "json:threatfox_full_json_export: HTTP 403 | json:threatfox_full_json_export: HTTP 403 | csv:threatfox_full_csv_export: HTTP 403 | csv:threatfox_full_csv_export: HTTP 403"
     },
     {
       "source": "gdelt_fimi",
       "status": "partial",
-      "count": 0,
-      "raw_count": 22,
-      "core_count": 0,
+      "count": 1,
+      "raw_count": 75,
+      "core_count": 1,
       "global_spillover_count": 0,
-      "rejected_count": 22,
-      "weighted_count": 0,
+      "rejected_count": 74,
+      "weighted_count": 1,
       "queries": 3,
       "ok_queries": 1,
       "failed_queries": 2,
       "errors": [
         "gdelt_fimi_1: HTTP 429",
-        "gdelt_fimi_3: HTTP 429"
+        "gdelt_fimi_2: HTTP 429"
       ]
     },
     {
@@ -738,7 +781,7 @@
       "failed_queries": 2,
       "method": "gdelt_domain_restricted_artlist",
       "errors": [
-        "euvsdisinfo_case_watch_1: HTTP 429",
+        "euvsdisinfo_case_watch_1: missing ArticleList articles array",
         "euvsdisinfo_case_watch_2: HTTP 429"
       ]
     },
@@ -749,7 +792,7 @@
       "independent_evidence": false,
       "count": 0,
       "method": "local_topic_keyword_mapping; no falsehood or TTP finding",
-      "applied_to_articles": 0
+      "applied_to_articles": 1
     }
   ],
   "source_health_map": {
@@ -784,17 +827,18 @@
   },
   "obscuration_context": {
     "schema": "mard-hat-obscuration-context-v1",
-    "level": "low",
+    "level": "watch",
     "signals": [
       "current bot/IOC proxy telemetry is elevated (BAB)",
-      "1887 botnet/C2-like indicators in the current 36h window",
+      "1652 botnet/C2-like indicators in the current 36h window",
+      "1 score-relevant Core MARD-Eu maritime/FIMI articles",
       "partial/degraded source access: threatfox_optional, gdelt_fimi, euvsdisinfo_case_watch, disarm_aligned_taxonomy"
     ],
     "explanation": "This is not proof that botnets or narratives are intentionally hiding maritime events. It marks conditions compatible with information fog or obscuration: elevated botnet/C2 proxy telemetry can support access, spam, amplification or disruption infrastructure, while broad narrative volume can bury or blur maritime/security signals. Source rate-limits or partial fetches can add analytical blind spots.",
     "claim_limit": "Context only. No attribution, no proof of coordination, and no proof of sabotage or disinformation by itself."
   },
   "evidence_cards": [
-    "evidence_cards/20261206T122539_open_source_exploit_ioc_botstate_pressure.json"
+    "evidence_cards/20261206T182325_open_source_exploit_ioc_botstate_pressure.json"
   ],
   "downloads": {
     "analyst_bundle": "downloads/hat_analyst_bundle_latest.json",
