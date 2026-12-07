@@ -9,7 +9,7 @@
     "source": "first_epss_top",
     "status": "ok",
     "count": 250,
-    "hash": "2e22042cbc25e7ae7e0c070e6addd6fb4a09b1a3ae8be3d01d63fd7336086438"
+    "hash": "42e615379731cdd233c5d46ed1f7c624176f81aee5a1273e2ce0f8353f459d62"
   },
   {
     "source": "first_epss_kev_enrichment",
@@ -21,33 +21,31 @@
     "source": "threatfox_optional",
     "status": "partial",
     "recent_api_status": "ok",
-    "count": 3508,
-    "count_7d": 19205,
-    "botnet_cc_count": 7811,
+    "count": 3006,
+    "count_7d": 19038,
+    "botnet_cc_count": 7816,
     "historical_export_status": "error",
     "historical_export_count": 0,
     "historical_export_format": null,
-    "hash_1d": "09a4697cd9cf3d1e09ce675ff5ee25cc43dc9fd60991595ecdf25188da93f092",
-    "hash_7d": "94f167172c4f8ace3113d24dcaa618e95c64d455011dd8b2463728d2a3900fdb",
+    "hash_1d": "95f45fd8c58ed6d8fc2d39d41b410de1a9b0d6059c9234d0a5013f447e7f5754",
+    "hash_7d": "17f09e66de1786562e1a225170de3746aa5942ca71b57119e6bbbeff719e7ac1",
     "export_hash": null,
     "export_error": "json:threatfox_full_json_export: HTTP 403 | json:threatfox_full_json_export: HTTP 403 | csv:threatfox_full_csv_export: HTTP 403 | csv:threatfox_full_csv_export: HTTP 403"
   },
   {
     "source": "gdelt_fimi",
-    "status": "error",
+    "status": "partial",
     "count": 0,
-    "raw_count": 0,
+    "raw_count": 14,
     "core_count": 0,
     "global_spillover_count": 0,
-    "rejected_count": 0,
+    "rejected_count": 14,
     "weighted_count": 0,
     "queries": 3,
-    "ok_queries": 0,
-    "failed_queries": 3,
+    "ok_queries": 2,
+    "failed_queries": 1,
     "errors": [
-      "gdelt_fimi_1: HTTP 429",
-      "gdelt_fimi_2: request failed (TypeError)",
-      "gdelt_fimi_3: request failed (TypeError)"
+      "gdelt_fimi_3: HTTP 429"
     ]
   },
   {
@@ -59,8 +57,8 @@
     "failed_queries": 2,
     "method": "gdelt_domain_restricted_artlist",
     "errors": [
-      "euvsdisinfo_case_watch_1: request failed (TypeError)",
-      "euvsdisinfo_case_watch_2: request failed (TypeError)"
+      "euvsdisinfo_case_watch_1: missing ArticleList articles array",
+      "euvsdisinfo_case_watch_2: HTTP 429"
     ]
   },
   {
