@@ -14,38 +14,39 @@
   {
     "source": "first_epss_kev_enrichment",
     "status": "ok",
-    "count": 42,
+    "count": 36,
     "coverage_ratio": 1
   },
   {
     "source": "threatfox_optional",
     "status": "partial",
     "recent_api_status": "ok",
-    "count": 2500,
-    "count_7d": 19805,
-    "botnet_cc_count": 9511,
+    "count": 2388,
+    "count_7d": 19602,
+    "botnet_cc_count": 9345,
     "historical_export_status": "error",
     "historical_export_count": 0,
     "historical_export_format": null,
-    "hash_1d": "79d049c7de84e29a3bf15c874a0800c9f037c3257db1d9a242054ac5035a4f75",
-    "hash_7d": "f97616378579de4aa15ac5a9314c4d0fdad9c17dc3a66fcb260de11e615aa00a",
+    "hash_1d": "86dc877e850391ba82760a83237b20d39ce18b80731afb5aa2321a3805023259",
+    "hash_7d": "13ea47e88bb6d7f569f94954e1cabf01f0e89052b1efa47a7edbc6ace1e65634",
     "export_hash": null,
     "export_error": "json:threatfox_full_json_export: HTTP 403 | json:threatfox_full_json_export: HTTP 403 | csv:threatfox_full_csv_export: HTTP 403 | csv:threatfox_full_csv_export: HTTP 403"
   },
   {
     "source": "gdelt_fimi",
     "status": "partial",
-    "count": 3,
-    "raw_count": 37,
+    "count": 0,
+    "raw_count": 63,
     "core_count": 0,
-    "global_spillover_count": 3,
-    "rejected_count": 34,
-    "weighted_count": 1.2,
+    "global_spillover_count": 0,
+    "rejected_count": 63,
+    "weighted_count": 0,
     "queries": 3,
-    "ok_queries": 2,
-    "failed_queries": 1,
+    "ok_queries": 1,
+    "failed_queries": 2,
     "errors": [
-      "gdelt_fimi_3: HTTP 429"
+      "gdelt_fimi_1: HTTP 429",
+      "gdelt_fimi_2: HTTP 429"
     ]
   },
   {
@@ -57,8 +58,8 @@
     "failed_queries": 2,
     "method": "gdelt_domain_restricted_artlist",
     "errors": [
-      "euvsdisinfo_case_watch_1: HTTP 429",
-      "euvsdisinfo_case_watch_2: HTTP 429"
+      "euvsdisinfo_case_watch_1: missing ArticleList articles array",
+      "euvsdisinfo_case_watch_2: missing ArticleList articles array"
     ]
   },
   {
@@ -66,8 +67,8 @@
     "status": "partial",
     "derived": true,
     "independent_evidence": false,
-    "count": 1,
+    "count": 0,
     "method": "local_topic_keyword_mapping; no falsehood or TTP finding",
-    "applied_to_articles": 3
+    "applied_to_articles": 0
   }
 ]

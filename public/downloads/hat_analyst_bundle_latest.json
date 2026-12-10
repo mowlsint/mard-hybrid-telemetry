@@ -1,6 +1,6 @@
 {
   "schema": "mard-hat-analyst-download-bundle-v1",
-  "generated_at": "2026-12-09T18:26:16.290Z",
+  "generated_at": "2026-12-10T00:48:15.092Z",
   "scoring_version": "0.2.0",
   "data_quality": {
     "state": "valid",
@@ -11,14 +11,14 @@
   },
   "created_for": "analyst re-use; no secrets; no raw Auth-Key material",
   "score": {
-    "hat_score": 61,
-    "level": "high",
+    "hat_score": 57,
+    "level": "watch",
     "interpretation": {
-      "percentage": 61,
-      "label": "high",
-      "color": "deep orange",
-      "css": "high",
-      "meaning": "high contextual pressure",
+      "percentage": 57,
+      "label": "watch",
+      "color": "orange",
+      "css": "watch",
+      "meaning": "watch-level contextual pressure",
       "scale": "0-100 contextual pressure; not probability"
     },
     "trend": "stable",
@@ -28,12 +28,12 @@
       "points": 57,
       "minimum_days": 14,
       "mean_hat_score": 58.3,
-      "delta_from_mean": 2.7
+      "delta_from_mean": -1.3
     },
     "score_parts": {
-      "kev_recent_7d": 63,
+      "kev_recent_7d": 50,
       "kev_recent_30d": 100,
-      "kev_epss_mean": 20,
+      "kev_epss_mean": 19,
       "threatfox_ioc_current": 65,
       "threatfox_botnet_c2_36h": 65
     },
@@ -55,8 +55,8 @@
       "botnet_c2_current_percentile": 95,
       "ioc_36h_percentile": 68,
       "botnet_c2_36h_percentile": 86,
-      "ioc_36h_count": 3272,
-      "botnet_c2_36h_count": 1959,
+      "ioc_36h_count": 3226,
+      "botnet_c2_36h_count": 1977,
       "percentile_baselines": {
         "current_ioc_percentile": {
           "source": "valid_local_daily_history",
@@ -94,8 +94,7 @@
     "level": "low",
     "signals": [
       "current bot/IOC proxy telemetry is elevated (BAB)",
-      "1959 botnet/C2-like indicators in the current 36h window",
-      "3 Global Maritime Spillover articles retained with lower weight",
+      "1977 botnet/C2-like indicators in the current 36h window",
       "partial/degraded source access: threatfox_optional, gdelt_fimi, euvsdisinfo_case_watch, disarm_aligned_taxonomy"
     ],
     "explanation": "This is not proof that botnets or narratives are intentionally hiding maritime events. It marks conditions compatible with information fog or obscuration: elevated botnet/C2 proxy telemetry can support access, spam, amplification or disruption infrastructure, while broad narrative volume can bury or blur maritime/security signals. Source rate-limits or partial fetches can add analytical blind spots.",
@@ -106,9 +105,9 @@
     "data_quality": {
       "state": "partial",
       "score_valid": false,
-      "successful_queries": 2,
+      "successful_queries": 1,
       "expected_queries": 5,
-      "coverage_ratio": 0.4,
+      "coverage_ratio": 0.2,
       "sources": {
         "gdelt_fimi": "partial",
         "euvsdisinfo_case_watch": "error"
@@ -121,16 +120,16 @@
     "maritime_filter": {
       "schema": "mard-hat-maritime-filter-v1",
       "rule": "score only if headline or URL path contains a maritime anchor and a threat/FIMI anchor; Core MARD-Eu also requires a North/Baltic/Northern Europe anchor; Global Maritime Spillover is retained but down-weighted.",
-      "raw_unique_articles": 37,
-      "accepted_articles": 3,
+      "raw_unique_articles": 63,
+      "accepted_articles": 0,
       "core_mard_eu_articles": 0,
-      "global_maritime_spillover_articles": 3,
-      "rejected_as_noise_or_broad_context": 34,
-      "weighted_article_count": 1.2,
+      "global_maritime_spillover_articles": 0,
+      "rejected_as_noise_or_broad_context": 63,
+      "weighted_article_count": 0,
       "rejected_samples": [
         {
-          "title": "Rusyada Leningrad nükleer buzkıranı denize indirildi",
-          "domain": "haberler.com",
+          "title": "Kash Patel makes unannounced Moscow trip , first by an FBI director since 2013",
+          "domain": "theguardian.com",
           "reason": "missing_required_maritime_threat_region_combination",
           "matched": {
             "maritime": [],
@@ -140,8 +139,8 @@
           }
         },
         {
-          "title": "Viron pministeri laivaiskuista Itämerellä : Ukrainalla on oikeus puolustaa itsen",
-          "domain": "yle.fi",
+          "title": "Sri Lanka Quiet Drift towards the US and Israel – Sri Lanka Guardian",
+          "domain": "slguardian.org",
           "reason": "missing_required_maritime_threat_region_combination",
           "matched": {
             "maritime": [],
@@ -151,8 +150,8 @@
           }
         },
         {
-          "title": "Elárulta Zelenszkij , mire menne ki a játék Ukrajna EU - csatlakozásával",
-          "domain": "portfolio.hu",
+          "title": "Російський дизель у Центральній Азії - імпорт Туреччини зріс",
+          "domain": "zn.ua",
           "reason": "missing_required_maritime_threat_region_combination",
           "matched": {
             "maritime": [],
@@ -162,8 +161,34 @@
           }
         },
         {
-          "title": "Росія втратила можливість вивозити награбовану агропродукцію з ТОТ через азовські порти",
-          "domain": "uainfo.org",
+          "title": "Dutch police say Rotterdam hydrogen pipeline fire may have been started deliberately",
+          "domain": "cecildaily.com",
+          "reason": "missing_required_maritime_threat_region_combination",
+          "matched": {
+            "maritime": [
+              "pipeline"
+            ],
+            "threat_fimi": [],
+            "region": [],
+            "global_spillover": []
+          }
+        },
+        {
+          "title": "Kalypso Offshore Energy Awarded Funding in Third Round of The Crown Estate Supply Chain Accelerator Programme",
+          "domain": "chathamdailynews.ca",
+          "reason": "missing_required_maritime_threat_region_combination",
+          "matched": {
+            "maritime": [
+              "offshore"
+            ],
+            "threat_fimi": [],
+            "region": [],
+            "global_spillover": []
+          }
+        },
+        {
+          "title": "Wiceszef MON o odnalezionym obiekcie nad Bałtykiem . „ Z dużym prawdopodobieństwem",
+          "domain": "wiadomosci.radiozet.pl",
           "reason": "missing_required_maritime_threat_region_combination",
           "matched": {
             "maritime": [],
@@ -173,45 +198,28 @@
           }
         },
         {
-          "title": "黄仁勋 ， 当代华犹第一人 - 博客",
-          "domain": "blog.wenxuecity.com",
+          "title": "Russia intends to take control of Zaporizhzhia region in South Ukraine , says Putin",
+          "domain": "russiaherald.com",
           "reason": "missing_required_maritime_threat_region_combination",
           "matched": {
             "maritime": [],
-            "threat_fimi": [],
+            "threat_fimi": [
+              "russia",
+              "ukraine"
+            ],
             "region": [],
             "global_spillover": []
           }
         },
         {
-          "title": "Принято постановление Обращение Думы против коалиции желающих на Украине ддержат в заложника",
-          "domain": "leo-mosk.livejournal.com",
+          "title": "Ambrey Warns of Hazard from Drifting USVs and More Ukrainian Attacks",
+          "domain": "maritime-executive.com",
           "reason": "missing_required_maritime_threat_region_combination",
           "matched": {
             "maritime": [],
-            "threat_fimi": [],
-            "region": [],
-            "global_spillover": []
-          }
-        },
-        {
-          "title": "Avrupanın iki glü liderinden sürpriz hamle ! Aralarındaki uçurum bir anda nasıl kapandı ? Asıl mesele başka",
-          "domain": "hurriyet.com.tr",
-          "reason": "missing_required_maritime_threat_region_combination",
-          "matched": {
-            "maritime": [],
-            "threat_fimi": [],
-            "region": [],
-            "global_spillover": []
-          }
-        },
-        {
-          "title": "Otopark cezasını ödemeyenlere şaşırtan ceza : Bu uygulama yasal mı ? Ev sahipleri ve kiracılar dikkat",
-          "domain": "hurriyet.com.tr",
-          "reason": "missing_required_maritime_threat_region_combination",
-          "matched": {
-            "maritime": [],
-            "threat_fimi": [],
+            "threat_fimi": [
+              "attacks"
+            ],
             "region": [],
             "global_spillover": []
           }
@@ -221,214 +229,19 @@
     "gdelt_summary": {
       "timespan": "36h",
       "query_count": 3,
-      "article_count": 38,
+      "article_count": 63,
       "unique_articles_raw": null,
       "unique_articles": null,
-      "observed_articles": 37,
+      "observed_articles": 63,
       "sample_limited": false,
       "core_mard_eu_articles": 0,
-      "global_maritime_spillover_articles": 3,
-      "rejected_articles": 34,
+      "global_maritime_spillover_articles": 0,
+      "rejected_articles": 63,
       "weighted_articles": null,
       "historical_percentile": null,
-      "top_domains": [
-        {
-          "name": "iraqsun.com",
-          "count": 1
-        },
-        {
-          "name": "laosnews.net",
-          "count": 1
-        },
-        {
-          "name": "russiaherald.com",
-          "count": 1
-        }
-      ],
-      "sample": [
-        {
-          "title": "Explainer : What behind frequent tanker attacks in Strait of Hormuz",
-          "url": "http://www.iraqsun.com/news/279492391/explainer-what-behind-frequent-tanker-attacks-in-strait-of-hormuz",
-          "domain": "iraqsun.com",
-          "language": "English",
-          "source_country": "Iraq",
-          "seen_date": "20261209T063000Z",
-          "query": "(\"Russian-linked ships\" OR \"shadow fleet\" OR tanker OR sanctions OR \"oil tanker\") (NATO OR EU OR piracy OR sabotage OR blockade OR inspection)",
-          "maritime_relevance": {
-            "accepted": true,
-            "classification_basis": "headline_and_url_path_only",
-            "classification": "global_maritime_spillover",
-            "weight": 0.4,
-            "reason": "maritime+threat+global_spillover_anchor",
-            "matched": {
-              "maritime": [
-                "tanker",
-                "strait"
-              ],
-              "threat_fimi": [
-                "attacks"
-              ],
-              "region": [],
-              "global_spillover": [
-                "hormuz",
-                "strait"
-              ]
-            }
-          }
-        },
-        {
-          "title": "Explainer : What behind frequent tanker attacks in Strait of Hormuz",
-          "url": "http://www.laosnews.net/news/279492391/explainer-what-behind-frequent-tanker-attacks-in-strait-of-hormuz",
-          "domain": "laosnews.net",
-          "language": "English",
-          "source_country": "United States",
-          "seen_date": "20261209T063000Z",
-          "query": "(\"Russian-linked ships\" OR \"shadow fleet\" OR tanker OR sanctions OR \"oil tanker\") (NATO OR EU OR piracy OR sabotage OR blockade OR inspection)",
-          "maritime_relevance": {
-            "accepted": true,
-            "classification_basis": "headline_and_url_path_only",
-            "classification": "global_maritime_spillover",
-            "weight": 0.4,
-            "reason": "maritime+threat+global_spillover_anchor",
-            "matched": {
-              "maritime": [
-                "tanker",
-                "strait"
-              ],
-              "threat_fimi": [
-                "attacks"
-              ],
-              "region": [],
-              "global_spillover": [
-                "hormuz",
-                "strait"
-              ]
-            }
-          }
-        },
-        {
-          "title": "Explainer : What behind frequent tanker attacks in Strait of Hormuz",
-          "url": "http://www.russiaherald.com/news/279492391/explainer-what-behind-frequent-tanker-attacks-in-strait-of-hormuz",
-          "domain": "russiaherald.com",
-          "language": "English",
-          "source_country": "Russia",
-          "seen_date": "20261209T063000Z",
-          "query": "(\"Russian-linked ships\" OR \"shadow fleet\" OR tanker OR sanctions OR \"oil tanker\") (NATO OR EU OR piracy OR sabotage OR blockade OR inspection)",
-          "maritime_relevance": {
-            "accepted": true,
-            "classification_basis": "headline_and_url_path_only",
-            "classification": "global_maritime_spillover",
-            "weight": 0.4,
-            "reason": "maritime+threat+global_spillover_anchor",
-            "matched": {
-              "maritime": [
-                "tanker",
-                "strait"
-              ],
-              "threat_fimi": [
-                "attacks"
-              ],
-              "region": [],
-              "global_spillover": [
-                "hormuz",
-                "strait"
-              ]
-            }
-          }
-        }
-      ],
-      "articles": [
-        {
-          "title": "Explainer : What behind frequent tanker attacks in Strait of Hormuz",
-          "url": "http://www.iraqsun.com/news/279492391/explainer-what-behind-frequent-tanker-attacks-in-strait-of-hormuz",
-          "domain": "iraqsun.com",
-          "language": "English",
-          "source_country": "Iraq",
-          "seen_date": "20261209T063000Z",
-          "query": "(\"Russian-linked ships\" OR \"shadow fleet\" OR tanker OR sanctions OR \"oil tanker\") (NATO OR EU OR piracy OR sabotage OR blockade OR inspection)",
-          "maritime_relevance": {
-            "accepted": true,
-            "classification_basis": "headline_and_url_path_only",
-            "classification": "global_maritime_spillover",
-            "weight": 0.4,
-            "reason": "maritime+threat+global_spillover_anchor",
-            "matched": {
-              "maritime": [
-                "tanker",
-                "strait"
-              ],
-              "threat_fimi": [
-                "attacks"
-              ],
-              "region": [],
-              "global_spillover": [
-                "hormuz",
-                "strait"
-              ]
-            }
-          }
-        },
-        {
-          "title": "Explainer : What behind frequent tanker attacks in Strait of Hormuz",
-          "url": "http://www.laosnews.net/news/279492391/explainer-what-behind-frequent-tanker-attacks-in-strait-of-hormuz",
-          "domain": "laosnews.net",
-          "language": "English",
-          "source_country": "United States",
-          "seen_date": "20261209T063000Z",
-          "query": "(\"Russian-linked ships\" OR \"shadow fleet\" OR tanker OR sanctions OR \"oil tanker\") (NATO OR EU OR piracy OR sabotage OR blockade OR inspection)",
-          "maritime_relevance": {
-            "accepted": true,
-            "classification_basis": "headline_and_url_path_only",
-            "classification": "global_maritime_spillover",
-            "weight": 0.4,
-            "reason": "maritime+threat+global_spillover_anchor",
-            "matched": {
-              "maritime": [
-                "tanker",
-                "strait"
-              ],
-              "threat_fimi": [
-                "attacks"
-              ],
-              "region": [],
-              "global_spillover": [
-                "hormuz",
-                "strait"
-              ]
-            }
-          }
-        },
-        {
-          "title": "Explainer : What behind frequent tanker attacks in Strait of Hormuz",
-          "url": "http://www.russiaherald.com/news/279492391/explainer-what-behind-frequent-tanker-attacks-in-strait-of-hormuz",
-          "domain": "russiaherald.com",
-          "language": "English",
-          "source_country": "Russia",
-          "seen_date": "20261209T063000Z",
-          "query": "(\"Russian-linked ships\" OR \"shadow fleet\" OR tanker OR sanctions OR \"oil tanker\") (NATO OR EU OR piracy OR sabotage OR blockade OR inspection)",
-          "maritime_relevance": {
-            "accepted": true,
-            "classification_basis": "headline_and_url_path_only",
-            "classification": "global_maritime_spillover",
-            "weight": 0.4,
-            "reason": "maritime+threat+global_spillover_anchor",
-            "matched": {
-              "maritime": [
-                "tanker",
-                "strait"
-              ],
-              "threat_fimi": [
-                "attacks"
-              ],
-              "region": [],
-              "global_spillover": [
-                "hormuz",
-                "strait"
-              ]
-            }
-          }
-        }
-      ]
+      "top_domains": [],
+      "sample": [],
+      "articles": []
     },
     "euvsdisinfo_summary": {
       "timespan": "90d",
@@ -440,37 +253,28 @@
     },
     "disarm_aligned": {
       "method": "local transparent keyword mapping; no official DISARM technique IDs claimed",
-      "tag_count": 1,
-      "tags": [
-        {
-          "id": "maritime_legal_topics",
-          "label": "Maritime law and sanctions topics",
-          "count": 1,
-          "matched_keywords": [
-            "tanker"
-          ]
-        }
-      ]
+      "tag_count": 0,
+      "tags": []
     }
   },
   "threatfox_summary": {
     "enabled": true,
-    "ioc_count_1d": 2500,
-    "ioc_count_7d": 19805,
-    "botnet_c2_count_1d": 1614,
-    "botnet_c2_count_7d": 9511,
+    "ioc_count_1d": 2388,
+    "ioc_count_7d": 19602,
+    "botnet_c2_count_1d": 1659,
+    "botnet_c2_count_7d": 9345,
     "threat_types_1d": [
       {
         "name": "botnet_cc",
-        "count": 1609
+        "count": 1655
       },
       {
         "name": "payload",
-        "count": 681
+        "count": 538
       },
       {
         "name": "payload_delivery",
-        "count": 182
+        "count": 167
       },
       {
         "name": "cc_skimming",
@@ -480,31 +284,27 @@
     "malware_families_1d": [
       {
         "name": "Unknown malware",
-        "count": 1862
+        "count": 1793
       },
       {
         "name": "Mirai",
-        "count": 100
-      },
-      {
-        "name": "Vidar",
-        "count": 52
+        "count": 99
       },
       {
         "name": "ClearFake",
-        "count": 48
+        "count": 57
       },
       {
-        "name": "Remcos",
-        "count": 36
+        "name": "Vidar",
+        "count": 57
       },
       {
         "name": "Unknown Loader",
         "count": 33
       },
       {
-        "name": "Mozi",
-        "count": 32
+        "name": "Remcos",
+        "count": 31
       },
       {
         "name": "Astaroth",
@@ -515,18 +315,22 @@
         "count": 27
       },
       {
-        "name": "Cobalt Strike",
-        "count": 26
+        "name": "Mozi",
+        "count": 22
+      },
+      {
+        "name": "IClickFix",
+        "count": 20
       }
     ],
     "botnet_families_7d": [
       {
         "name": "Unknown malware",
-        "count": 6889
+        "count": 6783
       },
       {
         "name": "Vidar",
-        "count": 339
+        "count": 340
       },
       {
         "name": "GammaLoad",
@@ -534,7 +338,7 @@
       },
       {
         "name": "Remcos",
-        "count": 245
+        "count": 237
       },
       {
         "name": "Drifter",
@@ -550,15 +354,15 @@
       },
       {
         "name": "Cobalt Strike",
-        "count": 138
+        "count": 130
       },
       {
         "name": "Mirai",
         "count": 90
       },
       {
-        "name": "Sliver",
-        "count": 87
+        "name": "Unknown Stealer",
+        "count": 82
       }
     ],
     "historical": {
@@ -570,8 +374,8 @@
       "days_with_iocs": 0,
       "bot_activity_hours": 36,
       "time_filter_valid": true,
-      "current_36h_ioc_count": 3272,
-      "current_36h_botnet_c2_count": 1959,
+      "current_36h_ioc_count": 3226,
+      "current_36h_botnet_c2_count": 1977,
       "current_ioc_percentile": 79,
       "current_botnet_c2_percentile": 95,
       "trailing_36h_ioc_percentile": 68,
@@ -602,10 +406,10 @@
   },
   "kev_summary": {
     "total_kev": 1815,
-    "recent_7d": 5,
-    "recent_30d": 42,
-    "epss_mean_recent_kev": 0.2029,
-    "epss_enriched_count": 42,
+    "recent_7d": 4,
+    "recent_30d": 36,
+    "epss_mean_recent_kev": 0.1869,
+    "epss_enriched_count": 36,
     "epss_enrichment_coverage": 1,
     "top_recent_kev_by_epss": [
       {
@@ -617,28 +421,12 @@
         "epss": 0.84032
       },
       {
-        "cve": "CVE-2026-116606",
-        "vendor_project": "Barracuda Networks",
-        "product": "Barracuda Email Security Gateway (ESG)",
-        "vulnerability_name": "Barracuda Networks Email Security Gateway (ESG) Authentication Bypass Using an Alternate Path or Channel Vulnerability",
-        "date_added": "2026-11-10",
-        "epss": 0.77091
-      },
-      {
         "cve": "CVE-2026-90436",
         "vendor_project": "Apache",
         "product": "Axis",
         "vulnerability_name": "Apache Axis Unsafe Reflection Vulnerability",
         "date_added": "2026-11-18",
         "epss": 0.69493
-      },
-      {
-        "cve": "CVE-2026-111560",
-        "vendor_project": "Barracuda Networks",
-        "product": "Multiple Products",
-        "vulnerability_name": "Barracuda Networks Multiple Products OS Command Injection Vulnerability",
-        "date_added": "2026-11-10",
-        "epss": 0.66465
       },
       {
         "cve": "CVE-2026-133968",
@@ -703,6 +491,22 @@
         "vulnerability_name": "Vates Xen Orchestra Improper Validation of Specified Type of Input Vulnerability",
         "date_added": "2026-11-25",
         "epss": 0.33324
+      },
+      {
+        "cve": "CVE-2026-80325",
+        "vendor_project": "Ping Identity",
+        "product": "PingIDM",
+        "vulnerability_name": "Ping Identity PingIDM Incorrect Permission Assignment for Critical Resource Vulnerability",
+        "date_added": "2026-12-04",
+        "epss": 0.32436
+      },
+      {
+        "cve": "CVE-2026-132165",
+        "vendor_project": "Drupal",
+        "product": "Core",
+        "vulnerability_name": "Drupal Core Remote Code Execution Vulnerability",
+        "date_added": "2026-11-24",
+        "epss": 0.16849
       }
     ]
   },
@@ -722,38 +526,39 @@
     {
       "source": "first_epss_kev_enrichment",
       "status": "ok",
-      "count": 42,
+      "count": 36,
       "coverage_ratio": 1
     },
     {
       "source": "threatfox_optional",
       "status": "partial",
       "recent_api_status": "ok",
-      "count": 2500,
-      "count_7d": 19805,
-      "botnet_cc_count": 9511,
+      "count": 2388,
+      "count_7d": 19602,
+      "botnet_cc_count": 9345,
       "historical_export_status": "error",
       "historical_export_count": 0,
       "historical_export_format": null,
-      "hash_1d": "79d049c7de84e29a3bf15c874a0800c9f037c3257db1d9a242054ac5035a4f75",
-      "hash_7d": "f97616378579de4aa15ac5a9314c4d0fdad9c17dc3a66fcb260de11e615aa00a",
+      "hash_1d": "86dc877e850391ba82760a83237b20d39ce18b80731afb5aa2321a3805023259",
+      "hash_7d": "13ea47e88bb6d7f569f94954e1cabf01f0e89052b1efa47a7edbc6ace1e65634",
       "export_hash": null,
       "export_error": "json:threatfox_full_json_export: HTTP 403 | json:threatfox_full_json_export: HTTP 403 | csv:threatfox_full_csv_export: HTTP 403 | csv:threatfox_full_csv_export: HTTP 403"
     },
     {
       "source": "gdelt_fimi",
       "status": "partial",
-      "count": 3,
-      "raw_count": 37,
+      "count": 0,
+      "raw_count": 63,
       "core_count": 0,
-      "global_spillover_count": 3,
-      "rejected_count": 34,
-      "weighted_count": 1.2,
+      "global_spillover_count": 0,
+      "rejected_count": 63,
+      "weighted_count": 0,
       "queries": 3,
-      "ok_queries": 2,
-      "failed_queries": 1,
+      "ok_queries": 1,
+      "failed_queries": 2,
       "errors": [
-        "gdelt_fimi_3: HTTP 429"
+        "gdelt_fimi_1: HTTP 429",
+        "gdelt_fimi_2: HTTP 429"
       ]
     },
     {
@@ -765,8 +570,8 @@
       "failed_queries": 2,
       "method": "gdelt_domain_restricted_artlist",
       "errors": [
-        "euvsdisinfo_case_watch_1: HTTP 429",
-        "euvsdisinfo_case_watch_2: HTTP 429"
+        "euvsdisinfo_case_watch_1: missing ArticleList articles array",
+        "euvsdisinfo_case_watch_2: missing ArticleList articles array"
       ]
     },
     {
@@ -774,26 +579,22 @@
       "status": "partial",
       "derived": true,
       "independent_evidence": false,
-      "count": 1,
+      "count": 0,
       "method": "local_topic_keyword_mapping; no falsehood or TTP finding",
-      "applied_to_articles": 3
+      "applied_to_articles": 0
     }
   ],
   "drivers": [
-    "5 CISA KEV additions in the last 7 days",
-    "42 CISA KEV additions in the last 30 days",
+    "4 CISA KEV additions in the last 7 days",
+    "36 CISA KEV additions in the last 30 days",
     "250 EPSS entries above the configured hot percentile query window (context only)",
-    "Mean EPSS of recent KEV items: 0.2029",
-    "2500 ThreatFox IOCs in the last 1 day",
-    "9511 ThreatFox botnet/C2-like indicators in the last 7 days",
+    "Mean EPSS of recent KEV items: 0.1869",
+    "2388 ThreatFox IOCs in the last 1 day",
+    "9345 ThreatFox botnet/C2-like indicators in the last 7 days",
     "ThreatFox historical approximation not fully active; conservative fallback scoring is capped and BAB/BWB should be read cautiously",
     "Bot state: BAB — Current C2 indicator pressure elevated",
     "Maritime narrative alert: not assessable (not_assessable)",
-    "Maritime narrative pressure: not assessable (low confidence)",
-    "GDELT maritime/FIMI watch: 0 score-relevant articles in 36h after local maritime filtering",
-    "Maritime filter: 0 Core MARD-Eu, 3 Global Maritime Spillover, 34 rejected as broad/noisy context",
-    "EUvsDisinfo case watch: 0 maritime/FIMI candidate items in 90d",
-    "Narrative topic tags observed: Maritime law and sanctions topics"
+    "FIMI-lite sources degraded or rate-limited; no corroborating source signal detected in this run"
   ],
   "assessment": {
     "label": "open-source cyber/exploit, IOC, bot-state and FIMI-lite telemetry",
@@ -803,6 +604,6 @@
     "no_proof_by_itself": true
   },
   "evidence_cards": [
-    "evidence_cards/20261209T182616_open_source_exploit_ioc_botstate_pressure.json"
+    "evidence_cards/20261210T004815_open_source_exploit_ioc_botstate_pressure.json"
   ]
 }
