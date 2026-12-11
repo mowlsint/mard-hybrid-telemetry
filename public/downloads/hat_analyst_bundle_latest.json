@@ -1,6 +1,6 @@
 {
   "schema": "mard-hat-analyst-download-bundle-v1",
-  "generated_at": "2026-12-11T12:32:46.146Z",
+  "generated_at": "2026-12-11T18:28:47.766Z",
   "scoring_version": "0.2.0",
   "data_quality": {
     "state": "valid",
@@ -11,10 +11,10 @@
   },
   "created_for": "analyst re-use; no secrets; no raw Auth-Key material",
   "score": {
-    "hat_score": 69,
+    "hat_score": 70,
     "level": "high",
     "interpretation": {
-      "percentage": 69,
+      "percentage": 70,
       "label": "high",
       "color": "deep orange",
       "css": "high",
@@ -28,18 +28,18 @@
       "points": 59,
       "minimum_days": 14,
       "mean_hat_score": 58.7,
-      "delta_from_mean": 10.3
+      "delta_from_mean": 11.3
     },
     "score_parts": {
       "kev_recent_7d": 100,
       "kev_recent_30d": 100,
-      "kev_epss_mean": 19,
-      "threatfox_ioc_current": 59,
+      "kev_epss_mean": 20,
+      "threatfox_ioc_current": 65,
       "threatfox_botnet_c2_36h": 65
     },
     "context_parts": {
       "epss_hot_global": 100,
-      "source_coverage": 66.66666666666666
+      "source_coverage": 75
     }
   },
   "bot_activity_state": {
@@ -51,12 +51,12 @@
     "finding": "reported malware infrastructure indicators; no social-bot or attribution finding",
     "basis": {
       "threshold_percentile": 75,
-      "ioc_current_percentile": 59,
-      "botnet_c2_current_percentile": 83,
-      "ioc_36h_percentile": 81,
-      "botnet_c2_36h_percentile": 93,
-      "ioc_36h_count": 3855,
-      "botnet_c2_36h_count": 2565,
+      "ioc_current_percentile": 75,
+      "botnet_c2_current_percentile": 92,
+      "ioc_36h_percentile": 63,
+      "botnet_c2_36h_percentile": 83,
+      "ioc_36h_count": 3130,
+      "botnet_c2_36h_count": 2019,
       "percentile_baselines": {
         "current_ioc_percentile": {
           "source": "valid_local_daily_history",
@@ -94,8 +94,8 @@
     "level": "low",
     "signals": [
       "current bot/IOC proxy telemetry is elevated (BAB)",
-      "2565 botnet/C2-like indicators in the current 36h window",
-      "partial/degraded source access: threatfox_optional, gdelt_fimi, euvsdisinfo_case_watch, disarm_aligned_taxonomy"
+      "2019 botnet/C2-like indicators in the current 36h window",
+      "partial/degraded source access: threatfox_optional, euvsdisinfo_case_watch, disarm_aligned_taxonomy"
     ],
     "explanation": "This is not proof that botnets or narratives are intentionally hiding maritime events. It marks conditions compatible with information fog or obscuration: elevated botnet/C2 proxy telemetry can support access, spam, amplification or disruption infrastructure, while broad narrative volume can bury or blur maritime/security signals. Source rate-limits or partial fetches can add analytical blind spots.",
     "claim_limit": "Context only. No attribution, no proof of coordination, and no proof of sabotage or disinformation by itself."
@@ -105,11 +105,11 @@
     "data_quality": {
       "state": "partial",
       "score_valid": false,
-      "successful_queries": 1,
+      "successful_queries": 3,
       "expected_queries": 5,
-      "coverage_ratio": 0.2,
+      "coverage_ratio": 0.6,
       "sources": {
-        "gdelt_fimi": "partial",
+        "gdelt_fimi": "ok",
         "euvsdisinfo_case_watch": "error"
       },
       "sample_limited": false
@@ -120,11 +120,11 @@
     "maritime_filter": {
       "schema": "mard-hat-maritime-filter-v1",
       "rule": "score only if headline or URL path contains a maritime anchor and a threat/FIMI anchor; Core MARD-Eu also requires a North/Baltic/Northern Europe anchor; Global Maritime Spillover is retained but down-weighted.",
-      "raw_unique_articles": 15,
+      "raw_unique_articles": 49,
       "accepted_articles": 0,
       "core_mard_eu_articles": 0,
       "global_maritime_spillover_articles": 0,
-      "rejected_as_noise_or_broad_context": 15,
+      "rejected_as_noise_or_broad_context": 49,
       "weighted_article_count": 0,
       "rejected_samples": [
         {
@@ -222,15 +222,15 @@
     "gdelt_summary": {
       "timespan": "36h",
       "query_count": 3,
-      "article_count": 15,
-      "unique_articles_raw": null,
-      "unique_articles": null,
-      "observed_articles": 15,
+      "article_count": 56,
+      "unique_articles_raw": 49,
+      "unique_articles": 0,
+      "observed_articles": 49,
       "sample_limited": false,
       "core_mard_eu_articles": 0,
       "global_maritime_spillover_articles": 0,
-      "rejected_articles": 15,
-      "weighted_articles": null,
+      "rejected_articles": 49,
+      "weighted_articles": 0,
       "historical_percentile": null,
       "top_domains": [],
       "sample": [],
@@ -252,74 +252,78 @@
   },
   "threatfox_summary": {
     "enabled": true,
-    "ioc_count_1d": 2037,
-    "ioc_count_7d": 18614,
-    "botnet_c2_count_1d": 1329,
-    "botnet_c2_count_7d": 10311,
+    "ioc_count_1d": 2362,
+    "ioc_count_7d": 18595,
+    "botnet_c2_count_1d": 1459,
+    "botnet_c2_count_7d": 10516,
     "threat_types_1d": [
       {
         "name": "botnet_cc",
-        "count": 1326
+        "count": 1456
       },
       {
         "name": "payload",
-        "count": 538
+        "count": 646
       },
       {
         "name": "payload_delivery",
-        "count": 173
+        "count": 260
       }
     ],
     "malware_families_1d": [
       {
         "name": "Unknown malware",
-        "count": 1241
+        "count": 1238
+      },
+      {
+        "name": "Cobalt Strike",
+        "count": 175
       },
       {
         "name": "ZStealer",
         "count": 171
       },
       {
-        "name": "Cobalt Strike",
-        "count": 63
-      },
-      {
-        "name": "Vidar",
-        "count": 53
+        "name": "Unknown Loader",
+        "count": 168
       },
       {
         "name": "VShell",
-        "count": 52
+        "count": 70
       },
       {
-        "name": "Unknown Loader",
-        "count": 44
-      },
-      {
-        "name": "Mirai",
-        "count": 39
+        "name": "Vidar",
+        "count": 51
       },
       {
         "name": "Sliver",
-        "count": 37
+        "count": 47
+      },
+      {
+        "name": "Potassium",
+        "count": 41
+      },
+      {
+        "name": "Mirai",
+        "count": 36
       },
       {
         "name": "ClearFake",
-        "count": 30
-      },
-      {
-        "name": "Remcos",
-        "count": 27
+        "count": 33
       }
     ],
     "botnet_families_7d": [
       {
         "name": "Unknown malware",
-        "count": 7687
+        "count": 7727
       },
       {
         "name": "Vidar",
-        "count": 338
+        "count": 335
+      },
+      {
+        "name": "Cobalt Strike",
+        "count": 294
       },
       {
         "name": "GammaLoad",
@@ -334,24 +338,20 @@
         "count": 172
       },
       {
-        "name": "Cobalt Strike",
-        "count": 170
-      },
-      {
         "name": "SalatStealer",
         "count": 159
       },
       {
         "name": "Drifter",
-        "count": 155
+        "count": 142
       },
       {
         "name": "VShell",
-        "count": 105
+        "count": 122
       },
       {
         "name": "Sliver",
-        "count": 94
+        "count": 95
       }
     ],
     "historical": {
@@ -363,12 +363,12 @@
       "days_with_iocs": 0,
       "bot_activity_hours": 36,
       "time_filter_valid": true,
-      "current_36h_ioc_count": 3855,
-      "current_36h_botnet_c2_count": 2565,
-      "current_ioc_percentile": 59,
-      "current_botnet_c2_percentile": 83,
-      "trailing_36h_ioc_percentile": 81,
-      "trailing_36h_botnet_c2_percentile": 93,
+      "current_36h_ioc_count": 3130,
+      "current_36h_botnet_c2_count": 2019,
+      "current_ioc_percentile": 75,
+      "current_botnet_c2_percentile": 92,
+      "trailing_36h_ioc_percentile": 63,
+      "trailing_36h_botnet_c2_percentile": 83,
       "percentile_baselines": {
         "current_ioc_percentile": {
           "source": "valid_local_daily_history",
@@ -397,9 +397,9 @@
     "total_kev": 1825,
     "recent_7d": 11,
     "recent_30d": 46,
-    "epss_mean_recent_kev": 0.1882,
-    "epss_enriched_count": 45,
-    "epss_enrichment_coverage": 0.9782608695652174,
+    "epss_mean_recent_kev": 0.1957,
+    "epss_enriched_count": 46,
+    "epss_enrichment_coverage": 1,
     "top_recent_kev_by_epss": [
       {
         "cve": "CVE-2026-142748",
@@ -407,7 +407,7 @@
         "product": ".NET Framework",
         "vulnerability_name": "Microsoft .NET Framework Code Injection Vulnerability",
         "date_added": "2026-12-09",
-        "epss": 0.99064
+        "epss": 0.9999
       },
       {
         "cve": "CVE-2026-40217",
@@ -431,7 +431,7 @@
         "product": "Axis",
         "vulnerability_name": "Apache Axis Unsafe Reflection Vulnerability",
         "date_added": "2026-11-18",
-        "epss": 0.69493
+        "epss": 0.6795
       },
       {
         "cve": "CVE-2026-136716",
@@ -471,7 +471,7 @@
         "product": "GeoServer",
         "vulnerability_name": "OSGeo GeoServer Incorrect Authorization Vulnerability",
         "date_added": "2026-11-27",
-        "epss": 0.38507
+        "epss": 0.3674
       },
       {
         "cve": "CVE-2026-90817",
@@ -479,7 +479,7 @@
         "product": "Research Electronic Data Capture (REDCap)",
         "vulnerability_name": "Vanderbilt University Research Electronic Data Capture (REDCap) Code Injection Vulnerability",
         "date_added": "2026-11-18",
-        "epss": 0.37584
+        "epss": 0.34317
       },
       {
         "cve": "CVE-2026-133469",
@@ -510,45 +510,42 @@
       "source": "first_epss_top",
       "status": "ok",
       "count": 250,
-      "hash": "d53373dfb12d8ca6e442eee381de8fc8990fe228567b5ed7d4029c370c9dc9f6"
+      "hash": "143df2a6fcfb332e6b1e2c726aa5c6a0b90c593880e5c08df920049e01d3f283"
     },
     {
       "source": "first_epss_kev_enrichment",
       "status": "ok",
-      "count": 45,
-      "coverage_ratio": 0.9782608695652174
+      "count": 46,
+      "coverage_ratio": 1
     },
     {
       "source": "threatfox_optional",
       "status": "partial",
       "recent_api_status": "ok",
-      "count": 2037,
-      "count_7d": 18614,
-      "botnet_cc_count": 10311,
+      "count": 2362,
+      "count_7d": 18595,
+      "botnet_cc_count": 10516,
       "historical_export_status": "error",
       "historical_export_count": 0,
       "historical_export_format": null,
-      "hash_1d": "8485f6b617da1d2ff232c2290b1818181be38a6e96001804fd14d756769768f2",
-      "hash_7d": "36878f0112977bcbc105eb299f68484de48417b993e788cf4111181c1039e44d",
+      "hash_1d": "6535bfe6e491d2586bc5d1d5790ed60241d30f3b1fb35c12f03acfc652e433da",
+      "hash_7d": "fd3a251c967c998e4719ba5c633636fa16095fbd076b28868777a715b78b8ea4",
       "export_hash": null,
       "export_error": "json:threatfox_full_json_export: HTTP 403 | json:threatfox_full_json_export: HTTP 403 | csv:threatfox_full_csv_export: HTTP 403 | csv:threatfox_full_csv_export: HTTP 403"
     },
     {
       "source": "gdelt_fimi",
-      "status": "partial",
+      "status": "ok",
       "count": 0,
-      "raw_count": 15,
+      "raw_count": 49,
       "core_count": 0,
       "global_spillover_count": 0,
-      "rejected_count": 15,
+      "rejected_count": 49,
       "weighted_count": 0,
       "queries": 3,
-      "ok_queries": 1,
-      "failed_queries": 2,
-      "errors": [
-        "gdelt_fimi_2: request failed (TypeError)",
-        "gdelt_fimi_3: HTTP 429"
-      ]
+      "ok_queries": 3,
+      "failed_queries": 0,
+      "errors": []
     },
     {
       "source": "euvsdisinfo_case_watch",
@@ -559,8 +556,8 @@
       "failed_queries": 2,
       "method": "gdelt_domain_restricted_artlist",
       "errors": [
-        "euvsdisinfo_case_watch_1: HTTP 429",
-        "euvsdisinfo_case_watch_2: HTTP 429"
+        "euvsdisinfo_case_watch_1: request failed (TypeError)",
+        "euvsdisinfo_case_watch_2: request failed (TypeError)"
       ]
     },
     {
@@ -577,9 +574,9 @@
     "11 CISA KEV additions in the last 7 days",
     "46 CISA KEV additions in the last 30 days",
     "250 EPSS entries above the configured hot percentile query window (context only)",
-    "Mean EPSS of recent KEV items: 0.1882",
-    "2037 ThreatFox IOCs in the last 1 day",
-    "10311 ThreatFox botnet/C2-like indicators in the last 7 days",
+    "Mean EPSS of recent KEV items: 0.1957",
+    "2362 ThreatFox IOCs in the last 1 day",
+    "10516 ThreatFox botnet/C2-like indicators in the last 7 days",
     "ThreatFox historical approximation not fully active; conservative fallback scoring is capped and BAB/BWB should be read cautiously",
     "Bot state: BAB — Current C2 indicator pressure elevated",
     "Maritime narrative alert: not assessable (not_assessable)",
@@ -593,6 +590,6 @@
     "no_proof_by_itself": true
   },
   "evidence_cards": [
-    "evidence_cards/20261211T123246_open_source_exploit_ioc_botstate_pressure.json"
+    "evidence_cards/20261211T182847_open_source_exploit_ioc_botstate_pressure.json"
   ]
 }
