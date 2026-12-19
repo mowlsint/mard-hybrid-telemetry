@@ -10,7 +10,7 @@
     "threatfox_baseline_limited": true
   },
   "observed_partial_score": null,
-  "generated_at": "2026-12-18T18:24:01.600Z",
+  "generated_at": "2026-12-19T00:36:03.777Z",
   "window_days": 30,
   "hat_score": 71,
   "level": "high",
@@ -34,13 +34,13 @@
   "score_parts": {
     "kev_recent_7d": 100,
     "kev_recent_30d": 100,
-    "kev_epss_mean": 25,
+    "kev_epss_mean": 24,
     "threatfox_ioc_current": 65,
     "threatfox_botnet_c2_36h": 65
   },
   "context_parts": {
     "epss_hot_global": 100,
-    "source_coverage": 66.66666666666666
+    "source_coverage": 58.333333333333336
   },
   "bot_activity_state": {
     "schema": "mard-hat-c2-state-v2",
@@ -51,12 +51,12 @@
     "finding": "reported malware infrastructure indicators; no social-bot or attribution finding",
     "basis": {
       "threshold_percentile": 75,
-      "ioc_current_percentile": 88,
-      "botnet_c2_current_percentile": 95,
-      "ioc_36h_percentile": 92,
+      "ioc_current_percentile": 65,
+      "botnet_c2_current_percentile": 91,
+      "ioc_36h_percentile": 91,
       "botnet_c2_36h_percentile": 95,
-      "ioc_36h_count": 4833,
-      "botnet_c2_36h_count": 2936,
+      "ioc_36h_count": 4758,
+      "botnet_c2_36h_count": 2927,
       "percentile_baselines": {
         "current_ioc_percentile": {
           "source": "valid_local_daily_history",
@@ -99,12 +99,12 @@
   },
   "metrics": {
     "kev": {
-      "total_kev": 1853,
-      "recent_7d": 27,
-      "recent_30d": 67,
-      "epss_mean_recent_kev": 0.2487,
+      "total_kev": 1861,
+      "recent_7d": 37,
+      "recent_30d": 75,
+      "epss_mean_recent_kev": 0.2437,
       "epss_enriched_count": 67,
-      "epss_enrichment_coverage": 1,
+      "epss_enrichment_coverage": 0.8933333333333333,
       "top_recent_kev_by_epss": [
         {
           "cve": "CVE-2022-0342",
@@ -283,36 +283,36 @@
     },
     "threatfox": {
       "enabled": true,
-      "ioc_count_1d": 2957,
-      "ioc_count_7d": 15419,
-      "botnet_c2_count_1d": 1809,
-      "botnet_c2_count_7d": 9011,
+      "ioc_count_1d": 2187,
+      "ioc_count_7d": 15459,
+      "botnet_c2_count_1d": 1566,
+      "botnet_c2_count_7d": 9094,
       "threat_types_1d": [
         {
           "name": "botnet_cc",
-          "count": 1790
+          "count": 1547
         },
         {
           "name": "payload_delivery",
-          "count": 881
+          "count": 429
         },
         {
           "name": "payload",
-          "count": 286
+          "count": 211
         }
       ],
       "malware_families_1d": [
         {
           "name": "Unknown malware",
-          "count": 1575
-        },
-        {
-          "name": "IClickFix",
-          "count": 502
+          "count": 1246
         },
         {
           "name": "Mirai",
-          "count": 108
+          "count": 128
+        },
+        {
+          "name": "Unknown Loader",
+          "count": 78
         },
         {
           "name": "XMRIG",
@@ -320,15 +320,11 @@
         },
         {
           "name": "ClearFake",
-          "count": 73
-        },
-        {
-          "name": "Vidar",
           "count": 67
         },
         {
-          "name": "Unknown Loader",
-          "count": 55
+          "name": "Vidar",
+          "count": 60
         },
         {
           "name": "Ghost RAT",
@@ -340,13 +336,17 @@
         },
         {
           "name": "Quasar RAT",
-          "count": 42
+          "count": 41
+        },
+        {
+          "name": "VShell",
+          "count": 41
         }
       ],
       "botnet_families_7d": [
         {
           "name": "Unknown malware",
-          "count": 5975
+          "count": 6079
         },
         {
           "name": "Cobalt Strike",
@@ -354,15 +354,15 @@
         },
         {
           "name": "Vidar",
-          "count": 365
+          "count": 366
         },
         {
           "name": "Remcos",
-          "count": 169
+          "count": 154
         },
         {
           "name": "VShell",
-          "count": 149
+          "count": 148
         },
         {
           "name": "Remus",
@@ -370,19 +370,19 @@
         },
         {
           "name": "Sliver",
-          "count": 135
+          "count": 126
         },
         {
           "name": "Mirai",
           "count": 108
         },
         {
-          "name": "Potassium",
-          "count": 107
+          "name": "WARDENStealer",
+          "count": 101
         },
         {
-          "name": "WARDENStealer",
-          "count": 100
+          "name": "Potassium",
+          "count": 85
         }
       ],
       "historical": {
@@ -394,11 +394,11 @@
         "days_with_iocs": 0,
         "bot_activity_hours": 36,
         "time_filter_valid": true,
-        "current_36h_ioc_count": 4833,
-        "current_36h_botnet_c2_count": 2936,
-        "current_ioc_percentile": 88,
-        "current_botnet_c2_percentile": 95,
-        "trailing_36h_ioc_percentile": 92,
+        "current_36h_ioc_count": 4758,
+        "current_36h_botnet_c2_count": 2927,
+        "current_ioc_percentile": 65,
+        "current_botnet_c2_percentile": 91,
+        "trailing_36h_ioc_percentile": 91,
         "trailing_36h_botnet_c2_percentile": 95,
         "percentile_baselines": {
           "current_ioc_percentile": {
@@ -426,23 +426,23 @@
     },
     "optional_abusech": {
       "threatfox_enabled": true,
-      "threatfox_count": 2957,
-      "botnet_cc_count": 9011,
+      "threatfox_count": 2187,
+      "botnet_cc_count": 9094,
       "historical_export_status": "error"
     },
     "fimi_lite": {
       "enabled": true,
-      "status": "partial",
+      "status": "unavailable",
       "score": null,
-      "observed_partial_score": 3,
+      "observed_partial_score": null,
       "data_quality": {
-        "state": "partial",
+        "state": "unavailable",
         "score_valid": false,
-        "successful_queries": 1,
+        "successful_queries": 0,
         "expected_queries": 5,
-        "coverage_ratio": 0.2,
+        "coverage_ratio": 0,
         "sources": {
-          "gdelt_fimi": "partial",
+          "gdelt_fimi": "error",
           "euvsdisinfo_case_watch": "error"
         },
         "sample_limited": false
@@ -452,209 +452,43 @@
       "confidence": "low",
       "mode": "maritime_narrative_pressure; not a disinformation determination",
       "source_state": {
-        "external_ok": true,
+        "external_ok": false,
         "external_errors": true,
-        "source_signal_present": true,
-        "note": "FIMI-lite source state derived from open-source crawl health and score-relevant maritime/FIMI source signals."
+        "source_signal_present": false,
+        "note": "GDELT/EUvsDisinfo source access was degraded or rate-limited and no score-relevant maritime FIMI-lite signal was detected."
       },
       "score_parts": {
-        "gdelt_narrative_pressure": 1,
+        "gdelt_narrative_pressure": 0,
         "euvsdisinfo_case_signal": 0,
-        "disarm_tag_relevance": 13
+        "disarm_tag_relevance": 0
       },
       "maritime_filter": {
         "schema": "mard-hat-maritime-filter-v1",
         "rule": "score only if headline or URL path contains a maritime anchor and a threat/FIMI anchor; Core MARD-Eu also requires a North/Baltic/Northern Europe anchor; Global Maritime Spillover is retained but down-weighted.",
-        "raw_unique_articles": 29,
-        "accepted_articles": 1,
+        "raw_unique_articles": 0,
+        "accepted_articles": 0,
         "core_mard_eu_articles": 0,
-        "global_maritime_spillover_articles": 1,
-        "rejected_as_noise_or_broad_context": 28,
-        "weighted_article_count": 0.4,
-        "rejected_samples": [
-          {
-            "title": "Ukraine : Attacks on Energy Infrastructure Threaten Essential Services",
-            "domain": "philippinetimes.com",
-            "reason": "missing_required_maritime_threat_region_combination",
-            "matched": {
-              "maritime": [],
-              "threat_fimi": [
-                "attacks",
-                "ukraine",
-                "infrastructure"
-              ],
-              "region": [],
-              "global_spillover": []
-            }
-          },
-          {
-            "title": "List z Charkova : Útok dronu v priamom prenose - Svet - Správy",
-            "domain": "pravda.sk",
-            "reason": "missing_required_maritime_threat_region_combination",
-            "matched": {
-              "maritime": [],
-              "threat_fimi": [],
-              "region": [],
-              "global_spillover": []
-            }
-          },
-          {
-            "title": "Nicuşor Dan , despre securitatea României după incidentul baloanelor meteo : Sunt 5 ani de război şi nu avem victime cetăţeni români , deci să avem încredere",
-            "domain": "romaniatv.net",
-            "reason": "missing_required_maritime_threat_region_combination",
-            "matched": {
-              "maritime": [],
-              "threat_fimi": [],
-              "region": [],
-              "global_spillover": []
-            }
-          },
-          {
-            "title": "Саміті G20 пішов за найгіршим для України сценарієм : Трамп відкрито підіграв Путіну і накинувся на Зеленського Політика",
-            "domain": "tsn.ua",
-            "reason": "missing_required_maritime_threat_region_combination",
-            "matched": {
-              "maritime": [],
-              "threat_fimi": [],
-              "region": [],
-              "global_spillover": []
-            }
-          },
-          {
-            "title": "Oil nears US$88 as Gulf tanker attacks spread – Ghanamma . com",
-            "domain": "ghanamma.com",
-            "reason": "missing_required_maritime_threat_region_combination",
-            "matched": {
-              "maritime": [
-                "tanker"
-              ],
-              "threat_fimi": [
-                "attacks"
-              ],
-              "region": [],
-              "global_spillover": []
-            }
-          },
-          {
-            "title": "Нічна атака дронів : скільки цілей знешкодила ППО",
-            "domain": "news.bigmir.net",
-            "reason": "missing_required_maritime_threat_region_combination",
-            "matched": {
-              "maritime": [],
-              "threat_fimi": [
-                "ukraine",
-                "атака",
-                "дрон"
-              ],
-              "region": [],
-              "global_spillover": []
-            }
-          },
-          {
-            "title": "Israel eases defense export licenses to Ukraine",
-            "domain": "jpost.com",
-            "reason": "missing_required_maritime_threat_region_combination",
-            "matched": {
-              "maritime": [],
-              "threat_fimi": [
-                "ukraine"
-              ],
-              "region": [],
-              "global_spillover": []
-            }
-          },
-          {
-            "title": "Nicușor Dan , după Consiliul European : concluziile summitului , reacție la acuzațiile aduse de CE către ÎCCJ , securitatea la M . Neagră",
-            "domain": "digi24.ro",
-            "reason": "missing_required_maritime_threat_region_combination",
-            "matched": {
-              "maritime": [],
-              "threat_fimi": [],
-              "region": [],
-              "global_spillover": []
-            }
-          }
-        ]
+        "global_maritime_spillover_articles": 0,
+        "rejected_as_noise_or_broad_context": 0,
+        "weighted_article_count": 0,
+        "rejected_samples": []
       },
       "gdelt": {
         "timespan": "36h",
         "query_count": 3,
-        "article_count": 29,
+        "article_count": 0,
         "unique_articles_raw": null,
         "unique_articles": null,
-        "observed_articles": 29,
+        "observed_articles": 0,
         "sample_limited": false,
         "core_mard_eu_articles": 0,
-        "global_maritime_spillover_articles": 1,
-        "rejected_articles": 28,
+        "global_maritime_spillover_articles": 0,
+        "rejected_articles": 0,
         "weighted_articles": null,
         "historical_percentile": null,
-        "top_domains": [
-          {
-            "name": "tribune.com.pk",
-            "count": 1
-          }
-        ],
-        "sample": [
-          {
-            "title": "Oil prices extend gains as Middle East tanker attacks fan supply concerns",
-            "url": "https://tribune.com.pk/story/2646010/oil-prices-extend-gains-as-middle-east-tanker-attacks-fan-supply-concerns",
-            "domain": "tribune.com.pk",
-            "language": "English",
-            "source_country": "Pakistan",
-            "seen_date": "20261217T100000Z",
-            "query": "(GPS OR GNSS OR jamming OR drones OR \"critical infrastructure\") (Baltic OR maritime OR port OR cable OR pipeline OR NATO OR Russia)",
-            "maritime_relevance": {
-              "accepted": true,
-              "classification_basis": "headline_and_url_path_only",
-              "classification": "global_maritime_spillover",
-              "weight": 0.4,
-              "reason": "maritime+threat+global_spillover_anchor",
-              "matched": {
-                "maritime": [
-                  "tanker"
-                ],
-                "threat_fimi": [
-                  "attacks"
-                ],
-                "region": [],
-                "global_spillover": [
-                  "oil prices"
-                ]
-              }
-            }
-          }
-        ],
-        "articles": [
-          {
-            "title": "Oil prices extend gains as Middle East tanker attacks fan supply concerns",
-            "url": "https://tribune.com.pk/story/2646010/oil-prices-extend-gains-as-middle-east-tanker-attacks-fan-supply-concerns",
-            "domain": "tribune.com.pk",
-            "language": "English",
-            "source_country": "Pakistan",
-            "seen_date": "20261217T100000Z",
-            "query": "(GPS OR GNSS OR jamming OR drones OR \"critical infrastructure\") (Baltic OR maritime OR port OR cable OR pipeline OR NATO OR Russia)",
-            "maritime_relevance": {
-              "accepted": true,
-              "classification_basis": "headline_and_url_path_only",
-              "classification": "global_maritime_spillover",
-              "weight": 0.4,
-              "reason": "maritime+threat+global_spillover_anchor",
-              "matched": {
-                "maritime": [
-                  "tanker"
-                ],
-                "threat_fimi": [
-                  "attacks"
-                ],
-                "region": [],
-                "global_spillover": [
-                  "oil prices"
-                ]
-              }
-            }
-          }
-        ]
+        "top_domains": [],
+        "sample": [],
+        "articles": []
       },
       "euvsdisinfo": {
         "timespan": "90d",
@@ -666,35 +500,27 @@
       },
       "disarm_aligned": {
         "method": "local transparent keyword mapping; no official DISARM technique IDs claimed",
-        "tag_count": 1,
-        "tags": [
-          {
-            "id": "maritime_legal_topics",
-            "label": "Maritime law and sanctions topics",
-            "count": 1,
-            "matched_keywords": [
-              "tanker"
-            ]
-          }
-        ]
+        "tag_count": 0,
+        "tags": []
       },
       "downloads_hint": "See public/downloads/hat_analyst_bundle_latest.json and public/downloads/fimi_maritime_articles_latest.csv for re-use.",
       "source_health": [
         {
           "source": "gdelt_fimi",
-          "status": "partial",
-          "count": 1,
-          "raw_count": 29,
+          "status": "error",
+          "count": 0,
+          "raw_count": 0,
           "core_count": 0,
-          "global_spillover_count": 1,
-          "rejected_count": 28,
-          "weighted_count": 0.4,
+          "global_spillover_count": 0,
+          "rejected_count": 0,
+          "weighted_count": 0,
           "queries": 3,
-          "ok_queries": 1,
-          "failed_queries": 2,
+          "ok_queries": 0,
+          "failed_queries": 3,
           "errors": [
-            "gdelt_fimi_1: HTTP 429",
-            "gdelt_fimi_2: HTTP 429"
+            "gdelt_fimi_1: request failed (TypeError)",
+            "gdelt_fimi_2: HTTP 429",
+            "gdelt_fimi_3: missing ArticleList articles array"
           ]
         },
         {
@@ -715,9 +541,9 @@
           "status": "partial",
           "derived": true,
           "independent_evidence": false,
-          "count": 1,
+          "count": 0,
           "method": "local_topic_keyword_mapping; no falsehood or TTP finding",
-          "applied_to_articles": 1
+          "applied_to_articles": 0
         }
       ],
       "history": {
@@ -728,27 +554,23 @@
     }
   },
   "drivers": [
-    "27 CISA KEV additions in the last 7 days",
-    "67 CISA KEV additions in the last 30 days",
+    "37 CISA KEV additions in the last 7 days",
+    "75 CISA KEV additions in the last 30 days",
     "250 EPSS entries above the configured hot percentile query window (context only)",
-    "Mean EPSS of recent KEV items: 0.2487",
-    "2957 ThreatFox IOCs in the last 1 day",
-    "9011 ThreatFox botnet/C2-like indicators in the last 7 days",
+    "Mean EPSS of recent KEV items: 0.2437",
+    "2187 ThreatFox IOCs in the last 1 day",
+    "9094 ThreatFox botnet/C2-like indicators in the last 7 days",
     "ThreatFox historical approximation not fully active; conservative fallback scoring is capped and BAB/BWB should be read cautiously",
     "Bot state: BAB — Current C2 indicator pressure elevated",
     "Maritime narrative alert: not assessable (not_assessable)",
-    "Maritime narrative pressure: not assessable (low confidence)",
-    "GDELT maritime/FIMI watch: 0 score-relevant articles in 36h after local maritime filtering",
-    "Maritime filter: 0 Core MARD-Eu, 1 Global Maritime Spillover, 28 rejected as broad/noisy context",
-    "EUvsDisinfo case watch: 0 maritime/FIMI candidate items in 90d",
-    "Narrative topic tags observed: Maritime law and sanctions topics"
+    "FIMI-lite sources degraded or rate-limited; no corroborating source signal detected in this run"
   ],
   "source_health": [
     {
       "source": "cisa_kev",
       "status": "ok",
-      "count": 1853,
-      "hash": "22aede28b1f50d9777764f26cae388f66c6c788e043e532932716de414e3e46c"
+      "count": 1861,
+      "hash": "995789d1d2691cf7b98643f2a1bf927ad3aeb4bc507d8ffbdd6b7907c1268bd1"
     },
     {
       "source": "first_epss_top",
@@ -760,38 +582,39 @@
       "source": "first_epss_kev_enrichment",
       "status": "ok",
       "count": 67,
-      "coverage_ratio": 1
+      "coverage_ratio": 0.8933333333333333
     },
     {
       "source": "threatfox_optional",
       "status": "partial",
       "recent_api_status": "ok",
-      "count": 2957,
-      "count_7d": 15419,
-      "botnet_cc_count": 9011,
+      "count": 2187,
+      "count_7d": 15459,
+      "botnet_cc_count": 9094,
       "historical_export_status": "error",
       "historical_export_count": 0,
       "historical_export_format": null,
-      "hash_1d": "614e8ff9d0c3d35a9c97fadd0d7153cbc61712f898e026f1320e2f9b46775eaa",
-      "hash_7d": "f2a776daea70515b9e50e23b8983dd941a5112d467e45340cf60e6cc57954ccb",
+      "hash_1d": "a021eb8a0ad53b76b3edb04a8c0cf759b871d91c697c799e4e6e1c99ea66ad6f",
+      "hash_7d": "35f10816a7d5dcf1d5d71e57a5bbe075dab2bb3ed8009ca95053f2c3c690108d",
       "export_hash": null,
       "export_error": "json:threatfox_full_json_export: HTTP 403 | json:threatfox_full_json_export: HTTP 403 | csv:threatfox_full_csv_export: HTTP 403 | csv:threatfox_full_csv_export: HTTP 403"
     },
     {
       "source": "gdelt_fimi",
-      "status": "partial",
-      "count": 1,
-      "raw_count": 29,
+      "status": "error",
+      "count": 0,
+      "raw_count": 0,
       "core_count": 0,
-      "global_spillover_count": 1,
-      "rejected_count": 28,
-      "weighted_count": 0.4,
+      "global_spillover_count": 0,
+      "rejected_count": 0,
+      "weighted_count": 0,
       "queries": 3,
-      "ok_queries": 1,
-      "failed_queries": 2,
+      "ok_queries": 0,
+      "failed_queries": 3,
       "errors": [
-        "gdelt_fimi_1: HTTP 429",
-        "gdelt_fimi_2: HTTP 429"
+        "gdelt_fimi_1: request failed (TypeError)",
+        "gdelt_fimi_2: HTTP 429",
+        "gdelt_fimi_3: missing ArticleList articles array"
       ]
     },
     {
@@ -812,9 +635,9 @@
       "status": "partial",
       "derived": true,
       "independent_evidence": false,
-      "count": 1,
+      "count": 0,
       "method": "local_topic_keyword_mapping; no falsehood or TTP finding",
-      "applied_to_articles": 1
+      "applied_to_articles": 0
     }
   ],
   "source_health_map": {
@@ -822,7 +645,7 @@
     "first_epss_top": "ok",
     "first_epss_kev_enrichment": "ok",
     "threatfox_optional": "partial",
-    "gdelt_fimi": "partial",
+    "gdelt_fimi": "error",
     "euvsdisinfo_case_watch": "error",
     "disarm_aligned_taxonomy": "partial"
   },
@@ -852,15 +675,14 @@
     "level": "low",
     "signals": [
       "current bot/IOC proxy telemetry is elevated (BAB)",
-      "2936 botnet/C2-like indicators in the current 36h window",
-      "1 Global Maritime Spillover articles retained with lower weight",
+      "2927 botnet/C2-like indicators in the current 36h window",
       "partial/degraded source access: threatfox_optional, gdelt_fimi, euvsdisinfo_case_watch, disarm_aligned_taxonomy"
     ],
     "explanation": "This is not proof that botnets or narratives are intentionally hiding maritime events. It marks conditions compatible with information fog or obscuration: elevated botnet/C2 proxy telemetry can support access, spam, amplification or disruption infrastructure, while broad narrative volume can bury or blur maritime/security signals. Source rate-limits or partial fetches can add analytical blind spots.",
     "claim_limit": "Context only. No attribution, no proof of coordination, and no proof of sabotage or disinformation by itself."
   },
   "evidence_cards": [
-    "evidence_cards/20261218T182401_open_source_exploit_ioc_botstate_pressure.json"
+    "evidence_cards/20261219T003603_open_source_exploit_ioc_botstate_pressure.json"
   ],
   "downloads": {
     "analyst_bundle": "downloads/hat_analyst_bundle_latest.json",
