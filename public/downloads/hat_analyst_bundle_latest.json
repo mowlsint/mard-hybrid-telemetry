@@ -1,6 +1,6 @@
 {
   "schema": "mard-hat-analyst-download-bundle-v1",
-  "generated_at": "2026-12-21T00:44:57.479Z",
+  "generated_at": "2026-12-21T06:38:16.833Z",
   "scoring_version": "0.2.0",
   "data_quality": {
     "state": "valid",
@@ -11,10 +11,10 @@
   },
   "created_for": "analyst re-use; no secrets; no raw Auth-Key material",
   "score": {
-    "hat_score": 55,
+    "hat_score": 60,
     "level": "watch",
     "interpretation": {
-      "percentage": 55,
+      "percentage": 60,
       "label": "watch",
       "color": "orange",
       "css": "watch",
@@ -25,17 +25,17 @@
     "confidence": "low",
     "baseline": {
       "status": "active",
-      "points": 68,
+      "points": 69,
       "minimum_days": 14,
-      "mean_hat_score": 59.8,
-      "delta_from_mean": -4.8
+      "mean_hat_score": 59.7,
+      "delta_from_mean": 0.3
     },
     "score_parts": {
       "kev_recent_7d": 100,
       "kev_recent_30d": 100,
       "kev_epss_mean": 23,
-      "threatfox_ioc_current": 10,
-      "threatfox_botnet_c2_36h": 43
+      "threatfox_ioc_current": 26,
+      "threatfox_botnet_c2_36h": 49
     },
     "context_parts": {
       "epss_hot_global": 100,
@@ -51,31 +51,31 @@
     "finding": "reported malware infrastructure indicators; no social-bot or attribution finding",
     "basis": {
       "threshold_percentile": 75,
-      "ioc_current_percentile": 10,
-      "botnet_c2_current_percentile": 43,
-      "ioc_36h_percentile": 7,
-      "botnet_c2_36h_percentile": 43,
-      "ioc_36h_count": 1963,
-      "botnet_c2_36h_count": 997,
+      "ioc_current_percentile": 26,
+      "botnet_c2_current_percentile": 45,
+      "ioc_36h_percentile": 9,
+      "botnet_c2_36h_percentile": 49,
+      "ioc_36h_count": 1996,
+      "botnet_c2_36h_count": 1085,
       "percentile_baselines": {
         "current_ioc_percentile": {
           "source": "valid_local_daily_history",
-          "days": 68,
+          "days": 69,
           "window_hours": 24
         },
         "current_botnet_c2_percentile": {
           "source": "valid_local_daily_history",
-          "days": 68,
+          "days": 69,
           "window_hours": 24
         },
         "trailing_36h_ioc_percentile": {
           "source": "valid_local_daily_history",
-          "days": 68,
+          "days": 69,
           "window_hours": 36
         },
         "trailing_36h_botnet_c2_percentile": {
           "source": "valid_local_daily_history",
-          "days": 68,
+          "days": 69,
           "window_hours": 36
         }
       }
@@ -93,7 +93,7 @@
     "schema": "mard-hat-obscuration-context-v1",
     "level": "low",
     "signals": [
-      "997 botnet/C2-like indicators in the current 36h window",
+      "1085 botnet/C2-like indicators in the current 36h window",
       "partial/degraded source access: threatfox_optional, gdelt_fimi, euvsdisinfo_case_watch, disarm_aligned_taxonomy"
     ],
     "explanation": "This is not proof that botnets or narratives are intentionally hiding maritime events. It marks conditions compatible with information fog or obscuration: elevated botnet/C2 proxy telemetry can support access, spam, amplification or disruption infrastructure, while broad narrative volume can bury or blur maritime/security signals. Source rate-limits or partial fetches can add analytical blind spots.",
@@ -119,13 +119,85 @@
     "maritime_filter": {
       "schema": "mard-hat-maritime-filter-v1",
       "rule": "score only if headline or URL path contains a maritime anchor and a threat/FIMI anchor; Core MARD-Eu also requires a North/Baltic/Northern Europe anchor; Global Maritime Spillover is retained but down-weighted.",
-      "raw_unique_articles": 17,
+      "raw_unique_articles": 23,
       "accepted_articles": 0,
       "core_mard_eu_articles": 0,
       "global_maritime_spillover_articles": 0,
-      "rejected_as_noise_or_broad_context": 17,
+      "rejected_as_noise_or_broad_context": 23,
       "weighted_article_count": 0,
       "rejected_samples": [
+        {
+          "title": "Hot Tamales ( episode # 1694 )",
+          "domain": "waywordradio.org",
+          "reason": "missing_required_maritime_threat_region_combination",
+          "matched": {
+            "maritime": [],
+            "threat_fimi": [],
+            "region": [],
+            "global_spillover": []
+          }
+        },
+        {
+          "title": "Средства ПВО сбили за ночь 164 дрона ВСУ над регионами России",
+          "domain": "vesti.ru",
+          "reason": "missing_required_maritime_threat_region_combination",
+          "matched": {
+            "maritime": [],
+            "threat_fimi": [],
+            "region": [],
+            "global_spillover": []
+          }
+        },
+        {
+          "title": "Ukraine News : Angriffe auf Saporischschja und die Krim - Brücke",
+          "domain": "az-online.de",
+          "reason": "missing_required_maritime_threat_region_combination",
+          "matched": {
+            "maritime": [],
+            "threat_fimi": [
+              "ukraine"
+            ],
+            "region": [],
+            "global_spillover": []
+          }
+        },
+        {
+          "title": "Massiver Angriff : Ukraine attackiert Krim - Brücke offenbar mit mehr als 200 Drohnen und Raketen",
+          "domain": "weltwoche.ch",
+          "reason": "missing_required_maritime_threat_region_combination",
+          "matched": {
+            "maritime": [],
+            "threat_fimi": [
+              "ukraine",
+              "angriff",
+              "drohnen"
+            ],
+            "region": [],
+            "global_spillover": []
+          }
+        },
+        {
+          "title": "Nya misstankarna splittrar Serbien : Väldigt svårt att acceptera",
+          "domain": "aftonbladet.se",
+          "reason": "missing_required_maritime_threat_region_combination",
+          "matched": {
+            "maritime": [],
+            "threat_fimi": [],
+            "region": [],
+            "global_spillover": []
+          }
+        },
+        {
+          "title": "BBC : Anchetatori europeni ajung în Serbia pentru a investiga explozia de la fabrica de muniţii",
+          "domain": "bursa.ro",
+          "reason": "missing_required_maritime_threat_region_combination",
+          "matched": {
+            "maritime": [],
+            "threat_fimi": [],
+            "region": [],
+            "global_spillover": []
+          }
+        },
         {
           "title": "МО РФ : Бойцы « Рубикона » воздушными таранами уничтожили дроны - камикадзе ВСУ",
           "domain": "life.ru",
@@ -154,100 +226,20 @@
             "region": [],
             "global_spillover": []
           }
-        },
-        {
-          "title": "Пассажирам поездов у Крымского моста предложат уехать обратно или направят в ПВР в Анапе",
-          "domain": "interfax.ru",
-          "reason": "missing_required_maritime_threat_region_combination",
-          "matched": {
-            "maritime": [],
-            "threat_fimi": [
-              "russia"
-            ],
-            "region": [],
-            "global_spillover": []
-          }
-        },
-        {
-          "title": "ВС РФ поразили в Черном море три судна с грузом для ВСУ дронами Герань - 4",
-          "domain": "interfax.ru",
-          "reason": "missing_required_maritime_threat_region_combination",
-          "matched": {
-            "maritime": [
-              "судна"
-            ],
-            "threat_fimi": [
-              "russia"
-            ],
-            "region": [],
-            "global_spillover": []
-          }
-        },
-        {
-          "title": "Russia kills 4 in Ukraine as Kyiv attacks Crimea Kerch Bridge with 200 drones and missiles",
-          "domain": "dailyadvance.com",
-          "reason": "missing_required_maritime_threat_region_combination",
-          "matched": {
-            "maritime": [],
-            "threat_fimi": [
-              "attacks",
-              "drones",
-              "russia",
-              "ukraine"
-            ],
-            "region": [],
-            "global_spillover": []
-          }
-        },
-        {
-          "title": "ROUNDUP : Ukraine greift Krim - Brücke mit Drohnen und Raketen an",
-          "domain": "onvista.de",
-          "reason": "missing_required_maritime_threat_region_combination",
-          "matched": {
-            "maritime": [],
-            "threat_fimi": [
-              "ukraine",
-              "drohnen"
-            ],
-            "region": [],
-            "global_spillover": []
-          }
-        },
-        {
-          "title": "Drum - Tidbit - Post Courier",
-          "domain": "postcourier.com.pg",
-          "reason": "missing_required_maritime_threat_region_combination",
-          "matched": {
-            "maritime": [],
-            "threat_fimi": [],
-            "region": [],
-            "global_spillover": []
-          }
-        },
-        {
-          "title": "РЛС Холм впервые продемонстрировали в России – каковы характеристики системы против дронов",
-          "domain": "24tv.ua",
-          "reason": "missing_required_maritime_threat_region_combination",
-          "matched": {
-            "maritime": [],
-            "threat_fimi": [],
-            "region": [],
-            "global_spillover": []
-          }
         }
       ]
     },
     "gdelt_summary": {
       "timespan": "36h",
       "query_count": 3,
-      "article_count": 17,
+      "article_count": 23,
       "unique_articles_raw": null,
       "unique_articles": null,
-      "observed_articles": 17,
+      "observed_articles": 23,
       "sample_limited": false,
       "core_mard_eu_articles": 0,
       "global_maritime_spillover_articles": 0,
-      "rejected_articles": 17,
+      "rejected_articles": 23,
       "weighted_articles": null,
       "historical_percentile": null,
       "top_domains": [],
@@ -270,78 +262,82 @@
   },
   "threatfox_summary": {
     "enabled": true,
-    "ioc_count_1d": 1373,
-    "ioc_count_7d": 14973,
-    "botnet_c2_count_1d": 662,
-    "botnet_c2_count_7d": 9138,
+    "ioc_count_1d": 1468,
+    "ioc_count_7d": 14062,
+    "botnet_c2_count_1d": 691,
+    "botnet_c2_count_7d": 8712,
     "threat_types_1d": [
       {
         "name": "botnet_cc",
-        "count": 625
+        "count": 647
       },
       {
         "name": "payload",
-        "count": 409
+        "count": 429
       },
       {
         "name": "payload_delivery",
-        "count": 339
+        "count": 392
       }
     ],
     "malware_families_1d": [
       {
         "name": "Unknown malware",
-        "count": 529
+        "count": 467
       },
       {
         "name": "Unknown Stealer",
-        "count": 122
+        "count": 135
       },
       {
         "name": "Unknown Loader",
-        "count": 100
+        "count": 125
       },
       {
         "name": "Mirai",
-        "count": 77
+        "count": 94
+      },
+      {
+        "name": "WARDENStealer",
+        "count": 66
+      },
+      {
+        "name": "Vidar",
+        "count": 63
       },
       {
         "name": "ClearFake",
-        "count": 53
+        "count": 52
       },
       {
         "name": "XMRIG",
-        "count": 35
+        "count": 41
       },
       {
         "name": "Raven Stealer",
         "count": 30
       },
       {
-        "name": "AMOS",
-        "count": 27
-      },
-      {
         "name": "Coinminer",
         "count": 27
-      },
-      {
-        "name": "Exile RAT",
-        "count": 24
       }
     ],
     "botnet_families_7d": [
       {
         "name": "Unknown malware",
-        "count": 6199
+        "count": 5780
       },
       {
         "name": "Cobalt Strike",
-        "count": 628
+        "count": 618
       },
       {
         "name": "Vidar",
-        "count": 359
+        "count": 337
+      },
+      {
+        "name": "WARDENStealer",
+        "count": 164
       },
       {
         "name": "Remus",
@@ -349,7 +345,7 @@
       },
       {
         "name": "Mirai",
-        "count": 145
+        "count": 147
       },
       {
         "name": "Remcos",
@@ -357,15 +353,11 @@
       },
       {
         "name": "VShell",
-        "count": 123
+        "count": 124
       },
       {
         "name": "Sliver",
-        "count": 101
-      },
-      {
-        "name": "WARDENStealer",
-        "count": 98
+        "count": 89
       },
       {
         "name": "XMRIG",
@@ -381,31 +373,31 @@
       "days_with_iocs": 0,
       "bot_activity_hours": 36,
       "time_filter_valid": true,
-      "current_36h_ioc_count": 1963,
-      "current_36h_botnet_c2_count": 997,
-      "current_ioc_percentile": 10,
-      "current_botnet_c2_percentile": 43,
-      "trailing_36h_ioc_percentile": 7,
-      "trailing_36h_botnet_c2_percentile": 43,
+      "current_36h_ioc_count": 1996,
+      "current_36h_botnet_c2_count": 1085,
+      "current_ioc_percentile": 26,
+      "current_botnet_c2_percentile": 45,
+      "trailing_36h_ioc_percentile": 9,
+      "trailing_36h_botnet_c2_percentile": 49,
       "percentile_baselines": {
         "current_ioc_percentile": {
           "source": "valid_local_daily_history",
-          "days": 68,
+          "days": 69,
           "window_hours": 24
         },
         "current_botnet_c2_percentile": {
           "source": "valid_local_daily_history",
-          "days": 68,
+          "days": 69,
           "window_hours": 24
         },
         "trailing_36h_ioc_percentile": {
           "source": "valid_local_daily_history",
-          "days": 68,
+          "days": 69,
           "window_hours": 36
         },
         "trailing_36h_botnet_c2_percentile": {
           "source": "valid_local_daily_history",
-          "days": 68,
+          "days": 69,
           "window_hours": 36
         }
       }
@@ -540,14 +532,14 @@
       "source": "threatfox_optional",
       "status": "partial",
       "recent_api_status": "ok",
-      "count": 1373,
-      "count_7d": 14973,
-      "botnet_cc_count": 9138,
+      "count": 1468,
+      "count_7d": 14062,
+      "botnet_cc_count": 8712,
       "historical_export_status": "error",
       "historical_export_count": 0,
       "historical_export_format": null,
-      "hash_1d": "487a2b126eaac8f88eaa111190e43ada18fd818fc60018100412de5ea7816005",
-      "hash_7d": "5a7a736cea6d3ea37e780e6932d05425a049712105d5d8ee15ccf3fca8b566b8",
+      "hash_1d": "47b769027517643af3c8caf677882ac94f230705b404d7a7c940e5e45a85670d",
+      "hash_7d": "862cbb6c70fea9ded213dc0903d5a1f787135ca649329d49a44e8fd81db7a3c7",
       "export_hash": null,
       "export_error": "json:threatfox_full_json_export: HTTP 403 | json:threatfox_full_json_export: HTTP 403 | csv:threatfox_full_csv_export: HTTP 403 | csv:threatfox_full_csv_export: HTTP 403"
     },
@@ -555,16 +547,16 @@
       "source": "gdelt_fimi",
       "status": "partial",
       "count": 0,
-      "raw_count": 17,
+      "raw_count": 23,
       "core_count": 0,
       "global_spillover_count": 0,
-      "rejected_count": 17,
+      "rejected_count": 23,
       "weighted_count": 0,
       "queries": 3,
       "ok_queries": 1,
       "failed_queries": 2,
       "errors": [
-        "gdelt_fimi_1: HTTP 429",
+        "gdelt_fimi_1: request failed (TypeError)",
         "gdelt_fimi_2: HTTP 429"
       ]
     },
@@ -577,8 +569,8 @@
       "failed_queries": 2,
       "method": "gdelt_domain_restricted_artlist",
       "errors": [
-        "euvsdisinfo_case_watch_1: HTTP 429",
-        "euvsdisinfo_case_watch_2: missing ArticleList articles array"
+        "euvsdisinfo_case_watch_1: request failed (TypeError)",
+        "euvsdisinfo_case_watch_2: request failed (TypeError)"
       ]
     },
     {
@@ -596,8 +588,8 @@
     "71 CISA KEV additions in the last 30 days",
     "250 EPSS entries above the configured hot percentile query window (context only)",
     "Mean EPSS of recent KEV items: 0.2281",
-    "1373 ThreatFox IOCs in the last 1 day",
-    "9138 ThreatFox botnet/C2-like indicators in the last 7 days",
+    "1468 ThreatFox IOCs in the last 1 day",
+    "8712 ThreatFox botnet/C2-like indicators in the last 7 days",
     "ThreatFox historical approximation not fully active; conservative fallback scoring is capped and BAB/BWB should be read cautiously",
     "Bot state: BIL — C2 indicators below threshold",
     "Maritime narrative alert: not assessable (not_assessable)",
@@ -611,6 +603,6 @@
     "no_proof_by_itself": true
   },
   "evidence_cards": [
-    "evidence_cards/20261221T004457_open_source_exploit_ioc_botstate_pressure.json"
+    "evidence_cards/20261221T063816_open_source_exploit_ioc_botstate_pressure.json"
   ]
 }
