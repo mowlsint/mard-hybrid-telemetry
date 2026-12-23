@@ -9,7 +9,7 @@
     "source": "first_epss_top",
     "status": "ok",
     "count": 250,
-    "hash": "2ea770cbed6e0f34ff21f6def2196ae0dc68fc647e6db970c26368469609660c"
+    "hash": "032ce7cda9ef5491b4a9a0f728483d210ce883f814bfc25347a13723fe9cf53e"
   },
   {
     "source": "first_epss_kev_enrichment",
@@ -21,33 +21,32 @@
     "source": "threatfox_optional",
     "status": "partial",
     "recent_api_status": "ok",
-    "count": 2018,
-    "count_7d": 14041,
-    "botnet_cc_count": 8959,
+    "count": 2222,
+    "count_7d": 13931,
+    "botnet_cc_count": 8666,
     "historical_export_status": "error",
     "historical_export_count": 0,
     "historical_export_format": null,
-    "hash_1d": "777e9b04abb5a1e6e430eb0f370c2058473fd7744580022675ac34217330ca55",
-    "hash_7d": "6b0b72ca798ed91e3435e9a5b2cc163f399f87d23d6257172cc91f5bbeac1e03",
+    "hash_1d": "a0a3be2b9d0c300689cf15720b96b9afa67ab64c8f4117d5d283c3760e8d32f1",
+    "hash_7d": "39adbaa4be05bbe56e1ba2afa7b1e1ec7ba23f177f0e6224a1089dbc281bb938",
     "export_hash": null,
     "export_error": "json:threatfox_full_json_export: HTTP 403 | json:threatfox_full_json_export: HTTP 403 | csv:threatfox_full_csv_export: HTTP 403 | csv:threatfox_full_csv_export: HTTP 403"
   },
   {
     "source": "gdelt_fimi",
-    "status": "error",
-    "count": 0,
-    "raw_count": 0,
+    "status": "partial",
+    "count": 1,
+    "raw_count": 15,
     "core_count": 0,
-    "global_spillover_count": 0,
-    "rejected_count": 0,
-    "weighted_count": 0,
+    "global_spillover_count": 1,
+    "rejected_count": 14,
+    "weighted_count": 0.4,
     "queries": 3,
-    "ok_queries": 0,
-    "failed_queries": 3,
+    "ok_queries": 1,
+    "failed_queries": 2,
     "errors": [
       "gdelt_fimi_1: HTTP 429",
-      "gdelt_fimi_2: HTTP 429",
-      "gdelt_fimi_3: HTTP 429"
+      "gdelt_fimi_3: request failed (TypeError)"
     ]
   },
   {
@@ -68,8 +67,8 @@
     "status": "partial",
     "derived": true,
     "independent_evidence": false,
-    "count": 0,
+    "count": 1,
     "method": "local_topic_keyword_mapping; no falsehood or TTP finding",
-    "applied_to_articles": 0
+    "applied_to_articles": 1
   }
 ]
