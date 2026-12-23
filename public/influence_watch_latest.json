@@ -1,18 +1,18 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-23T06:52:35.712Z",
+  "generated_at": "2026-12-23T12:51:49.612Z",
   "title": "MARD Influence & Narrative Watch",
-  "level": "elevated",
+  "level": "watch",
   "confidence": "low",
   "data_quality": {
     "state": "best_effort",
-    "successful_sources": 115,
+    "successful_sources": 124,
     "expected_sources": 268,
-    "coverage_ratio": 0.4291044776119403,
+    "coverage_ratio": 0.4626865671641791,
     "platforms": {
       "website": {
         "expected_sources": 131,
-        "successful_sources": 93,
+        "successful_sources": 95,
         "state": "partial_or_best_effort"
       },
       "instagram": {
@@ -32,7 +32,7 @@
       },
       "youtube": {
         "expected_sources": 9,
-        "successful_sources": 2,
+        "successful_sources": 9,
         "state": "partial_or_best_effort"
       },
       "pattern": {
@@ -70,68 +70,30 @@
   "score_integration": false,
   "source_stage": "website_rss_telegram_bluesky_youtube_and_best_effort_x",
   "history": {
-    "total_items": 74100,
-    "current_run_items": 1194,
-    "items_24h": 1092,
-    "items_7d": 7246,
-    "items_28d": 31098,
+    "total_items": 74451,
+    "current_run_items": 1261,
+    "items_24h": 1077,
+    "items_7d": 7185,
+    "items_28d": 30941,
     "timestamp_basis": "published_at_only; website snapshots retained as context",
-    "undated_observations": 7649,
+    "undated_observations": 7688,
     "oldest_item_at": "2026-09-25T05:50:12.000Z",
     "newest_item_at": "2026-12-23T16:00:00.000Z",
     "retained_days": 90,
     "max_items": 100000,
     "max_bytes": 64000000,
-    "actual_bytes": 58922796
+    "actual_bytes": 59192862
   },
   "activity": {
     "active_actors_7d": 45,
-    "provisional_10_per_week_actors": 37,
+    "provisional_10_per_week_actors": 36,
     "final_selection_decisions": 0
   },
   "clusters": {
-    "total": 7,
-    "elevated": 6,
-    "strong": 1,
+    "total": 6,
+    "elevated": 5,
+    "strong": 0,
     "top": [
-      {
-        "cluster_id": "f3a3fb94610d3f99f6f98ef9",
-        "assessment": {
-          "label": "strong_amplification_pattern",
-          "coordination_indicator_score": 88,
-          "confidence": "low_medium",
-          "attribution_grade": false,
-          "automation_finding": false
-        },
-        "counts": {
-          "items": 2,
-          "actors": 2,
-          "endpoints": 2,
-          "unique_content_hashes": 1,
-          "pair_edges": 1
-        },
-        "time": {
-          "start_at": "2026-12-20T12:30:52.000Z",
-          "end_at": "2026-12-20T12:42:16.000Z",
-          "span_minutes": 11
-        },
-        "signals": [
-          "exact_content_hash",
-          "shared_referenced_domain",
-          "within_15_minutes"
-        ],
-        "platforms": {
-          "telegram": 2
-        },
-        "countries": {
-          "RU": 2
-        },
-        "actor_classes": {
-          "milblogger": 2
-        },
-        "shared_domain_count": 4,
-        "restricted_item_count": 0
-      },
       {
         "cluster_id": "7f5671e3d61025e1245acfb5",
         "assessment": {
@@ -321,25 +283,25 @@
         "restricted_item_count": 0
       },
       {
-        "cluster_id": "f5153cd6b5d6846ce4cad88b",
+        "cluster_id": "623c86eeaf7f22466ab3fb43",
         "assessment": {
           "label": "possible_amplification_pattern",
-          "coordination_indicator_score": 48,
+          "coordination_indicator_score": 51,
           "confidence": "low",
           "attribution_grade": false,
           "automation_finding": false
         },
         "counts": {
-          "items": 17,
-          "actors": 3,
-          "endpoints": 3,
+          "items": 18,
+          "actors": 4,
+          "endpoints": 4,
           "unique_content_hashes": 1,
-          "pair_edges": 48
+          "pair_edges": 55
         },
         "time": {
           "start_at": "2026-12-20T20:00:32.000Z",
-          "end_at": "2026-12-23T06:40:12.000Z",
-          "span_minutes": 3520
+          "end_at": "2026-12-23T08:40:01.000Z",
+          "span_minutes": 3639
         },
         "signals": [
           "exact_content_hash",
@@ -347,13 +309,14 @@
           "within_90_minutes"
         ],
         "platforms": {
-          "telegram": 17
+          "telegram": 18
         },
         "countries": {
-          "RU": 17
+          "RU": 18
         },
         "actor_classes": {
-          "milblogger": 17
+          "milblogger": 17,
+          "official_state_source": 1
         },
         "shared_domain_count": 0,
         "restricted_item_count": 0
