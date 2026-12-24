@@ -2,8 +2,8 @@
   {
     "source": "cisa_kev",
     "status": "ok",
-    "count": 1863,
-    "hash": "2c17d8620652379dd0c5bbf42700ec7ab6176e190d50008ec1ad0a8393dc9e5c"
+    "count": 1867,
+    "hash": "a3f9e35384b410faf0a31248ec922163be10495022af76ba2086c2890a20ca4b"
   },
   {
     "source": "first_epss_top",
@@ -14,39 +14,39 @@
   {
     "source": "first_epss_kev_enrichment",
     "status": "ok",
-    "count": 71,
+    "count": 72,
     "coverage_ratio": 1
   },
   {
     "source": "threatfox_optional",
     "status": "partial",
     "recent_api_status": "ok",
-    "count": 2222,
-    "count_7d": 13931,
-    "botnet_cc_count": 8666,
+    "count": 2020,
+    "count_7d": 13929,
+    "botnet_cc_count": 8637,
     "historical_export_status": "error",
     "historical_export_count": 0,
     "historical_export_format": null,
-    "hash_1d": "a0a3be2b9d0c300689cf15720b96b9afa67ab64c8f4117d5d283c3760e8d32f1",
-    "hash_7d": "39adbaa4be05bbe56e1ba2afa7b1e1ec7ba23f177f0e6224a1089dbc281bb938",
+    "hash_1d": "e3136727820c72bbe1255ec579d5474712d0e967d8e48594af6a6b987b413874",
+    "hash_7d": "77faffa92af522e57e55e11cdb5cb3a76af5f462dc51ab3940ca09b657d77e02",
     "export_hash": null,
     "export_error": "json:threatfox_full_json_export: HTTP 403 | json:threatfox_full_json_export: HTTP 403 | csv:threatfox_full_csv_export: HTTP 403 | csv:threatfox_full_csv_export: HTTP 403"
   },
   {
     "source": "gdelt_fimi",
     "status": "partial",
-    "count": 1,
+    "count": 0,
     "raw_count": 15,
     "core_count": 0,
-    "global_spillover_count": 1,
-    "rejected_count": 14,
-    "weighted_count": 0.4,
+    "global_spillover_count": 0,
+    "rejected_count": 15,
+    "weighted_count": 0,
     "queries": 3,
     "ok_queries": 1,
     "failed_queries": 2,
     "errors": [
       "gdelt_fimi_1: HTTP 429",
-      "gdelt_fimi_3: request failed (TypeError)"
+      "gdelt_fimi_3: HTTP 429"
     ]
   },
   {
@@ -58,8 +58,8 @@
     "failed_queries": 2,
     "method": "gdelt_domain_restricted_artlist",
     "errors": [
-      "euvsdisinfo_case_watch_1: missing ArticleList articles array",
-      "euvsdisinfo_case_watch_2: missing ArticleList articles array"
+      "euvsdisinfo_case_watch_1: request failed (TypeError)",
+      "euvsdisinfo_case_watch_2: request failed (TypeError)"
     ]
   },
   {
@@ -67,8 +67,8 @@
     "status": "partial",
     "derived": true,
     "independent_evidence": false,
-    "count": 1,
+    "count": 0,
     "method": "local_topic_keyword_mapping; no falsehood or TTP finding",
-    "applied_to_articles": 1
+    "applied_to_articles": 0
   }
 ]
