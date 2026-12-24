@@ -21,32 +21,33 @@
     "source": "threatfox_optional",
     "status": "partial",
     "recent_api_status": "ok",
-    "count": 2020,
-    "count_7d": 13929,
-    "botnet_cc_count": 8637,
+    "count": 1774,
+    "count_7d": 13838,
+    "botnet_cc_count": 8476,
     "historical_export_status": "error",
     "historical_export_count": 0,
     "historical_export_format": null,
-    "hash_1d": "e3136727820c72bbe1255ec579d5474712d0e967d8e48594af6a6b987b413874",
-    "hash_7d": "77faffa92af522e57e55e11cdb5cb3a76af5f462dc51ab3940ca09b657d77e02",
+    "hash_1d": "f40a95a40d6ed8e57a01514b99f52aaf65e277b84edba067c39aa5be873713b9",
+    "hash_7d": "52f4da180fe07bea513ded8a1cefffd6f6e27b572b50280ab56bf007a8e27921",
     "export_hash": null,
     "export_error": "json:threatfox_full_json_export: HTTP 403 | json:threatfox_full_json_export: HTTP 403 | csv:threatfox_full_csv_export: HTTP 403 | csv:threatfox_full_csv_export: HTTP 403"
   },
   {
     "source": "gdelt_fimi",
-    "status": "partial",
+    "status": "error",
     "count": 0,
-    "raw_count": 15,
+    "raw_count": 0,
     "core_count": 0,
     "global_spillover_count": 0,
-    "rejected_count": 15,
+    "rejected_count": 0,
     "weighted_count": 0,
     "queries": 3,
-    "ok_queries": 1,
-    "failed_queries": 2,
+    "ok_queries": 0,
+    "failed_queries": 3,
     "errors": [
-      "gdelt_fimi_1: HTTP 429",
-      "gdelt_fimi_3: HTTP 429"
+      "gdelt_fimi_1: request failed (TypeError)",
+      "gdelt_fimi_2: request failed (TypeError)",
+      "gdelt_fimi_3: request failed (TypeError)"
     ]
   },
   {
@@ -59,7 +60,7 @@
     "method": "gdelt_domain_restricted_artlist",
     "errors": [
       "euvsdisinfo_case_watch_1: request failed (TypeError)",
-      "euvsdisinfo_case_watch_2: request failed (TypeError)"
+      "euvsdisinfo_case_watch_2: HTTP 429"
     ]
   },
   {
