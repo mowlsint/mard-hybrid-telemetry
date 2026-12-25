@@ -9,42 +9,46 @@
     "source": "first_epss_top",
     "status": "ok",
     "count": 250,
-    "hash": "9138b769eaaf72f7b63dd49a99aa382da8f9470ac746aabf230d073c02abb0c7"
+    "hash": "032ce7cda9ef5491b4a9a0f728483d210ce883f814bfc25347a13723fe9cf53e"
   },
   {
     "source": "first_epss_kev_enrichment",
     "status": "ok",
-    "count": 72,
+    "count": 62,
     "coverage_ratio": 1
   },
   {
     "source": "threatfox_optional",
     "status": "partial",
     "recent_api_status": "ok",
-    "count": 1371,
-    "count_7d": 12584,
-    "botnet_cc_count": 7669,
+    "count": 1599,
+    "count_7d": 11901,
+    "botnet_cc_count": 7435,
     "historical_export_status": "error",
     "historical_export_count": 0,
     "historical_export_format": null,
-    "hash_1d": "0c03e309ad59b370b16f21d928e9077d630c6730427646d64220f317e1c76649",
-    "hash_7d": "90624a7cf9d9850b008145c430faaf8c20ed1603aeb5836e774a7fa8fa5aaf54",
+    "hash_1d": "adfdd525dbb35ce74403579001e237485ba943914d42596263166239f97a9ef7",
+    "hash_7d": "03a6a2cda0f86dcf5ce4c0ab8b275b4366a33bff36eaa790be9127395c828899",
     "export_hash": null,
     "export_error": "json:threatfox_full_json_export: HTTP 403 | json:threatfox_full_json_export: HTTP 403 | csv:threatfox_full_csv_export: HTTP 403 | csv:threatfox_full_csv_export: HTTP 403"
   },
   {
     "source": "gdelt_fimi",
-    "status": "ok",
+    "status": "error",
     "count": 0,
-    "raw_count": 112,
+    "raw_count": 0,
     "core_count": 0,
     "global_spillover_count": 0,
-    "rejected_count": 112,
+    "rejected_count": 0,
     "weighted_count": 0,
     "queries": 3,
-    "ok_queries": 3,
-    "failed_queries": 0,
-    "errors": []
+    "ok_queries": 0,
+    "failed_queries": 3,
+    "errors": [
+      "gdelt_fimi_1: HTTP 429",
+      "gdelt_fimi_2: HTTP 429",
+      "gdelt_fimi_3: HTTP 429"
+    ]
   },
   {
     "source": "euvsdisinfo_case_watch",
