@@ -14,38 +14,39 @@
   {
     "source": "first_epss_kev_enrichment",
     "status": "ok",
-    "count": 62,
+    "count": 59,
     "coverage_ratio": 1
   },
   {
     "source": "threatfox_optional",
     "status": "partial",
     "recent_api_status": "ok",
-    "count": 3327,
-    "count_7d": 13019,
-    "botnet_cc_count": 7767,
+    "count": 4023,
+    "count_7d": 13837,
+    "botnet_cc_count": 8416,
     "historical_export_status": "error",
     "historical_export_count": 0,
     "historical_export_format": null,
-    "hash_1d": "b6bd026d36866b757361ebded40c2c1a3451c1815e0a4e717008bf8035c68596",
-    "hash_7d": "61fa57c9fff6f34e9ffc2f8cafb615fe92a3e9f5c8b8fe49d3fca02045613548",
+    "hash_1d": "c4ccaa914d4e0a50b42abe5439a04a054df2b80a8e214a0c44027dc80a766a25",
+    "hash_7d": "209665b27dddd337c90329ce0c434e152dba4dc87da77133dbff69127f9be1ce",
     "export_hash": null,
     "export_error": "json:threatfox_full_json_export: HTTP 403 | json:threatfox_full_json_export: HTTP 403 | csv:threatfox_full_csv_export: HTTP 403 | csv:threatfox_full_csv_export: HTTP 403"
   },
   {
     "source": "gdelt_fimi",
-    "status": "partial",
+    "status": "error",
     "count": 0,
-    "raw_count": 37,
+    "raw_count": 0,
     "core_count": 0,
     "global_spillover_count": 0,
-    "rejected_count": 37,
+    "rejected_count": 0,
     "weighted_count": 0,
     "queries": 3,
-    "ok_queries": 1,
-    "failed_queries": 2,
+    "ok_queries": 0,
+    "failed_queries": 3,
     "errors": [
-      "gdelt_fimi_1: request failed (TypeError)",
+      "gdelt_fimi_1: HTTP 429",
+      "gdelt_fimi_2: HTTP 429",
       "gdelt_fimi_3: HTTP 429"
     ]
   },
@@ -58,7 +59,7 @@
     "failed_queries": 2,
     "method": "gdelt_domain_restricted_artlist",
     "errors": [
-      "euvsdisinfo_case_watch_1: HTTP 429",
+      "euvsdisinfo_case_watch_1: missing ArticleList articles array",
       "euvsdisinfo_case_watch_2: HTTP 429"
     ]
   },
