@@ -1,6 +1,6 @@
 {
   "schema": "mard-hat-analyst-download-bundle-v1",
-  "generated_at": "2026-12-27T12:26:01.655Z",
+  "generated_at": "2026-12-27T18:22:38.528Z",
   "scoring_version": "0.2.0",
   "data_quality": {
     "state": "valid",
@@ -11,10 +11,10 @@
   },
   "created_for": "analyst re-use; no secrets; no raw Auth-Key material",
   "score": {
-    "hat_score": 65,
+    "hat_score": 64,
     "level": "high",
     "interpretation": {
-      "percentage": 65,
+      "percentage": 64,
       "label": "high",
       "color": "deep orange",
       "css": "high",
@@ -28,13 +28,13 @@
       "points": 75,
       "minimum_days": 14,
       "mean_hat_score": 60.1,
-      "delta_from_mean": 4.9
+      "delta_from_mean": 3.9
     },
     "score_parts": {
       "kev_recent_7d": 75,
       "kev_recent_30d": 100,
       "kev_epss_mean": 24,
-      "threatfox_ioc_current": 65,
+      "threatfox_ioc_current": 60,
       "threatfox_botnet_c2_36h": 65
     },
     "context_parts": {
@@ -44,19 +44,19 @@
   },
   "bot_activity_state": {
     "schema": "mard-hat-c2-state-v2",
-    "primary_code": "BAB",
-    "primary_number": 2,
-    "primary_label": "Current C2 indicator pressure elevated",
+    "primary_code": "BWB",
+    "primary_number": 1,
+    "primary_label": "Recent C2 indicator pressure elevated",
     "confidence": "low",
     "finding": "reported malware infrastructure indicators; no social-bot or attribution finding",
     "basis": {
       "threshold_percentile": 75,
-      "ioc_current_percentile": 95,
-      "botnet_c2_current_percentile": 95,
-      "ioc_36h_percentile": 88,
-      "botnet_c2_36h_percentile": 89,
-      "ioc_36h_count": 4428,
-      "botnet_c2_36h_count": 2425,
+      "ioc_current_percentile": 60,
+      "botnet_c2_current_percentile": 69,
+      "ioc_36h_percentile": 89,
+      "botnet_c2_36h_percentile": 87,
+      "ioc_36h_count": 4571,
+      "botnet_c2_36h_count": 2265,
       "percentile_baselines": {
         "current_ioc_percentile": {
           "source": "valid_local_daily_history",
@@ -93,8 +93,8 @@
     "schema": "mard-hat-obscuration-context-v1",
     "level": "low",
     "signals": [
-      "current bot/IOC proxy telemetry is elevated (BAB)",
-      "2425 botnet/C2-like indicators in the current 36h window",
+      "trailing bot/IOC proxy telemetry was elevated recently (BWB)",
+      "2265 botnet/C2-like indicators in the current 36h window",
       "partial/degraded source access: threatfox_optional, gdelt_fimi, euvsdisinfo_case_watch, disarm_aligned_taxonomy"
     ],
     "explanation": "This is not proof that botnets or narratives are intentionally hiding maritime events. It marks conditions compatible with information fog or obscuration: elevated botnet/C2 proxy telemetry can support access, spam, amplification or disruption infrastructure, while broad narrative volume can bury or blur maritime/security signals. Source rate-limits or partial fetches can add analytical blind spots.",
@@ -120,42 +120,30 @@
     "maritime_filter": {
       "schema": "mard-hat-maritime-filter-v1",
       "rule": "score only if headline or URL path contains a maritime anchor and a threat/FIMI anchor; Core MARD-Eu also requires a North/Baltic/Northern Europe anchor; Global Maritime Spillover is retained but down-weighted.",
-      "raw_unique_articles": 144,
+      "raw_unique_articles": 121,
       "accepted_articles": 0,
       "core_mard_eu_articles": 0,
       "global_maritime_spillover_articles": 0,
-      "rejected_as_noise_or_broad_context": 144,
+      "rejected_as_noise_or_broad_context": 121,
       "weighted_article_count": 0,
       "rejected_samples": [
         {
-          "title": "2026 : अमेरिका का हुआ नए सच से सामना - Naya India - Hindi News , Latest Hindi News , Breaking News , Hindi Samachar",
-          "domain": "nayaindia.com",
-          "reason": "missing_required_maritime_threat_region_combination",
-          "matched": {
-            "maritime": [],
-            "threat_fimi": [],
-            "region": [],
-            "global_spillover": []
-          }
-        },
-        {
-          "title": "Iran president says arrangements made for round - the - clock missile , drone production - Xinhua",
-          "domain": "english.news.cn",
+          "title": "Что , если завтра Киев откажется от НАТО ? Ответ на границе с Финляндией",
+          "domain": "runews24.ru",
           "reason": "missing_required_maritime_threat_region_combination",
           "matched": {
             "maritime": [],
             "threat_fimi": [
-              "drone"
+              "nato",
+              "нато"
             ],
             "region": [],
-            "global_spillover": [
-              "iran"
-            ]
+            "global_spillover": []
           }
         },
         {
-          "title": "Küba , ABDnin tehditlerine Fidel Castronun sözleriyle yanıt verdi : Felaketi değil , direnişi ve zaferi düşünüyoruz",
-          "domain": "evrensel.net",
+          "title": "Словашки правителствен самолет лети към Русия , спекулира се за пътуване на Фицо",
+          "domain": "focus-news.net",
           "reason": "missing_required_maritime_threat_region_combination",
           "matched": {
             "maritime": [],
@@ -165,8 +153,8 @@
           }
         },
         {
-          "title": "Koji je smisao Čupićevog zagrljaja sa Stevandićem ?",
-          "domain": "slobodnaevropa.org",
+          "title": "Stubb brittilehdelle : Näin Putin käyttäytyi lokakuisessa puhelussa",
+          "domain": "is.fi",
           "reason": "missing_required_maritime_threat_region_combination",
           "matched": {
             "maritime": [],
@@ -176,8 +164,8 @@
           }
         },
         {
-          "title": "Serbia votes in presidential election in the wake of deadly factory blasts",
-          "domain": "reflector.com",
+          "title": "What do regime change , arms factory explosion and energy in Serbia have in common",
+          "domain": "weeklyblitz.net",
           "reason": "missing_required_maritime_threat_region_combination",
           "matched": {
             "maritime": [],
@@ -187,8 +175,8 @@
           }
         },
         {
-          "title": "Пресс - секретарь Трампа назвал режим Кубы неустойчивым",
-          "domain": "novosti.ua",
+          "title": "Słowacka opozycja oskarża . Robert Fico znów leci do Moskwy",
+          "domain": "wiadomosci.wp.pl",
           "reason": "missing_required_maritime_threat_region_combination",
           "matched": {
             "maritime": [],
@@ -198,8 +186,8 @@
           }
         },
         {
-          "title": "Serbia votes in presidential election in the wake of deadly factory blasts",
-          "domain": "hngnews.com",
+          "title": "Frontlinje Grønland er tv om verden af i dag , og den er ikke altid et kønt syn",
+          "domain": "kristeligt-dagblad.dk",
           "reason": "missing_required_maritime_threat_region_combination",
           "matched": {
             "maritime": [],
@@ -209,8 +197,19 @@
           }
         },
         {
-          "title": "U . S . boosts military presence near Cuba as speculation over intervention grows",
-          "domain": "heraldglobe.com",
+          "title": "Александр Стубб : вот зачем я позвонил Владимиру Путину ( The Telegraph united kingdom , Великобритания )",
+          "domain": "inosmi.ru",
+          "reason": "missing_required_maritime_threat_region_combination",
+          "matched": {
+            "maritime": [],
+            "threat_fimi": [],
+            "region": [],
+            "global_spillover": []
+          }
+        },
+        {
+          "title": "Top 10 Countries With the Most Snow in Winter 2026 : Japan Leads the World as Record Storms Bury Cities",
+          "domain": "ibtimes.com.au",
           "reason": "missing_required_maritime_threat_region_combination",
           "matched": {
             "maritime": [],
@@ -224,14 +223,14 @@
     "gdelt_summary": {
       "timespan": "36h",
       "query_count": 3,
-      "article_count": 150,
+      "article_count": 121,
       "unique_articles_raw": null,
       "unique_articles": null,
-      "observed_articles": 144,
+      "observed_articles": 121,
       "sample_limited": true,
       "core_mard_eu_articles": 0,
       "global_maritime_spillover_articles": 0,
-      "rejected_articles": 144,
+      "rejected_articles": 121,
       "weighted_articles": null,
       "historical_percentile": 32,
       "top_domains": [],
@@ -254,70 +253,70 @@
   },
   "threatfox_summary": {
     "enabled": true,
-    "ioc_count_1d": 3590,
-    "ioc_count_7d": 13540,
-    "botnet_c2_count_1d": 1895,
-    "botnet_c2_count_7d": 8093,
+    "ioc_count_1d": 2021,
+    "ioc_count_7d": 13729,
+    "botnet_c2_count_1d": 1121,
+    "botnet_c2_count_7d": 8120,
     "threat_types_1d": [
       {
         "name": "botnet_cc",
-        "count": 1884
-      },
-      {
-        "name": "payload_delivery",
-        "count": 1375
+        "count": 1111
       },
       {
         "name": "payload",
-        "count": 331
+        "count": 463
+      },
+      {
+        "name": "payload_delivery",
+        "count": 447
       }
     ],
     "malware_families_1d": [
       {
         "name": "Unknown malware",
-        "count": 3079
-      },
-      {
-        "name": "Mirai",
-        "count": 50
+        "count": 1388
       },
       {
         "name": "Unknown Loader",
-        "count": 44
+        "count": 88
+      },
+      {
+        "name": "Mirai",
+        "count": 72
+      },
+      {
+        "name": "Unknown RAT",
+        "count": 59
+      },
+      {
+        "name": "Mozi",
+        "count": 42
       },
       {
         "name": "ClearFake",
-        "count": 38
+        "count": 40
       },
       {
         "name": "VShell",
         "count": 35
       },
       {
-        "name": "Mozi",
+        "name": "IClickFix",
         "count": 34
       },
       {
-        "name": "Unknown RAT",
-        "count": 30
-      },
-      {
         "name": "NjRAT",
-        "count": 27
+        "count": 26
       },
       {
         "name": "stealler",
         "count": 24
-      },
-      {
-        "name": "Cobalt Strike",
-        "count": 21
       }
     ],
     "botnet_families_7d": [
       {
         "name": "Unknown malware",
-        "count": 6566
+        "count": 6602
       },
       {
         "name": "Vidar",
@@ -325,19 +324,19 @@
       },
       {
         "name": "Cobalt Strike",
-        "count": 124
+        "count": 125
       },
       {
         "name": "Mirai",
-        "count": 104
+        "count": 97
+      },
+      {
+        "name": "VShell",
+        "count": 87
       },
       {
         "name": "WARDENStealer",
         "count": 86
-      },
-      {
-        "name": "VShell",
-        "count": 85
       },
       {
         "name": "Phorpiex",
@@ -348,12 +347,12 @@
         "count": 68
       },
       {
-        "name": "ValleyRAT",
+        "name": "Unknown RAT",
         "count": 65
       },
       {
-        "name": "Unknown RAT",
-        "count": 62
+        "name": "ValleyRAT",
+        "count": 65
       }
     ],
     "historical": {
@@ -365,12 +364,12 @@
       "days_with_iocs": 0,
       "bot_activity_hours": 36,
       "time_filter_valid": true,
-      "current_36h_ioc_count": 4428,
-      "current_36h_botnet_c2_count": 2425,
-      "current_ioc_percentile": 95,
-      "current_botnet_c2_percentile": 95,
-      "trailing_36h_ioc_percentile": 88,
-      "trailing_36h_botnet_c2_percentile": 89,
+      "current_36h_ioc_count": 4571,
+      "current_36h_botnet_c2_count": 2265,
+      "current_ioc_percentile": 60,
+      "current_botnet_c2_percentile": 69,
+      "trailing_36h_ioc_percentile": 89,
+      "trailing_36h_botnet_c2_percentile": 87,
       "percentile_baselines": {
         "current_ioc_percentile": {
           "source": "valid_local_daily_history",
@@ -399,7 +398,7 @@
     "total_kev": 1867,
     "recent_7d": 6,
     "recent_30d": 59,
-    "epss_mean_recent_kev": 0.2446,
+    "epss_mean_recent_kev": 0.2448,
     "epss_enriched_count": 59,
     "epss_enrichment_coverage": 1,
     "top_recent_kev_by_epss": [
@@ -512,7 +511,7 @@
       "source": "first_epss_top",
       "status": "ok",
       "count": 250,
-      "hash": "4cf13791912bbfd70006b7e0bda92b6470b0c67ca6323890a55be1916ab58828"
+      "hash": "81222c2dc19624b7118dafda42c6de1c430d0bb10b8d87b1baf81609c020fcd3"
     },
     {
       "source": "first_epss_kev_enrichment",
@@ -524,14 +523,14 @@
       "source": "threatfox_optional",
       "status": "partial",
       "recent_api_status": "ok",
-      "count": 3590,
-      "count_7d": 13540,
-      "botnet_cc_count": 8093,
+      "count": 2021,
+      "count_7d": 13729,
+      "botnet_cc_count": 8120,
       "historical_export_status": "error",
       "historical_export_count": 0,
       "historical_export_format": null,
-      "hash_1d": "a6d870d39824ee668cd18286b84251014a6e5a4107f6043bb9e1aa8799df02cb",
-      "hash_7d": "77f1fd72c80f0a642d168c930bb0ca26d2243ff2b1c4a692dda20df4181eec4b",
+      "hash_1d": "999586e07070a5d46395fbb4439150c5b04e993c5290968ceb88f117f7f1e9b8",
+      "hash_7d": "3de64b8f16b040e6c41e29115fc181b2157e4169915ebf827f48639dbee8ecee",
       "export_hash": null,
       "export_error": "json:threatfox_full_json_export: HTTP 403 | json:threatfox_full_json_export: HTTP 403 | csv:threatfox_full_csv_export: HTTP 403 | csv:threatfox_full_csv_export: HTTP 403"
     },
@@ -539,16 +538,16 @@
       "source": "gdelt_fimi",
       "status": "partial",
       "count": 0,
-      "raw_count": 144,
+      "raw_count": 121,
       "core_count": 0,
       "global_spillover_count": 0,
-      "rejected_count": 144,
+      "rejected_count": 121,
       "weighted_count": 0,
       "queries": 3,
       "ok_queries": 2,
       "failed_queries": 1,
       "errors": [
-        "gdelt_fimi_1: HTTP 429"
+        "gdelt_fimi_2: HTTP 429"
       ]
     },
     {
@@ -561,7 +560,7 @@
       "method": "gdelt_domain_restricted_artlist",
       "errors": [
         "euvsdisinfo_case_watch_1: HTTP 429",
-        "euvsdisinfo_case_watch_2: HTTP 429"
+        "euvsdisinfo_case_watch_2: missing ArticleList articles array"
       ]
     },
     {
@@ -578,11 +577,11 @@
     "6 CISA KEV additions in the last 7 days",
     "59 CISA KEV additions in the last 30 days",
     "250 EPSS entries above the configured hot percentile query window (context only)",
-    "Mean EPSS of recent KEV items: 0.2446",
-    "3590 ThreatFox IOCs in the last 1 day",
-    "8093 ThreatFox botnet/C2-like indicators in the last 7 days",
+    "Mean EPSS of recent KEV items: 0.2448",
+    "2021 ThreatFox IOCs in the last 1 day",
+    "8120 ThreatFox botnet/C2-like indicators in the last 7 days",
     "ThreatFox historical approximation not fully active; conservative fallback scoring is capped and BAB/BWB should be read cautiously",
-    "Bot state: BAB — Current C2 indicator pressure elevated",
+    "Bot state: BWB — Recent C2 indicator pressure elevated",
     "Maritime narrative alert: not assessable (not_assessable)",
     "FIMI-lite sources degraded or rate-limited; no corroborating source signal detected in this run"
   ],
@@ -594,6 +593,6 @@
     "no_proof_by_itself": true
   },
   "evidence_cards": [
-    "evidence_cards/20261227T122601_open_source_exploit_ioc_botstate_pressure.json"
+    "evidence_cards/20261227T182238_open_source_exploit_ioc_botstate_pressure.json"
   ]
 }
