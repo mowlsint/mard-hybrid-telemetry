@@ -1,6 +1,6 @@
 {
   "schema": "mard-hat-analyst-download-bundle-v1",
-  "generated_at": "2026-12-28T06:40:09.468Z",
+  "generated_at": "2026-12-28T12:28:08.409Z",
   "scoring_version": "0.2.0",
   "data_quality": {
     "state": "valid",
@@ -11,10 +11,10 @@
   },
   "created_for": "analyst re-use; no secrets; no raw Auth-Key material",
   "score": {
-    "hat_score": 57,
+    "hat_score": 53,
     "level": "watch",
     "interpretation": {
-      "percentage": 57,
+      "percentage": 53,
       "label": "watch",
       "color": "orange",
       "css": "watch",
@@ -28,13 +28,13 @@
       "points": 76,
       "minimum_days": 14,
       "mean_hat_score": 60.1,
-      "delta_from_mean": -3.1
+      "delta_from_mean": -7.1
     },
     "score_parts": {
       "kev_recent_7d": 75,
       "kev_recent_30d": 100,
       "kev_epss_mean": 24,
-      "threatfox_ioc_current": 34,
+      "threatfox_ioc_current": 17,
       "threatfox_botnet_c2_36h": 57
     },
     "context_parts": {
@@ -51,11 +51,11 @@
     "finding": "reported malware infrastructure indicators; no social-bot or attribution finding",
     "basis": {
       "threshold_percentile": 75,
-      "ioc_current_percentile": 34,
-      "botnet_c2_current_percentile": 34,
-      "ioc_36h_percentile": 32,
+      "ioc_current_percentile": 17,
+      "botnet_c2_current_percentile": 25,
+      "ioc_36h_percentile": 39,
       "botnet_c2_36h_percentile": 57,
-      "ioc_36h_count": 2517,
+      "ioc_36h_count": 2647,
       "botnet_c2_36h_count": 1396,
       "percentile_baselines": {
         "current_ioc_percentile": {
@@ -104,9 +104,9 @@
     "data_quality": {
       "state": "partial",
       "score_valid": false,
-      "successful_queries": 1,
+      "successful_queries": 2,
       "expected_queries": 5,
-      "coverage_ratio": 0.2,
+      "coverage_ratio": 0.4,
       "sources": {
         "gdelt_fimi": "partial",
         "euvsdisinfo_case_watch": "error"
@@ -119,105 +119,107 @@
     "maritime_filter": {
       "schema": "mard-hat-maritime-filter-v1",
       "rule": "score only if headline or URL path contains a maritime anchor and a threat/FIMI anchor; Core MARD-Eu also requires a North/Baltic/Northern Europe anchor; Global Maritime Spillover is retained but down-weighted.",
-      "raw_unique_articles": 75,
+      "raw_unique_articles": 150,
       "accepted_articles": 0,
       "core_mard_eu_articles": 0,
       "global_maritime_spillover_articles": 0,
-      "rejected_as_noise_or_broad_context": 75,
+      "rejected_as_noise_or_broad_context": 150,
       "weighted_article_count": 0,
       "rejected_samples": [
         {
-          "title": "Генштаб : втрати РФ за добу 1 635 осіб , 460 дронів і 308 одиниць автотехніки",
-          "domain": "facenews.ua",
+          "title": "Dax nur noch leicht im Plus - Geopolitik nimmt an Bedeutung zu",
+          "domain": "finanznachrichten.de",
+          "reason": "missing_required_maritime_threat_region_combination",
+          "matched": {
+            "maritime": [],
+            "threat_fimi": [],
+            "region": [],
+            "global_spillover": []
+          }
+        },
+        {
+          "title": "Polnische Kampfflugzeuge fangen russische Flugzeuge über der Ostsee ab",
+          "domain": "focus.de",
           "reason": "missing_required_maritime_threat_region_combination",
           "matched": {
             "maritime": [],
             "threat_fimi": [
-              "дрон"
+              "russische"
+            ],
+            "region": [
+              "ostsee"
+            ],
+            "global_spillover": []
+          }
+        },
+        {
+          "title": "Getreidepreise von Exporten abhängig : Was Händler 2027 für Weizen und Mais zahlen",
+          "domain": "agrarheute.com",
+          "reason": "missing_required_maritime_threat_region_combination",
+          "matched": {
+            "maritime": [],
+            "threat_fimi": [],
+            "region": [],
+            "global_spillover": []
+          }
+        },
+        {
+          "title": "Новак : Россия не пострадает от отказа Европы от российского газа",
+          "domain": "1prime.ru",
+          "reason": "missing_required_maritime_threat_region_combination",
+          "matched": {
+            "maritime": [],
+            "threat_fimi": [
+              "россия"
             ],
             "region": [],
             "global_spillover": []
           }
         },
         {
-          "title": "Взрывы в России 28 декабря 2026 == – дроны провели массированную атаку на Сочи , Ростов и Невинномиск",
+          "title": "Rus gazýna AB kapýsý kapanýyor",
+          "domain": "aksam.com.tr",
+          "reason": "missing_required_maritime_threat_region_combination",
+          "matched": {
+            "maritime": [],
+            "threat_fimi": [],
+            "region": [],
+            "global_spillover": []
+          }
+        },
+        {
+          "title": "Nato plans AWACS air surveillance over Nordics following missile incursions",
+          "domain": "yle.fi",
+          "reason": "missing_required_maritime_threat_region_combination",
+          "matched": {
+            "maritime": [],
+            "threat_fimi": [
+              "nato"
+            ],
+            "region": [],
+            "global_spillover": []
+          }
+        },
+        {
+          "title": "度假中 ， 仗打了 |美军|古巴|唐纳德 · 特朗普 _ 网易订阅",
+          "domain": "163.com",
+          "reason": "missing_required_maritime_threat_region_combination",
+          "matched": {
+            "maritime": [],
+            "threat_fimi": [],
+            "region": [],
+            "global_spillover": []
+          }
+        },
+        {
+          "title": "Осмелится ли Путин перейти от угроз к нападению на НАТО",
           "domain": "24tv.ua",
           "reason": "missing_required_maritime_threat_region_combination",
           "matched": {
             "maritime": [],
             "threat_fimi": [
-              "дроны"
-            ],
-            "region": [],
-            "global_spillover": []
-          }
-        },
-        {
-          "title": "Trump droht Kuba mit Militär : Vorwurf des Raketenbaus",
-          "domain": "az-online.de",
-          "reason": "missing_required_maritime_threat_region_combination",
-          "matched": {
-            "maritime": [],
-            "threat_fimi": [],
-            "region": [],
-            "global_spillover": []
-          }
-        },
-        {
-          "title": "Nigeria : Edo Woos Investors As NIPOJ Begins Construction of 120mw Power Plant",
-          "domain": "allafrica.com",
-          "reason": "missing_required_maritime_threat_region_combination",
-          "matched": {
-            "maritime": [],
-            "threat_fimi": [],
-            "region": [],
-            "global_spillover": []
-          }
-        },
-        {
-          "title": "Росія готується до диверсій - два танкери помітили над критично важливим кабелем Великої Британії – ZN . ua",
-          "domain": "zn.ua",
-          "reason": "missing_required_maritime_threat_region_combination",
-          "matched": {
-            "maritime": [],
-            "threat_fimi": [],
-            "region": [],
-            "global_spillover": []
-          }
-        },
-        {
-          "title": "Canada is under attack by AI – Brandon Sun",
-          "domain": "brandonsun.com",
-          "reason": "missing_required_maritime_threat_region_combination",
-          "matched": {
-            "maritime": [],
-            "threat_fimi": [
-              "attack"
-            ],
-            "region": [],
-            "global_spillover": []
-          }
-        },
-        {
-          "title": "20 Milliarden : Deutsche Rüstungsexporte erreichen Rekordwert",
-          "domain": "az-online.de",
-          "reason": "missing_required_maritime_threat_region_combination",
-          "matched": {
-            "maritime": [],
-            "threat_fimi": [],
-            "region": [],
-            "global_spillover": []
-          }
-        },
-        {
-          "title": "نئے سال سے قبل روس کے بڑے حملوں کا خدشہ ، زیلنسکی نے یوکرینی عوام کو خبردار کردیا",
-          "domain": "express.pk",
-          "reason": "missing_required_maritime_threat_region_combination",
-          "matched": {
-            "maritime": [],
-            "threat_fimi": [
-              "attacks",
-              "russian"
+              "nato",
+              "нато"
             ],
             "region": [],
             "global_spillover": []
@@ -228,14 +230,14 @@
     "gdelt_summary": {
       "timespan": "36h",
       "query_count": 3,
-      "article_count": 75,
+      "article_count": 150,
       "unique_articles_raw": null,
       "unique_articles": null,
-      "observed_articles": 75,
+      "observed_articles": 150,
       "sample_limited": true,
       "core_mard_eu_articles": 0,
       "global_maritime_spillover_articles": 0,
-      "rejected_articles": 75,
+      "rejected_articles": 150,
       "weighted_articles": null,
       "historical_percentile": 32,
       "top_domains": [],
@@ -258,22 +260,22 @@
   },
   "threatfox_summary": {
     "enabled": true,
-    "ioc_count_1d": 1651,
-    "ioc_count_7d": 13761,
-    "botnet_c2_count_1d": 626,
-    "botnet_c2_count_7d": 8057,
+    "ioc_count_1d": 1426,
+    "ioc_count_7d": 13566,
+    "botnet_c2_count_1d": 532,
+    "botnet_c2_count_7d": 7932,
     "threat_types_1d": [
       {
         "name": "botnet_cc",
-        "count": 613
+        "count": 525
       },
       {
         "name": "payload_delivery",
-        "count": 595
+        "count": 463
       },
       {
         "name": "payload",
-        "count": 439
+        "count": 434
       },
       {
         "name": "cc_skimming",
@@ -283,65 +285,65 @@
     "malware_families_1d": [
       {
         "name": "Unknown malware",
-        "count": 1025
+        "count": 742
       },
       {
         "name": "Mirai",
-        "count": 164
+        "count": 170
+      },
+      {
+        "name": "Vidar",
+        "count": 102
       },
       {
         "name": "Unknown Loader",
-        "count": 101
-      },
-      {
-        "name": "Unknown RAT",
-        "count": 66
-      },
-      {
-        "name": "Mozi",
-        "count": 62
+        "count": 73
       },
       {
         "name": "ClearFake",
-        "count": 45
+        "count": 46
+      },
+      {
+        "name": "Mozi",
+        "count": 44
+      },
+      {
+        "name": "Unknown RAT",
+        "count": 42
       },
       {
         "name": "IClickFix",
         "count": 34
       },
       {
+        "name": "Remcos",
+        "count": 28
+      },
+      {
         "name": "AMOS",
         "count": 27
-      },
-      {
-        "name": "Vidar",
-        "count": 12
-      },
-      {
-        "name": "XMRIG",
-        "count": 10
       }
     ],
     "botnet_families_7d": [
       {
         "name": "Unknown malware",
-        "count": 6673
+        "count": 6520
       },
       {
         "name": "Vidar",
-        "count": 235
+        "count": 314
       },
       {
         "name": "Cobalt Strike",
-        "count": 127
+        "count": 122
       },
       {
         "name": "Mirai",
-        "count": 98
+        "count": 86
       },
       {
         "name": "VShell",
-        "count": 79
+        "count": 76
       },
       {
         "name": "Phorpiex",
@@ -349,19 +351,19 @@
       },
       {
         "name": "ValleyRAT",
-        "count": 69
+        "count": 70
       },
       {
         "name": "Unknown RAT",
-        "count": 67
+        "count": 65
       },
       {
         "name": "PureRAT",
-        "count": 66
+        "count": 60
       },
       {
-        "name": "Remcos",
-        "count": 54
+        "name": "Unknown Loader",
+        "count": 51
       }
     ],
     "historical": {
@@ -373,11 +375,11 @@
       "days_with_iocs": 0,
       "bot_activity_hours": 36,
       "time_filter_valid": true,
-      "current_36h_ioc_count": 2517,
+      "current_36h_ioc_count": 2647,
       "current_36h_botnet_c2_count": 1396,
-      "current_ioc_percentile": 34,
-      "current_botnet_c2_percentile": 34,
-      "trailing_36h_ioc_percentile": 32,
+      "current_ioc_percentile": 17,
+      "current_botnet_c2_percentile": 25,
+      "trailing_36h_ioc_percentile": 39,
       "trailing_36h_botnet_c2_percentile": 57,
       "percentile_baselines": {
         "current_ioc_percentile": {
@@ -532,14 +534,14 @@
       "source": "threatfox_optional",
       "status": "partial",
       "recent_api_status": "ok",
-      "count": 1651,
-      "count_7d": 13761,
-      "botnet_cc_count": 8057,
+      "count": 1426,
+      "count_7d": 13566,
+      "botnet_cc_count": 7932,
       "historical_export_status": "error",
       "historical_export_count": 0,
       "historical_export_format": null,
-      "hash_1d": "d6abf94c587165e1f0c25dcd7471302dd8c470c2d6d45b16b3c6dab970a6b818",
-      "hash_7d": "1074f8f05e479e23966bfd57ba63cf252dcd018430bf01d3b75dc230e7cfebf6",
+      "hash_1d": "d7883b163b1ad495522f91fa2b9ed4b28b3b26d936bf90a7896974e2868e0fa4",
+      "hash_7d": "f9eeb9f9ae79f59100a9d05a0846774b562167b4ea5a3d99d64d0569078cb023",
       "export_hash": null,
       "export_error": "json:threatfox_full_json_export: HTTP 403 | json:threatfox_full_json_export: HTTP 403 | csv:threatfox_full_csv_export: HTTP 403 | csv:threatfox_full_csv_export: HTTP 403"
     },
@@ -547,17 +549,16 @@
       "source": "gdelt_fimi",
       "status": "partial",
       "count": 0,
-      "raw_count": 75,
+      "raw_count": 150,
       "core_count": 0,
       "global_spillover_count": 0,
-      "rejected_count": 75,
+      "rejected_count": 150,
       "weighted_count": 0,
       "queries": 3,
-      "ok_queries": 1,
-      "failed_queries": 2,
+      "ok_queries": 2,
+      "failed_queries": 1,
       "errors": [
-        "gdelt_fimi_1: request failed (TypeError)",
-        "gdelt_fimi_2: HTTP 429"
+        "gdelt_fimi_3: request failed (TypeError)"
       ]
     },
     {
@@ -569,7 +570,7 @@
       "failed_queries": 2,
       "method": "gdelt_domain_restricted_artlist",
       "errors": [
-        "euvsdisinfo_case_watch_1: HTTP 429",
+        "euvsdisinfo_case_watch_1: missing ArticleList articles array",
         "euvsdisinfo_case_watch_2: request failed (TypeError)"
       ]
     },
@@ -588,8 +589,8 @@
     "59 CISA KEV additions in the last 30 days",
     "250 EPSS entries above the configured hot percentile query window (context only)",
     "Mean EPSS of recent KEV items: 0.2448",
-    "1651 ThreatFox IOCs in the last 1 day",
-    "8057 ThreatFox botnet/C2-like indicators in the last 7 days",
+    "1426 ThreatFox IOCs in the last 1 day",
+    "7932 ThreatFox botnet/C2-like indicators in the last 7 days",
     "ThreatFox historical approximation not fully active; conservative fallback scoring is capped and BAB/BWB should be read cautiously",
     "Bot state: BIL — C2 indicators below threshold",
     "Maritime narrative alert: not assessable (not_assessable)",
@@ -603,6 +604,6 @@
     "no_proof_by_itself": true
   },
   "evidence_cards": [
-    "evidence_cards/20261228T064009_open_source_exploit_ioc_botstate_pressure.json"
+    "evidence_cards/20261228T122808_open_source_exploit_ioc_botstate_pressure.json"
   ]
 }
