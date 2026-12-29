@@ -10,37 +10,37 @@
     "threatfox_baseline_limited": true
   },
   "observed_partial_score": null,
-  "generated_at": "2026-12-29T06:31:19.505Z",
+  "generated_at": "2026-12-29T12:26:52.922Z",
   "window_days": 30,
-  "hat_score": 62,
-  "level": "high",
+  "hat_score": 49,
+  "level": "watch",
   "score_interpretation": {
-    "percentage": 62,
-    "label": "high",
-    "color": "deep orange",
-    "css": "high",
-    "meaning": "high contextual pressure",
+    "percentage": 49,
+    "label": "watch",
+    "color": "orange",
+    "css": "watch",
+    "meaning": "watch-level contextual pressure",
     "scale": "0-100 contextual pressure; not probability"
   },
   "confidence": "low",
-  "trend": "stable",
+  "trend": "falling",
   "baseline": {
     "status": "active",
     "points": 77,
     "minimum_days": 14,
     "mean_hat_score": 60,
-    "delta_from_mean": 2
+    "delta_from_mean": -11
   },
   "score_parts": {
     "kev_recent_7d": 88,
     "kev_recent_30d": 100,
     "kev_epss_mean": 23,
-    "threatfox_ioc_current": 51,
-    "threatfox_botnet_c2_36h": 49
+    "threatfox_ioc_current": 8,
+    "threatfox_botnet_c2_36h": 31
   },
   "context_parts": {
     "epss_hot_global": 100,
-    "source_coverage": 58.333333333333336
+    "source_coverage": 66.66666666666666
   },
   "bot_activity_state": {
     "schema": "mard-hat-c2-state-v2",
@@ -51,12 +51,12 @@
     "finding": "reported malware infrastructure indicators; no social-bot or attribution finding",
     "basis": {
       "threshold_percentile": 75,
-      "ioc_current_percentile": 51,
-      "botnet_c2_current_percentile": 61,
-      "ioc_36h_percentile": 30,
-      "botnet_c2_36h_percentile": 49,
-      "ioc_36h_count": 2337,
-      "botnet_c2_36h_count": 1202,
+      "ioc_current_percentile": 8,
+      "botnet_c2_current_percentile": 30,
+      "ioc_36h_percentile": 13,
+      "botnet_c2_36h_percentile": 31,
+      "ioc_36h_count": 2112,
+      "botnet_c2_36h_count": 886,
       "percentile_baselines": {
         "current_ioc_percentile": {
           "source": "valid_local_daily_history",
@@ -283,106 +283,106 @@
     },
     "threatfox": {
       "enabled": true,
-      "ioc_count_1d": 1896,
-      "ioc_count_7d": 13396,
-      "botnet_c2_count_1d": 959,
-      "botnet_c2_count_7d": 7877,
+      "ioc_count_1d": 1339,
+      "ioc_count_7d": 13080,
+      "botnet_c2_count_1d": 592,
+      "botnet_c2_count_7d": 7459,
       "threat_types_1d": [
         {
           "name": "botnet_cc",
-          "count": 937
+          "count": 569
         },
         {
           "name": "payload_delivery",
-          "count": 490
+          "count": 425
         },
         {
           "name": "payload",
-          "count": 464
+          "count": 344
         },
         {
           "name": "cc_skimming",
-          "count": 5
+          "count": 1
         }
       ],
       "malware_families_1d": [
         {
           "name": "Unknown malware",
-          "count": 885
-        },
-        {
-          "name": "Mirai",
-          "count": 187
-        },
-        {
-          "name": "Vidar",
-          "count": 124
-        },
-        {
-          "name": "Unknown Loader",
-          "count": 94
+          "count": 552
         },
         {
           "name": "Mozi",
-          "count": 76
+          "count": 91
+        },
+        {
+          "name": "Unknown Loader",
+          "count": 88
+        },
+        {
+          "name": "Mirai",
+          "count": 66
         },
         {
           "name": "AdaptixC2",
-          "count": 64
+          "count": 65
         },
         {
           "name": "ClearFake",
-          "count": 47
+          "count": 44
         },
         {
-          "name": "Unknown Stealer",
-          "count": 33
+          "name": "Vidar",
+          "count": 44
         },
         {
-          "name": "Remcos",
-          "count": 30
+          "name": "Cobalt Strike",
+          "count": 28
         },
         {
-          "name": "VShell",
-          "count": 21
+          "name": "PureRAT",
+          "count": 27
+        },
+        {
+          "name": "AMOS",
+          "count": 25
         }
       ],
       "botnet_families_7d": [
         {
           "name": "Unknown malware",
-          "count": 6415
+          "count": 5981
         },
         {
           "name": "Vidar",
-          "count": 313
+          "count": 312
         },
         {
           "name": "Cobalt Strike",
-          "count": 117
+          "count": 124
         },
         {
           "name": "AdaptixC2",
-          "count": 97
+          "count": 98
         },
         {
           "name": "Mirai",
           "count": 89
         },
         {
+          "name": "PureRAT",
+          "count": 77
+        },
+        {
           "name": "Phorpiex",
           "count": 75
         },
         {
-          "name": "PureRAT",
-          "count": 75
-        },
-        {
           "name": "VShell",
-          "count": 73
+          "count": 74
         },
         {
           "name": "ValleyRAT",
-          "count": 70
+          "count": 71
         },
         {
           "name": "Unknown RAT",
@@ -398,12 +398,12 @@
         "days_with_iocs": 0,
         "bot_activity_hours": 36,
         "time_filter_valid": true,
-        "current_36h_ioc_count": 2337,
-        "current_36h_botnet_c2_count": 1202,
-        "current_ioc_percentile": 51,
-        "current_botnet_c2_percentile": 61,
-        "trailing_36h_ioc_percentile": 30,
-        "trailing_36h_botnet_c2_percentile": 49,
+        "current_36h_ioc_count": 2112,
+        "current_36h_botnet_c2_count": 886,
+        "current_ioc_percentile": 8,
+        "current_botnet_c2_percentile": 30,
+        "trailing_36h_ioc_percentile": 13,
+        "trailing_36h_botnet_c2_percentile": 31,
         "percentile_baselines": {
           "current_ioc_percentile": {
             "source": "valid_local_daily_history",
@@ -430,69 +430,356 @@
     },
     "optional_abusech": {
       "threatfox_enabled": true,
-      "threatfox_count": 1896,
-      "botnet_cc_count": 7877,
+      "threatfox_count": 1339,
+      "botnet_cc_count": 7459,
       "historical_export_status": "error"
     },
     "fimi_lite": {
       "enabled": true,
-      "status": "unavailable",
+      "status": "partial",
       "score": null,
-      "observed_partial_score": null,
+      "observed_partial_score": 41,
       "data_quality": {
-        "state": "unavailable",
+        "state": "partial",
         "score_valid": false,
-        "successful_queries": 0,
+        "successful_queries": 2,
         "expected_queries": 5,
-        "coverage_ratio": 0,
+        "coverage_ratio": 0.4,
         "sources": {
-          "gdelt_fimi": "error",
+          "gdelt_fimi": "partial",
           "euvsdisinfo_case_watch": "error"
         },
-        "sample_limited": false
+        "sample_limited": true
       },
       "last_successful": null,
       "last_successful_age_hours": null,
       "confidence": "low",
       "mode": "maritime_narrative_pressure; not a disinformation determination",
       "source_state": {
-        "external_ok": false,
+        "external_ok": true,
         "external_errors": true,
-        "source_signal_present": false,
-        "note": "GDELT/EUvsDisinfo source access was degraded or rate-limited and no score-relevant maritime FIMI-lite signal was detected."
+        "source_signal_present": true,
+        "note": "FIMI-lite source state derived from open-source crawl health and score-relevant maritime/FIMI source signals."
       },
       "score_parts": {
-        "gdelt_narrative_pressure": 0,
+        "gdelt_narrative_pressure": 86,
         "euvsdisinfo_case_signal": 0,
-        "disarm_tag_relevance": 0
+        "disarm_tag_relevance": 13
       },
       "maritime_filter": {
         "schema": "mard-hat-maritime-filter-v1",
         "rule": "score only if headline or URL path contains a maritime anchor and a threat/FIMI anchor; Core MARD-Eu also requires a North/Baltic/Northern Europe anchor; Global Maritime Spillover is retained but down-weighted.",
-        "raw_unique_articles": 0,
-        "accepted_articles": 0,
+        "raw_unique_articles": 148,
+        "accepted_articles": 3,
         "core_mard_eu_articles": 0,
-        "global_maritime_spillover_articles": 0,
-        "rejected_as_noise_or_broad_context": 0,
-        "weighted_article_count": 0,
-        "rejected_samples": []
+        "global_maritime_spillover_articles": 3,
+        "rejected_as_noise_or_broad_context": 145,
+        "weighted_article_count": 1.2,
+        "rejected_samples": [
+          {
+            "title": "Естонський важіль кремля : як росія використовує погрози Балтії для тиску на НАТО та примусу України до поступок",
+            "domain": "wz.lviv.ua",
+            "reason": "missing_required_maritime_threat_region_combination",
+            "matched": {
+              "maritime": [],
+              "threat_fimi": [
+                "nato",
+                "нато"
+              ],
+              "region": [],
+              "global_spillover": []
+            }
+          },
+          {
+            "title": "Дисконт на российскую нефть вырос до уровня 2022 года : сколько сегодня стоит Urals",
+            "domain": "unn.ua",
+            "reason": "missing_required_maritime_threat_region_combination",
+            "matched": {
+              "maritime": [],
+              "threat_fimi": [],
+              "region": [],
+              "global_spillover": []
+            }
+          },
+          {
+            "title": "航线在加密 、 签证在扩容 ： 中企出海 路 在变宽 | 问海 _ 东方财富网",
+            "domain": "finance.eastmoney.com",
+            "reason": "missing_required_maritime_threat_region_combination",
+            "matched": {
+              "maritime": [],
+              "threat_fimi": [],
+              "region": [],
+              "global_spillover": []
+            }
+          },
+          {
+            "title": "航线在加密 、 签证在扩容 ： 中企出海 路 在变宽",
+            "domain": "yicai.com",
+            "reason": "missing_required_maritime_threat_region_combination",
+            "matched": {
+              "maritime": [],
+              "threat_fimi": [],
+              "region": [],
+              "global_spillover": []
+            }
+          },
+          {
+            "title": "Нефть поднялась выше $91 после атак на два танкера у берегов Омана",
+            "domain": "pravda.ru",
+            "reason": "missing_required_maritime_threat_region_combination",
+            "matched": {
+              "maritime": [
+                "tankers"
+              ],
+              "threat_fimi": [],
+              "region": [],
+              "global_spillover": []
+            }
+          },
+          {
+            "title": "« Ohne Gespräche mit Putin wird dieser Krieg nicht enden »: Warum Finnlands Präsident Stubb mit dem russischen Präsidenten telefonierte",
+            "domain": "weltwoche.ch",
+            "reason": "missing_required_maritime_threat_region_combination",
+            "matched": {
+              "maritime": [],
+              "threat_fimi": [],
+              "region": [],
+              "global_spillover": []
+            }
+          },
+          {
+            "title": "Aker Solutions secures Åsgard B tie - back FEED contract",
+            "domain": "offshore-technology.com",
+            "reason": "missing_required_maritime_threat_region_combination",
+            "matched": {
+              "maritime": [],
+              "threat_fimi": [],
+              "region": [],
+              "global_spillover": []
+            }
+          },
+          {
+            "title": "Пограничной службе выделено 40 млн евро на приобретение беспилотников и систем противодействия им",
+            "domain": "rus.delfi.lv",
+            "reason": "missing_required_maritime_threat_region_combination",
+            "matched": {
+              "maritime": [],
+              "threat_fimi": [],
+              "region": [
+                "latvia"
+              ],
+              "global_spillover": []
+            }
+          }
+        ]
       },
       "gdelt": {
         "timespan": "36h",
         "query_count": 3,
-        "article_count": 0,
+        "article_count": 150,
         "unique_articles_raw": null,
         "unique_articles": null,
-        "observed_articles": 0,
-        "sample_limited": false,
+        "observed_articles": 148,
+        "sample_limited": true,
         "core_mard_eu_articles": 0,
-        "global_maritime_spillover_articles": 0,
-        "rejected_articles": 0,
+        "global_maritime_spillover_articles": 3,
+        "rejected_articles": 145,
         "weighted_articles": null,
-        "historical_percentile": 32,
-        "top_domains": [],
-        "sample": [],
-        "articles": []
+        "historical_percentile": 86,
+        "top_domains": [
+          {
+            "name": "emirates247.com",
+            "count": 1
+          },
+          {
+            "name": "thefrontierpost.com",
+            "count": 1
+          },
+          {
+            "name": "yahoo.com",
+            "count": 1
+          }
+        ],
+        "sample": [
+          {
+            "title": "Oil prices rise as Hormuz tanker attacks revive supply concern",
+            "url": "https://thefrontierpost.com/oil-prices-rise-as-hormuz-tanker-attacks-revive-supply-concern/",
+            "domain": "thefrontierpost.com",
+            "language": "English",
+            "source_country": "Pakistan",
+            "seen_date": "20261229T110000Z",
+            "query": "(\"Russian-linked ships\" OR \"shadow fleet\" OR tanker OR sanctions OR \"oil tanker\") (NATO OR EU OR piracy OR sabotage OR blockade OR inspection)",
+            "maritime_relevance": {
+              "accepted": true,
+              "classification_basis": "headline_and_url_path_only",
+              "classification": "global_maritime_spillover",
+              "weight": 0.4,
+              "reason": "maritime+threat+global_spillover_anchor",
+              "matched": {
+                "maritime": [
+                  "tanker"
+                ],
+                "threat_fimi": [
+                  "attacks"
+                ],
+                "region": [],
+                "global_spillover": [
+                  "hormuz",
+                  "oil prices"
+                ]
+              }
+            }
+          },
+          {
+            "title": "Iran says no talks with US unless sanctions lifted , naval blockade ended",
+            "url": "https://www.yahoo.com/news/articles/iran-says-no-talks-us-102211908.html",
+            "domain": "yahoo.com",
+            "language": "English",
+            "source_country": "United States",
+            "seen_date": "20261229T101500Z",
+            "query": "(\"Russian-linked ships\" OR \"shadow fleet\" OR tanker OR sanctions OR \"oil tanker\") (NATO OR EU OR piracy OR sabotage OR blockade OR inspection)",
+            "maritime_relevance": {
+              "accepted": true,
+              "classification_basis": "headline_and_url_path_only",
+              "classification": "global_maritime_spillover",
+              "weight": 0.4,
+              "reason": "maritime+threat+global_spillover_anchor",
+              "matched": {
+                "maritime": [
+                  "naval"
+                ],
+                "threat_fimi": [
+                  "sanctions",
+                  "blockade"
+                ],
+                "region": [],
+                "global_spillover": [
+                  "iran",
+                  "naval blockade"
+                ]
+              }
+            }
+          },
+          {
+            "title": "Oil prices rise as Hormuz tanker attacks revive supply concern",
+            "url": "https://www.emirates247.com/business/oil-prices-rise-as-hormuz-tanker-attacks-revive-supply-concern/9337",
+            "domain": "emirates247.com",
+            "language": "English",
+            "source_country": "United Arab Emirates",
+            "seen_date": "20261229T100000Z",
+            "query": "(\"Russian-linked ships\" OR \"shadow fleet\" OR tanker OR sanctions OR \"oil tanker\") (NATO OR EU OR piracy OR sabotage OR blockade OR inspection)",
+            "maritime_relevance": {
+              "accepted": true,
+              "classification_basis": "headline_and_url_path_only",
+              "classification": "global_maritime_spillover",
+              "weight": 0.4,
+              "reason": "maritime+threat+global_spillover_anchor",
+              "matched": {
+                "maritime": [
+                  "tanker"
+                ],
+                "threat_fimi": [
+                  "attacks"
+                ],
+                "region": [],
+                "global_spillover": [
+                  "hormuz",
+                  "oil prices"
+                ]
+              }
+            }
+          }
+        ],
+        "articles": [
+          {
+            "title": "Oil prices rise as Hormuz tanker attacks revive supply concern",
+            "url": "https://thefrontierpost.com/oil-prices-rise-as-hormuz-tanker-attacks-revive-supply-concern/",
+            "domain": "thefrontierpost.com",
+            "language": "English",
+            "source_country": "Pakistan",
+            "seen_date": "20261229T110000Z",
+            "query": "(\"Russian-linked ships\" OR \"shadow fleet\" OR tanker OR sanctions OR \"oil tanker\") (NATO OR EU OR piracy OR sabotage OR blockade OR inspection)",
+            "maritime_relevance": {
+              "accepted": true,
+              "classification_basis": "headline_and_url_path_only",
+              "classification": "global_maritime_spillover",
+              "weight": 0.4,
+              "reason": "maritime+threat+global_spillover_anchor",
+              "matched": {
+                "maritime": [
+                  "tanker"
+                ],
+                "threat_fimi": [
+                  "attacks"
+                ],
+                "region": [],
+                "global_spillover": [
+                  "hormuz",
+                  "oil prices"
+                ]
+              }
+            }
+          },
+          {
+            "title": "Iran says no talks with US unless sanctions lifted , naval blockade ended",
+            "url": "https://www.yahoo.com/news/articles/iran-says-no-talks-us-102211908.html",
+            "domain": "yahoo.com",
+            "language": "English",
+            "source_country": "United States",
+            "seen_date": "20261229T101500Z",
+            "query": "(\"Russian-linked ships\" OR \"shadow fleet\" OR tanker OR sanctions OR \"oil tanker\") (NATO OR EU OR piracy OR sabotage OR blockade OR inspection)",
+            "maritime_relevance": {
+              "accepted": true,
+              "classification_basis": "headline_and_url_path_only",
+              "classification": "global_maritime_spillover",
+              "weight": 0.4,
+              "reason": "maritime+threat+global_spillover_anchor",
+              "matched": {
+                "maritime": [
+                  "naval"
+                ],
+                "threat_fimi": [
+                  "sanctions",
+                  "blockade"
+                ],
+                "region": [],
+                "global_spillover": [
+                  "iran",
+                  "naval blockade"
+                ]
+              }
+            }
+          },
+          {
+            "title": "Oil prices rise as Hormuz tanker attacks revive supply concern",
+            "url": "https://www.emirates247.com/business/oil-prices-rise-as-hormuz-tanker-attacks-revive-supply-concern/9337",
+            "domain": "emirates247.com",
+            "language": "English",
+            "source_country": "United Arab Emirates",
+            "seen_date": "20261229T100000Z",
+            "query": "(\"Russian-linked ships\" OR \"shadow fleet\" OR tanker OR sanctions OR \"oil tanker\") (NATO OR EU OR piracy OR sabotage OR blockade OR inspection)",
+            "maritime_relevance": {
+              "accepted": true,
+              "classification_basis": "headline_and_url_path_only",
+              "classification": "global_maritime_spillover",
+              "weight": 0.4,
+              "reason": "maritime+threat+global_spillover_anchor",
+              "matched": {
+                "maritime": [
+                  "tanker"
+                ],
+                "threat_fimi": [
+                  "attacks"
+                ],
+                "region": [],
+                "global_spillover": [
+                  "hormuz",
+                  "oil prices"
+                ]
+              }
+            }
+          }
+        ]
       },
       "euvsdisinfo": {
         "timespan": "90d",
@@ -504,27 +791,36 @@
       },
       "disarm_aligned": {
         "method": "local transparent keyword mapping; no official DISARM technique IDs claimed",
-        "tag_count": 0,
-        "tags": []
+        "tag_count": 1,
+        "tags": [
+          {
+            "id": "maritime_legal_topics",
+            "label": "Maritime law and sanctions topics",
+            "count": 3,
+            "matched_keywords": [
+              "sanctions",
+              "tanker",
+              "blockade"
+            ]
+          }
+        ]
       },
       "downloads_hint": "See public/downloads/hat_analyst_bundle_latest.json and public/downloads/fimi_maritime_articles_latest.csv for re-use.",
       "source_health": [
         {
           "source": "gdelt_fimi",
-          "status": "error",
-          "count": 0,
-          "raw_count": 0,
+          "status": "partial",
+          "count": 3,
+          "raw_count": 148,
           "core_count": 0,
-          "global_spillover_count": 0,
-          "rejected_count": 0,
-          "weighted_count": 0,
+          "global_spillover_count": 3,
+          "rejected_count": 145,
+          "weighted_count": 1.2,
           "queries": 3,
-          "ok_queries": 0,
-          "failed_queries": 3,
+          "ok_queries": 2,
+          "failed_queries": 1,
           "errors": [
-            "gdelt_fimi_1: request failed (TypeError)",
-            "gdelt_fimi_2: request failed (TypeError)",
-            "gdelt_fimi_3: request failed (TypeError)"
+            "gdelt_fimi_3: HTTP 429"
           ]
         },
         {
@@ -536,8 +832,8 @@
           "failed_queries": 2,
           "method": "gdelt_domain_restricted_artlist",
           "errors": [
-            "euvsdisinfo_case_watch_1: request failed (TypeError)",
-            "euvsdisinfo_case_watch_2: request failed (TypeError)"
+            "euvsdisinfo_case_watch_1: HTTP 429",
+            "euvsdisinfo_case_watch_2: missing ArticleList articles array"
           ]
         },
         {
@@ -545,9 +841,9 @@
           "status": "partial",
           "derived": true,
           "independent_evidence": false,
-          "count": 0,
+          "count": 1,
           "method": "local_topic_keyword_mapping; no falsehood or TTP finding",
-          "applied_to_articles": 0
+          "applied_to_articles": 3
         }
       ],
       "history": {
@@ -562,12 +858,16 @@
     "62 CISA KEV additions in the last 30 days",
     "250 EPSS entries above the configured hot percentile query window (context only)",
     "Mean EPSS of recent KEV items: 0.2341",
-    "1896 ThreatFox IOCs in the last 1 day",
-    "7877 ThreatFox botnet/C2-like indicators in the last 7 days",
+    "1339 ThreatFox IOCs in the last 1 day",
+    "7459 ThreatFox botnet/C2-like indicators in the last 7 days",
     "ThreatFox historical approximation not fully active; conservative fallback scoring is capped and BAB/BWB should be read cautiously",
     "Bot state: BIL — C2 indicators below threshold",
     "Maritime narrative alert: not assessable (not_assessable)",
-    "FIMI-lite sources degraded or rate-limited; no corroborating source signal detected in this run"
+    "Maritime narrative pressure: not assessable (low confidence)",
+    "GDELT maritime/FIMI watch: 0 score-relevant articles in 36h after local maritime filtering",
+    "Maritime filter: 0 Core MARD-Eu, 3 Global Maritime Spillover, 145 rejected as broad/noisy context",
+    "EUvsDisinfo case watch: 0 maritime/FIMI candidate items in 90d",
+    "Narrative topic tags observed: Maritime law and sanctions topics"
   ],
   "source_health": [
     {
@@ -592,33 +892,31 @@
       "source": "threatfox_optional",
       "status": "partial",
       "recent_api_status": "ok",
-      "count": 1896,
-      "count_7d": 13396,
-      "botnet_cc_count": 7877,
+      "count": 1339,
+      "count_7d": 13080,
+      "botnet_cc_count": 7459,
       "historical_export_status": "error",
       "historical_export_count": 0,
       "historical_export_format": null,
-      "hash_1d": "98f3bdd8d3f26c412bd2442baabc8486279dbbe8d8f6f59e3218f714710a017b",
-      "hash_7d": "473bc50240bcb90fc392c8e25102367e1722af4efb5fd2a745f47348996b270e",
+      "hash_1d": "90efdb72f238f7203ab162dfbdaa230a1b9c2331ca84bece17c8244e539212e4",
+      "hash_7d": "73e42c327bde9f622580be24e312085823a0f528e66b6620f3559bfb0ee595ca",
       "export_hash": null,
       "export_error": "json:threatfox_full_json_export: HTTP 403 | json:threatfox_full_json_export: HTTP 403 | csv:threatfox_full_csv_export: HTTP 403 | csv:threatfox_full_csv_export: HTTP 403"
     },
     {
       "source": "gdelt_fimi",
-      "status": "error",
-      "count": 0,
-      "raw_count": 0,
+      "status": "partial",
+      "count": 3,
+      "raw_count": 148,
       "core_count": 0,
-      "global_spillover_count": 0,
-      "rejected_count": 0,
-      "weighted_count": 0,
+      "global_spillover_count": 3,
+      "rejected_count": 145,
+      "weighted_count": 1.2,
       "queries": 3,
-      "ok_queries": 0,
-      "failed_queries": 3,
+      "ok_queries": 2,
+      "failed_queries": 1,
       "errors": [
-        "gdelt_fimi_1: request failed (TypeError)",
-        "gdelt_fimi_2: request failed (TypeError)",
-        "gdelt_fimi_3: request failed (TypeError)"
+        "gdelt_fimi_3: HTTP 429"
       ]
     },
     {
@@ -630,8 +928,8 @@
       "failed_queries": 2,
       "method": "gdelt_domain_restricted_artlist",
       "errors": [
-        "euvsdisinfo_case_watch_1: request failed (TypeError)",
-        "euvsdisinfo_case_watch_2: request failed (TypeError)"
+        "euvsdisinfo_case_watch_1: HTTP 429",
+        "euvsdisinfo_case_watch_2: missing ArticleList articles array"
       ]
     },
     {
@@ -639,9 +937,9 @@
       "status": "partial",
       "derived": true,
       "independent_evidence": false,
-      "count": 0,
+      "count": 1,
       "method": "local_topic_keyword_mapping; no falsehood or TTP finding",
-      "applied_to_articles": 0
+      "applied_to_articles": 3
     }
   ],
   "source_health_map": {
@@ -649,7 +947,7 @@
     "first_epss_top": "ok",
     "first_epss_kev_enrichment": "ok",
     "threatfox_optional": "partial",
-    "gdelt_fimi": "error",
+    "gdelt_fimi": "partial",
     "euvsdisinfo_case_watch": "error",
     "disarm_aligned_taxonomy": "partial"
   },
@@ -678,14 +976,15 @@
     "schema": "mard-hat-obscuration-context-v1",
     "level": "low",
     "signals": [
-      "1202 botnet/C2-like indicators in the current 36h window",
+      "886 botnet/C2-like indicators in the current 36h window",
+      "3 Global Maritime Spillover articles retained with lower weight",
       "partial/degraded source access: threatfox_optional, gdelt_fimi, euvsdisinfo_case_watch, disarm_aligned_taxonomy"
     ],
     "explanation": "This is not proof that botnets or narratives are intentionally hiding maritime events. It marks conditions compatible with information fog or obscuration: elevated botnet/C2 proxy telemetry can support access, spam, amplification or disruption infrastructure, while broad narrative volume can bury or blur maritime/security signals. Source rate-limits or partial fetches can add analytical blind spots.",
     "claim_limit": "Context only. No attribution, no proof of coordination, and no proof of sabotage or disinformation by itself."
   },
   "evidence_cards": [
-    "evidence_cards/20261229T063119_open_source_exploit_ioc_botstate_pressure.json"
+    "evidence_cards/20261229T122652_open_source_exploit_ioc_botstate_pressure.json"
   ],
   "downloads": {
     "analyst_bundle": "downloads/hat_analyst_bundle_latest.json",
