@@ -9,7 +9,7 @@
     "source": "first_epss_top",
     "status": "ok",
     "count": 250,
-    "hash": "86b9a8e38ebe769eaabd4084ef912025582a527ce0d5bfe5ebec275850d1035b"
+    "hash": "586fcd2c3ef9396b2add2274e4203dafdd51da9a740e0e26ad54932997a04b85"
   },
   {
     "source": "first_epss_kev_enrichment",
@@ -21,30 +21,32 @@
     "source": "threatfox_optional",
     "status": "partial",
     "recent_api_status": "ok",
-    "count": 2115,
-    "count_7d": 13130,
-    "botnet_cc_count": 7321,
+    "count": 2558,
+    "count_7d": 13448,
+    "botnet_cc_count": 7578,
     "historical_export_status": "error",
     "historical_export_count": 0,
     "historical_export_format": null,
-    "hash_1d": "1cd635e70d22b3405a18a81ef56eb8b946a084a7b2cabbd9563063221867c925",
-    "hash_7d": "7f1cee35c8fd1ebf442935fc07535a538b64adfe4228fa0cd110ce5c84dd6e54",
+    "hash_1d": "8c6c1cb49e9ac6c527485d63386096f61f86afd4bb7d7f35fbeb864f19e9ec9e",
+    "hash_7d": "80b1bd600bcee44f0d2ac4c73cfeed60c3b648af00f7c777ce5df646f329eecf",
     "export_hash": null,
     "export_error": "json:threatfox_full_json_export: HTTP 403 | json:threatfox_full_json_export: HTTP 403 | csv:threatfox_full_csv_export: HTTP 403 | csv:threatfox_full_csv_export: HTTP 403"
   },
   {
     "source": "gdelt_fimi",
-    "status": "ok",
-    "count": 2,
-    "raw_count": 222,
-    "core_count": 1,
-    "global_spillover_count": 1,
-    "rejected_count": 220,
-    "weighted_count": 1.4,
+    "status": "partial",
+    "count": 0,
+    "raw_count": 148,
+    "core_count": 0,
+    "global_spillover_count": 0,
+    "rejected_count": 148,
+    "weighted_count": 0,
     "queries": 3,
-    "ok_queries": 3,
-    "failed_queries": 0,
-    "errors": []
+    "ok_queries": 2,
+    "failed_queries": 1,
+    "errors": [
+      "gdelt_fimi_1: HTTP 429"
+    ]
   },
   {
     "source": "euvsdisinfo_case_watch",
@@ -64,8 +66,8 @@
     "status": "partial",
     "derived": true,
     "independent_evidence": false,
-    "count": 1,
+    "count": 0,
     "method": "local_topic_keyword_mapping; no falsehood or TTP finding",
-    "applied_to_articles": 2
+    "applied_to_articles": 0
   }
 ]
