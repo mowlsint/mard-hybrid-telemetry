@@ -1,6 +1,6 @@
 {
   "schema": "mard-hat-analyst-download-bundle-v1",
-  "generated_at": "2026-12-30T06:31:12.892Z",
+  "generated_at": "2026-12-30T12:26:55.440Z",
   "scoring_version": "0.2.0",
   "data_quality": {
     "state": "valid",
@@ -11,10 +11,10 @@
   },
   "created_for": "analyst re-use; no secrets; no raw Auth-Key material",
   "score": {
-    "hat_score": 63,
+    "hat_score": 66,
     "level": "high",
     "interpretation": {
-      "percentage": 63,
+      "percentage": 66,
       "label": "high",
       "color": "deep orange",
       "css": "high",
@@ -28,35 +28,35 @@
       "points": 78,
       "minimum_days": 14,
       "mean_hat_score": 60,
-      "delta_from_mean": 3
+      "delta_from_mean": 6
     },
     "score_parts": {
       "kev_recent_7d": 88,
       "kev_recent_30d": 100,
       "kev_epss_mean": 23,
-      "threatfox_ioc_current": 56,
-      "threatfox_botnet_c2_36h": 51
+      "threatfox_ioc_current": 63,
+      "threatfox_botnet_c2_36h": 60
     },
     "context_parts": {
       "epss_hot_global": 100,
-      "source_coverage": 58.333333333333336
+      "source_coverage": 75
     }
   },
   "bot_activity_state": {
     "schema": "mard-hat-c2-state-v2",
-    "primary_code": "BIL",
-    "primary_number": 0,
-    "primary_label": "C2 indicators below threshold",
+    "primary_code": "BAB",
+    "primary_number": 2,
+    "primary_label": "Current C2 indicator pressure elevated",
     "confidence": "low",
     "finding": "reported malware infrastructure indicators; no social-bot or attribution finding",
     "basis": {
       "threshold_percentile": 75,
-      "ioc_current_percentile": 56,
-      "botnet_c2_current_percentile": 65,
-      "ioc_36h_percentile": 24,
-      "botnet_c2_36h_percentile": 51,
-      "ioc_36h_count": 2305,
-      "botnet_c2_36h_count": 1254,
+      "ioc_current_percentile": 63,
+      "botnet_c2_current_percentile": 76,
+      "ioc_36h_percentile": 36,
+      "botnet_c2_36h_percentile": 60,
+      "ioc_36h_count": 2580,
+      "botnet_c2_36h_count": 1456,
       "percentile_baselines": {
         "current_ioc_percentile": {
           "source": "valid_local_daily_history",
@@ -91,10 +91,13 @@
   },
   "obscuration_context": {
     "schema": "mard-hat-obscuration-context-v1",
-    "level": "low",
+    "level": "watch",
     "signals": [
-      "1254 botnet/C2-like indicators in the current 36h window",
-      "partial/degraded source access: threatfox_optional, gdelt_fimi, euvsdisinfo_case_watch, disarm_aligned_taxonomy"
+      "current bot/IOC proxy telemetry is elevated (BAB)",
+      "1456 botnet/C2-like indicators in the current 36h window",
+      "1 score-relevant Core MARD-Eu maritime/FIMI articles",
+      "1 Global Maritime Spillover articles retained with lower weight",
+      "partial/degraded source access: threatfox_optional, euvsdisinfo_case_watch, disarm_aligned_taxonomy"
     ],
     "explanation": "This is not proof that botnets or narratives are intentionally hiding maritime events. It marks conditions compatible with information fog or obscuration: elevated botnet/C2 proxy telemetry can support access, spam, amplification or disruption infrastructure, while broad narrative volume can bury or blur maritime/security signals. Source rate-limits or partial fetches can add analytical blind spots.",
     "claim_limit": "Context only. No attribution, no proof of coordination, and no proof of sabotage or disinformation by itself."
@@ -102,16 +105,16 @@
   "maritime_fimi": {
     "score": null,
     "data_quality": {
-      "state": "unavailable",
+      "state": "partial",
       "score_valid": false,
-      "successful_queries": 0,
+      "successful_queries": 3,
       "expected_queries": 5,
-      "coverage_ratio": 0,
+      "coverage_ratio": 0.6,
       "sources": {
-        "gdelt_fimi": "error",
+        "gdelt_fimi": "ok",
         "euvsdisinfo_case_watch": "error"
       },
-      "sample_limited": false
+      "sample_limited": true
     },
     "last_successful": null,
     "confidence": "low",
@@ -119,30 +122,258 @@
     "maritime_filter": {
       "schema": "mard-hat-maritime-filter-v1",
       "rule": "score only if headline or URL path contains a maritime anchor and a threat/FIMI anchor; Core MARD-Eu also requires a North/Baltic/Northern Europe anchor; Global Maritime Spillover is retained but down-weighted.",
-      "raw_unique_articles": 0,
-      "accepted_articles": 0,
-      "core_mard_eu_articles": 0,
-      "global_maritime_spillover_articles": 0,
-      "rejected_as_noise_or_broad_context": 0,
-      "weighted_article_count": 0,
-      "rejected_samples": []
+      "raw_unique_articles": 222,
+      "accepted_articles": 2,
+      "core_mard_eu_articles": 1,
+      "global_maritime_spillover_articles": 1,
+      "rejected_as_noise_or_broad_context": 220,
+      "weighted_article_count": 1.4,
+      "rejected_samples": [
+        {
+          "title": "Самолёт - разведчик США второй раз за неделю патрулирует у Калининградской области",
+          "domain": "russiatoday.ru",
+          "reason": "missing_required_maritime_threat_region_combination",
+          "matched": {
+            "maritime": [],
+            "threat_fimi": [],
+            "region": [
+              "kaliningrad"
+            ],
+            "global_spillover": []
+          }
+        },
+        {
+          "title": "NATOnun ABD tescilli keşif uçağı Kaliningrad üzerinde bu hafta ikinci kez uçtu",
+          "domain": "haberler.com",
+          "reason": "missing_required_maritime_threat_region_combination",
+          "matched": {
+            "maritime": [],
+            "threat_fimi": [
+              "nato"
+            ],
+            "region": [
+              "kaliningrad"
+            ],
+            "global_spillover": []
+          }
+        },
+        {
+          "title": "Индийское судно может пройти по Севморпути в российский порт в 2027 году",
+          "domain": "vmnews.ru",
+          "reason": "missing_required_maritime_threat_region_combination",
+          "matched": {
+            "maritime": [
+              "port",
+              "судно",
+              "порт"
+            ],
+            "threat_fimi": [
+              "российский"
+            ],
+            "region": [],
+            "global_spillover": []
+          }
+        },
+        {
+          "title": "Погода в Москве и Подмосковье на Новый год 2027 : прогноз на 31 декабря и 1 января",
+          "domain": "regions.ru",
+          "reason": "missing_required_maritime_threat_region_combination",
+          "matched": {
+            "maritime": [],
+            "threat_fimi": [],
+            "region": [],
+            "global_spillover": []
+          }
+        },
+        {
+          "title": "России нужна не только Украина – Путин хочет разрушить НАТО – в ISW раскрыли , что стоит за заявлениями Лаврова",
+          "domain": "obozrevatel.com",
+          "reason": "missing_required_maritime_threat_region_combination",
+          "matched": {
+            "maritime": [],
+            "threat_fimi": [
+              "нато"
+            ],
+            "region": [],
+            "global_spillover": []
+          }
+        },
+        {
+          "title": "SMI auf Kurs für ein starkes Börsenjahr",
+          "domain": "fuw.ch",
+          "reason": "missing_required_maritime_threat_region_combination",
+          "matched": {
+            "maritime": [],
+            "threat_fimi": [],
+            "region": [],
+            "global_spillover": []
+          }
+        },
+        {
+          "title": "航母未动 ， 战争开打 _ 凤凰网",
+          "domain": "news.ifeng.com",
+          "reason": "missing_required_maritime_threat_region_combination",
+          "matched": {
+            "maritime": [],
+            "threat_fimi": [],
+            "region": [],
+            "global_spillover": []
+          }
+        },
+        {
+          "title": "Bilder des Jahres 2026 aus der Bundeswehr",
+          "domain": "bundeswehr.de",
+          "reason": "missing_required_maritime_threat_region_combination",
+          "matched": {
+            "maritime": [],
+            "threat_fimi": [],
+            "region": [],
+            "global_spillover": []
+          }
+        }
+      ]
     },
     "gdelt_summary": {
       "timespan": "36h",
       "query_count": 3,
-      "article_count": 0,
-      "unique_articles_raw": null,
-      "unique_articles": null,
-      "observed_articles": 0,
-      "sample_limited": false,
-      "core_mard_eu_articles": 0,
-      "global_maritime_spillover_articles": 0,
-      "rejected_articles": 0,
-      "weighted_articles": null,
-      "historical_percentile": 32,
-      "top_domains": [],
-      "sample": [],
-      "articles": []
+      "article_count": 225,
+      "unique_articles_raw": 222,
+      "unique_articles": 2,
+      "observed_articles": 222,
+      "sample_limited": true,
+      "core_mard_eu_articles": 1,
+      "global_maritime_spillover_articles": 1,
+      "rejected_articles": 220,
+      "weighted_articles": 1.4,
+      "historical_percentile": 86,
+      "top_domains": [
+        {
+          "name": "berliner-zeitung.de",
+          "count": 1
+        },
+        {
+          "name": "newdelhitimes.com",
+          "count": 1
+        }
+      ],
+      "sample": [
+        {
+          "title": "Lawrow attackiert Deutschland wegen Ukraine - Hilfe und Nord Stream : „ Selbsterniedrigung",
+          "url": "https://www.berliner-zeitung.de:443/article/lawrow-deutschland-nord-stream-pistorius-ukraine-militaerhilfe-10745496",
+          "domain": "berliner-zeitung.de",
+          "language": "German",
+          "source_country": "Germany",
+          "seen_date": "20261230T101500Z",
+          "query": "(\"Baltic Sea\" OR \"North Sea\" OR \"undersea cable\" OR \"submarine cable\" OR \"Nord Stream\" OR Balticconnector) (sabotage OR attack OR Russia OR NATO OR Ukraine OR \"false flag\" OR piracy)",
+          "maritime_relevance": {
+            "accepted": true,
+            "classification_basis": "headline_and_url_path_only",
+            "classification": "core_mard_eu",
+            "weight": 1,
+            "reason": "maritime+threat+regional_anchor",
+            "matched": {
+              "maritime": [
+                "nord stream"
+              ],
+              "threat_fimi": [
+                "ukraine"
+              ],
+              "region": [
+                "deutschland"
+              ],
+              "global_spillover": []
+            }
+          }
+        },
+        {
+          "title": "Indian sailor killed by drone in the Strait of Hormuz",
+          "url": "https://www.newdelhitimes.com/indian-sailor-killed-drone-strait-of-hormuz-mv-ocean-freedom/",
+          "domain": "newdelhitimes.com",
+          "language": "English",
+          "source_country": "United States",
+          "seen_date": "20261230T104500Z",
+          "query": "(\"Russian-linked ships\" OR \"shadow fleet\" OR tanker OR sanctions OR \"oil tanker\") (NATO OR EU OR piracy OR sabotage OR blockade OR inspection)",
+          "maritime_relevance": {
+            "accepted": true,
+            "classification_basis": "headline_and_url_path_only",
+            "classification": "global_maritime_spillover",
+            "weight": 0.4,
+            "reason": "maritime+threat+global_spillover_anchor",
+            "matched": {
+              "maritime": [
+                "strait"
+              ],
+              "threat_fimi": [
+                "drone"
+              ],
+              "region": [],
+              "global_spillover": [
+                "hormuz",
+                "strait"
+              ]
+            }
+          }
+        }
+      ],
+      "articles": [
+        {
+          "title": "Lawrow attackiert Deutschland wegen Ukraine - Hilfe und Nord Stream : „ Selbsterniedrigung",
+          "url": "https://www.berliner-zeitung.de:443/article/lawrow-deutschland-nord-stream-pistorius-ukraine-militaerhilfe-10745496",
+          "domain": "berliner-zeitung.de",
+          "language": "German",
+          "source_country": "Germany",
+          "seen_date": "20261230T101500Z",
+          "query": "(\"Baltic Sea\" OR \"North Sea\" OR \"undersea cable\" OR \"submarine cable\" OR \"Nord Stream\" OR Balticconnector) (sabotage OR attack OR Russia OR NATO OR Ukraine OR \"false flag\" OR piracy)",
+          "maritime_relevance": {
+            "accepted": true,
+            "classification_basis": "headline_and_url_path_only",
+            "classification": "core_mard_eu",
+            "weight": 1,
+            "reason": "maritime+threat+regional_anchor",
+            "matched": {
+              "maritime": [
+                "nord stream"
+              ],
+              "threat_fimi": [
+                "ukraine"
+              ],
+              "region": [
+                "deutschland"
+              ],
+              "global_spillover": []
+            }
+          }
+        },
+        {
+          "title": "Indian sailor killed by drone in the Strait of Hormuz",
+          "url": "https://www.newdelhitimes.com/indian-sailor-killed-drone-strait-of-hormuz-mv-ocean-freedom/",
+          "domain": "newdelhitimes.com",
+          "language": "English",
+          "source_country": "United States",
+          "seen_date": "20261230T104500Z",
+          "query": "(\"Russian-linked ships\" OR \"shadow fleet\" OR tanker OR sanctions OR \"oil tanker\") (NATO OR EU OR piracy OR sabotage OR blockade OR inspection)",
+          "maritime_relevance": {
+            "accepted": true,
+            "classification_basis": "headline_and_url_path_only",
+            "classification": "global_maritime_spillover",
+            "weight": 0.4,
+            "reason": "maritime+threat+global_spillover_anchor",
+            "matched": {
+              "maritime": [
+                "strait"
+              ],
+              "threat_fimi": [
+                "drone"
+              ],
+              "region": [],
+              "global_spillover": [
+                "hormuz",
+                "strait"
+              ]
+            }
+          }
+        }
+      ]
     },
     "euvsdisinfo_summary": {
       "timespan": "90d",
@@ -154,70 +385,79 @@
     },
     "disarm_aligned": {
       "method": "local transparent keyword mapping; no official DISARM technique IDs claimed",
-      "tag_count": 0,
-      "tags": []
+      "tag_count": 1,
+      "tags": [
+        {
+          "id": "attribution_topics",
+          "label": "Attribution and responsibility topics",
+          "count": 1,
+          "matched_keywords": [
+            "ukraine"
+          ]
+        }
+      ]
     }
   },
   "threatfox_summary": {
     "enabled": true,
-    "ioc_count_1d": 1976,
-    "ioc_count_7d": 13288,
-    "botnet_c2_count_1d": 1031,
-    "botnet_c2_count_7d": 7364,
+    "ioc_count_1d": 2115,
+    "ioc_count_7d": 13130,
+    "botnet_c2_count_1d": 1224,
+    "botnet_c2_count_7d": 7321,
     "threat_types_1d": [
       {
         "name": "botnet_cc",
-        "count": 1015
+        "count": 1220
       },
       {
         "name": "payload_delivery",
-        "count": 506
+        "count": 450
       },
       {
         "name": "payload",
-        "count": 447
+        "count": 434
       },
       {
         "name": "cc_skimming",
-        "count": 8
+        "count": 11
       }
     ],
     "malware_families_1d": [
       {
         "name": "Unknown malware",
-        "count": 989
+        "count": 1182
       },
       {
         "name": "Mozi",
-        "count": 144
+        "count": 136
       },
       {
         "name": "Unknown Stealer",
-        "count": 91
-      },
-      {
-        "name": "Mirai",
-        "count": 57
-      },
-      {
-        "name": "Cobalt Strike",
-        "count": 55
-      },
-      {
-        "name": "Vidar",
-        "count": 55
+        "count": 83
       },
       {
         "name": "ClearFake",
-        "count": 53
+        "count": 58
+      },
+      {
+        "name": "Vidar",
+        "count": 54
       },
       {
         "name": "Unknown Loader",
-        "count": 51
+        "count": 52
       },
       {
         "name": "SNOWLIGHT",
         "count": 49
+      },
+      {
+        "name": "Cobalt Strike",
+        "count": 47
+      },
+      {
+        "name": "Mirai",
+        "count": 38
       },
       {
         "name": "SoWaT",
@@ -227,15 +467,15 @@
     "botnet_families_7d": [
       {
         "name": "Unknown malware",
-        "count": 5762
+        "count": 5784
       },
       {
         "name": "Vidar",
-        "count": 315
+        "count": 316
       },
       {
         "name": "Cobalt Strike",
-        "count": 150
+        "count": 152
       },
       {
         "name": "Mirai",
@@ -243,27 +483,27 @@
       },
       {
         "name": "AdaptixC2",
-        "count": 98
+        "count": 95
       },
       {
         "name": "PureRAT",
         "count": 77
       },
       {
+        "name": "VShell",
+        "count": 76
+      },
+      {
         "name": "Phorpiex",
         "count": 75
       },
       {
-        "name": "VShell",
-        "count": 74
-      },
-      {
-        "name": "ValleyRAT",
-        "count": 73
-      },
-      {
         "name": "Sliver",
-        "count": 67
+        "count": 66
+      },
+      {
+        "name": "Unknown Stealer",
+        "count": 56
       }
     ],
     "historical": {
@@ -275,12 +515,12 @@
       "days_with_iocs": 0,
       "bot_activity_hours": 36,
       "time_filter_valid": true,
-      "current_36h_ioc_count": 2305,
-      "current_36h_botnet_c2_count": 1254,
-      "current_ioc_percentile": 56,
-      "current_botnet_c2_percentile": 65,
-      "trailing_36h_ioc_percentile": 24,
-      "trailing_36h_botnet_c2_percentile": 51,
+      "current_36h_ioc_count": 2580,
+      "current_36h_botnet_c2_count": 1456,
+      "current_ioc_percentile": 63,
+      "current_botnet_c2_percentile": 76,
+      "trailing_36h_ioc_percentile": 36,
+      "trailing_36h_botnet_c2_percentile": 60,
       "percentile_baselines": {
         "current_ioc_percentile": {
           "source": "valid_local_daily_history",
@@ -434,34 +674,30 @@
       "source": "threatfox_optional",
       "status": "partial",
       "recent_api_status": "ok",
-      "count": 1976,
-      "count_7d": 13288,
-      "botnet_cc_count": 7364,
+      "count": 2115,
+      "count_7d": 13130,
+      "botnet_cc_count": 7321,
       "historical_export_status": "error",
       "historical_export_count": 0,
       "historical_export_format": null,
-      "hash_1d": "d9995f7a7d0da7faef4f9abc909186a77464e53abc1d82cd853a0c7c26772b9b",
-      "hash_7d": "6614136a7de1cd8f5eaa098b93a8a41e8008b768656cd378d91867919fdf2c2f",
+      "hash_1d": "1cd635e70d22b3405a18a81ef56eb8b946a084a7b2cabbd9563063221867c925",
+      "hash_7d": "7f1cee35c8fd1ebf442935fc07535a538b64adfe4228fa0cd110ce5c84dd6e54",
       "export_hash": null,
       "export_error": "json:threatfox_full_json_export: HTTP 403 | json:threatfox_full_json_export: HTTP 403 | csv:threatfox_full_csv_export: HTTP 403 | csv:threatfox_full_csv_export: HTTP 403"
     },
     {
       "source": "gdelt_fimi",
-      "status": "error",
-      "count": 0,
-      "raw_count": 0,
-      "core_count": 0,
-      "global_spillover_count": 0,
-      "rejected_count": 0,
-      "weighted_count": 0,
+      "status": "ok",
+      "count": 2,
+      "raw_count": 222,
+      "core_count": 1,
+      "global_spillover_count": 1,
+      "rejected_count": 220,
+      "weighted_count": 1.4,
       "queries": 3,
-      "ok_queries": 0,
-      "failed_queries": 3,
-      "errors": [
-        "gdelt_fimi_1: request failed (TypeError)",
-        "gdelt_fimi_2: request failed (TypeError)",
-        "gdelt_fimi_3: request failed (TypeError)"
-      ]
+      "ok_queries": 3,
+      "failed_queries": 0,
+      "errors": []
     },
     {
       "source": "euvsdisinfo_case_watch",
@@ -472,8 +708,8 @@
       "failed_queries": 2,
       "method": "gdelt_domain_restricted_artlist",
       "errors": [
-        "euvsdisinfo_case_watch_1: missing ArticleList articles array",
-        "euvsdisinfo_case_watch_2: request failed (TypeError)"
+        "euvsdisinfo_case_watch_1: HTTP 429",
+        "euvsdisinfo_case_watch_2: HTTP 429"
       ]
     },
     {
@@ -481,9 +717,9 @@
       "status": "partial",
       "derived": true,
       "independent_evidence": false,
-      "count": 0,
+      "count": 1,
       "method": "local_topic_keyword_mapping; no falsehood or TTP finding",
-      "applied_to_articles": 0
+      "applied_to_articles": 2
     }
   ],
   "drivers": [
@@ -491,12 +727,16 @@
     "64 CISA KEV additions in the last 30 days",
     "250 EPSS entries above the configured hot percentile query window (context only)",
     "Mean EPSS of recent KEV items: 0.2328",
-    "1976 ThreatFox IOCs in the last 1 day",
-    "7364 ThreatFox botnet/C2-like indicators in the last 7 days",
+    "2115 ThreatFox IOCs in the last 1 day",
+    "7321 ThreatFox botnet/C2-like indicators in the last 7 days",
     "ThreatFox historical approximation not fully active; conservative fallback scoring is capped and BAB/BWB should be read cautiously",
-    "Bot state: BIL — C2 indicators below threshold",
+    "Bot state: BAB — Current C2 indicator pressure elevated",
     "Maritime narrative alert: not assessable (not_assessable)",
-    "FIMI-lite sources degraded or rate-limited; no corroborating source signal detected in this run"
+    "Maritime narrative pressure: not assessable (low confidence)",
+    "GDELT maritime/FIMI watch: 2 score-relevant articles in 36h after local maritime filtering",
+    "Maritime filter: 1 Core MARD-Eu, 1 Global Maritime Spillover, 220 rejected as broad/noisy context",
+    "EUvsDisinfo case watch: 0 maritime/FIMI candidate items in 90d",
+    "Narrative topic tags observed: Attribution and responsibility topics"
   ],
   "assessment": {
     "label": "open-source cyber/exploit, IOC, bot-state and FIMI-lite telemetry",
@@ -506,6 +746,6 @@
     "no_proof_by_itself": true
   },
   "evidence_cards": [
-    "evidence_cards/20261230T063112_open_source_exploit_ioc_botstate_pressure.json"
+    "evidence_cards/20261230T122655_open_source_exploit_ioc_botstate_pressure.json"
   ]
 }
