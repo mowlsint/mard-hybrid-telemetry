@@ -1,18 +1,18 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-31T06:53:58.862Z",
+  "generated_at": "2026-12-31T12:51:14.144Z",
   "title": "MARD Influence & Narrative Watch",
   "level": "elevated",
   "confidence": "low",
   "data_quality": {
     "state": "best_effort",
-    "successful_sources": 112,
+    "successful_sources": 124,
     "expected_sources": 268,
-    "coverage_ratio": 0.417910447761194,
+    "coverage_ratio": 0.4626865671641791,
     "platforms": {
       "website": {
         "expected_sources": 131,
-        "successful_sources": 91,
+        "successful_sources": 95,
         "state": "partial_or_best_effort"
       },
       "instagram": {
@@ -32,7 +32,7 @@
       },
       "youtube": {
         "expected_sources": 9,
-        "successful_sources": 1,
+        "successful_sources": 9,
         "state": "partial_or_best_effort"
       },
       "pattern": {
@@ -70,19 +70,19 @@
   "score_integration": false,
   "source_stage": "website_rss_telegram_bluesky_youtube_and_best_effort_x",
   "history": {
-    "total_items": 74559,
-    "current_run_items": 1150,
-    "items_24h": 1012,
-    "items_7d": 6351,
-    "items_28d": 29028,
+    "total_items": 74879,
+    "current_run_items": 1295,
+    "items_24h": 1024,
+    "items_7d": 6364,
+    "items_28d": 28943,
     "timestamp_basis": "published_at_only; website snapshots retained as context",
-    "undated_observations": 7866,
+    "undated_observations": 7904,
     "oldest_item_at": "2026-10-06T10:52:31.000Z",
-    "newest_item_at": "2026-12-31T06:53:31.157Z",
+    "newest_item_at": "2026-12-31T12:50:53.917Z",
     "retained_days": 90,
     "max_items": 100000,
     "max_bytes": 64000000,
-    "actual_bytes": 59190399
+    "actual_bytes": 59440934
   },
   "activity": {
     "active_actors_7d": 42,
@@ -91,9 +91,47 @@
   },
   "clusters": {
     "total": 14,
-    "elevated": 9,
-    "strong": 4,
+    "elevated": 7,
+    "strong": 3,
     "top": [
+      {
+        "cluster_id": "5055a1cc79e4169e2fff3083",
+        "assessment": {
+          "label": "strong_amplification_pattern",
+          "coordination_indicator_score": 88,
+          "confidence": "low_medium",
+          "attribution_grade": false,
+          "automation_finding": false
+        },
+        "counts": {
+          "items": 2,
+          "actors": 2,
+          "endpoints": 2,
+          "unique_content_hashes": 1,
+          "pair_edges": 1
+        },
+        "time": {
+          "start_at": "2026-12-31T10:26:16.000Z",
+          "end_at": "2026-12-31T10:32:51.000Z",
+          "span_minutes": 7
+        },
+        "signals": [
+          "exact_content_hash",
+          "shared_referenced_domain",
+          "within_15_minutes"
+        ],
+        "platforms": {
+          "telegram": 2
+        },
+        "countries": {
+          "RU": 2
+        },
+        "actor_classes": {
+          "milblogger": 2
+        },
+        "shared_domain_count": 3,
+        "restricted_item_count": 0
+      },
       {
         "cluster_id": "468b972993b23452291bd634",
         "assessment": {
@@ -157,82 +195,6 @@
           "exact_content_hash",
           "shared_referenced_domain",
           "within_15_minutes"
-        ],
-        "platforms": {
-          "telegram": 2
-        },
-        "countries": {
-          "RU": 2
-        },
-        "actor_classes": {
-          "milblogger": 2
-        },
-        "shared_domain_count": 2,
-        "restricted_item_count": 0
-      },
-      {
-        "cluster_id": "3823358219c8320d4739a6d8",
-        "assessment": {
-          "label": "strong_amplification_pattern",
-          "coordination_indicator_score": 88,
-          "confidence": "low_medium",
-          "attribution_grade": false,
-          "automation_finding": false
-        },
-        "counts": {
-          "items": 2,
-          "actors": 2,
-          "endpoints": 2,
-          "unique_content_hashes": 1,
-          "pair_edges": 1
-        },
-        "time": {
-          "start_at": "2026-12-28T07:53:34.000Z",
-          "end_at": "2026-12-28T08:47:22.000Z",
-          "span_minutes": 54
-        },
-        "signals": [
-          "exact_content_hash",
-          "shared_referenced_domain",
-          "within_90_minutes"
-        ],
-        "platforms": {
-          "telegram": 2
-        },
-        "countries": {
-          "RU": 2
-        },
-        "actor_classes": {
-          "milblogger": 2
-        },
-        "shared_domain_count": 2,
-        "restricted_item_count": 0
-      },
-      {
-        "cluster_id": "a93771344c9d55f671e21288",
-        "assessment": {
-          "label": "strong_amplification_pattern",
-          "coordination_indicator_score": 88,
-          "confidence": "low_medium",
-          "attribution_grade": false,
-          "automation_finding": false
-        },
-        "counts": {
-          "items": 2,
-          "actors": 2,
-          "endpoints": 2,
-          "unique_content_hashes": 1,
-          "pair_edges": 1
-        },
-        "time": {
-          "start_at": "2026-12-28T07:34:22.000Z",
-          "end_at": "2026-12-28T08:47:11.000Z",
-          "span_minutes": 73
-        },
-        "signals": [
-          "exact_content_hash",
-          "shared_referenced_domain",
-          "within_90_minutes"
         ],
         "platforms": {
           "telegram": 2
@@ -359,44 +321,6 @@
         "restricted_item_count": 0
       },
       {
-        "cluster_id": "09871a1f61ba49e6b42ef3e9",
-        "assessment": {
-          "label": "elevated_amplification_pattern",
-          "coordination_indicator_score": 69,
-          "confidence": "low_medium",
-          "attribution_grade": false,
-          "automation_finding": false
-        },
-        "counts": {
-          "items": 2,
-          "actors": 2,
-          "endpoints": 2,
-          "unique_content_hashes": 1,
-          "pair_edges": 1
-        },
-        "time": {
-          "start_at": "2026-12-28T07:19:40.000Z",
-          "end_at": "2026-12-29T06:03:34.000Z",
-          "span_minutes": 1364
-        },
-        "signals": [
-          "exact_content_hash",
-          "shared_referenced_domain"
-        ],
-        "platforms": {
-          "telegram": 2
-        },
-        "countries": {
-          "RU": 2
-        },
-        "actor_classes": {
-          "milblogger": 1,
-          "official_state_source": 1
-        },
-        "shared_domain_count": 3,
-        "restricted_item_count": 0
-      },
-      {
         "cluster_id": "cd0eddfda88b59be74cee99a",
         "assessment": {
           "label": "elevated_amplification_pattern",
@@ -429,6 +353,47 @@
         },
         "actor_classes": {
           "milblogger": 2
+        },
+        "shared_domain_count": 1,
+        "restricted_item_count": 0
+      },
+      {
+        "cluster_id": "12166ce336ba184b35eff0b3",
+        "assessment": {
+          "label": "possible_amplification_pattern",
+          "coordination_indicator_score": 59,
+          "confidence": "low",
+          "attribution_grade": false,
+          "automation_finding": false
+        },
+        "counts": {
+          "items": 3,
+          "actors": 3,
+          "endpoints": 3,
+          "unique_content_hashes": 3,
+          "pair_edges": 2
+        },
+        "time": {
+          "start_at": "2026-12-31T06:47:39.000Z",
+          "end_at": "2026-12-31T11:47:14.000Z",
+          "span_minutes": 300
+        },
+        "signals": [
+          "similar_text",
+          "shared_referenced_domain",
+          "within_90_minutes",
+          "within_6_hours"
+        ],
+        "platforms": {
+          "telegram": 3
+        },
+        "countries": {
+          "RU": 2,
+          "IR": 1
+        },
+        "actor_classes": {
+          "official_state_source": 2,
+          "state_media": 1
         },
         "shared_domain_count": 1,
         "restricted_item_count": 0
@@ -472,43 +437,82 @@
         "restricted_item_count": 0
       },
       {
-        "cluster_id": "c77bf32ac3f98929cfdcd1ae",
+        "cluster_id": "dcd46216d7ff97fc3587400e",
         "assessment": {
           "label": "possible_amplification_pattern",
-          "coordination_indicator_score": 50,
+          "coordination_indicator_score": 56,
           "confidence": "low",
           "attribution_grade": false,
           "automation_finding": false
         },
         "counts": {
-          "items": 15,
-          "actors": 4,
-          "endpoints": 4,
+          "items": 19,
+          "actors": 5,
+          "endpoints": 5,
           "unique_content_hashes": 1,
-          "pair_edges": 39
+          "pair_edges": 61
         },
         "time": {
           "start_at": "2026-12-28T18:15:47.000Z",
-          "end_at": "2026-12-31T05:42:21.000Z",
-          "span_minutes": 3567
+          "end_at": "2026-12-31T11:36:01.000Z",
+          "span_minutes": 3920
         },
         "signals": [
           "exact_content_hash",
-          "within_6_hours",
-          "within_90_minutes"
+          "within_90_minutes",
+          "within_6_hours"
         ],
         "platforms": {
-          "telegram": 15
+          "telegram": 19
         },
         "countries": {
-          "RU": 14,
+          "RU": 18,
           "BY": 1
         },
         "actor_classes": {
-          "milblogger": 13,
+          "milblogger": 17,
           "official_state_source": 2
         },
         "shared_domain_count": 0,
+        "restricted_item_count": 0
+      },
+      {
+        "cluster_id": "4fd8c5437db568ff67045713",
+        "assessment": {
+          "label": "possible_amplification_pattern",
+          "coordination_indicator_score": 51,
+          "confidence": "low",
+          "attribution_grade": false,
+          "automation_finding": false
+        },
+        "counts": {
+          "items": 2,
+          "actors": 2,
+          "endpoints": 2,
+          "unique_content_hashes": 2,
+          "pair_edges": 1
+        },
+        "time": {
+          "start_at": "2026-12-31T09:53:56.000Z",
+          "end_at": "2026-12-31T11:40:30.000Z",
+          "span_minutes": 107
+        },
+        "signals": [
+          "near_duplicate_text",
+          "shared_referenced_domain",
+          "within_6_hours"
+        ],
+        "platforms": {
+          "telegram": 2
+        },
+        "countries": {
+          "RU": 2
+        },
+        "actor_classes": {
+          "milblogger": 1,
+          "official_state_source": 1
+        },
+        "shared_domain_count": 1,
         "restricted_item_count": 0
       },
       {

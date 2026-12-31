@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-31T06:53:58.862Z",
+  "generated_at": "2026-12-31T12:51:14.144Z",
   "mode": "hash_simhash_domain_time_clustering",
   "assessment_limit": "Clusters are analytical indicators of similar or synchronized public content. They are not attribution findings or bot determinations.",
   "parameters": {
@@ -9,15 +9,70 @@
     "maximum_internal_clusters": 400
   },
   "counts": {
-    "analysed_items": 2986,
+    "analysed_items": 2963,
     "clusters": 14,
-    "elevated_clusters": 9,
-    "strong_clusters": 4
+    "elevated_clusters": 7,
+    "strong_clusters": 3
   },
   "clusters": [
     {
+      "cluster_id": "5055a1cc79e4169e2fff3083",
+      "generated_at": "2026-12-31T12:51:14.072Z",
+      "assessment": {
+        "label": "strong_amplification_pattern",
+        "coordination_indicator_score": 88,
+        "confidence": "low_medium",
+        "attribution_grade": false,
+        "automation_finding": false
+      },
+      "counts": {
+        "items": 2,
+        "actors": 2,
+        "endpoints": 2,
+        "unique_content_hashes": 1,
+        "pair_edges": 1
+      },
+      "time": {
+        "start_at": "2026-12-31T10:26:16.000Z",
+        "end_at": "2026-12-31T10:32:51.000Z",
+        "span_minutes": 7
+      },
+      "signals": [
+        "exact_content_hash",
+        "shared_referenced_domain",
+        "within_15_minutes"
+      ],
+      "actor_ids": [
+        "ru_two_majors",
+        "ru_wargonzo"
+      ],
+      "endpoint_ids": [
+        "ru_two_majors__telegram__dva_majors",
+        "ru_wargonzo__telegram__wargonzo"
+      ],
+      "item_ids": [
+        "81bd5734c35d368201da9a6077bb3a97",
+        "5bf50c7d0b47b69cf682ea13b392a3d2"
+      ],
+      "platforms": {
+        "telegram": 2
+      },
+      "countries": {
+        "RU": 2
+      },
+      "actor_classes": {
+        "milblogger": 2
+      },
+      "shared_referenced_domains": {
+        "max.ru": 1,
+        "t.me": 1,
+        "vk.com": 1
+      },
+      "restricted_item_count": 0
+    },
+    {
       "cluster_id": "468b972993b23452291bd634",
-      "generated_at": "2026-12-31T06:53:58.763Z",
+      "generated_at": "2026-12-31T12:51:14.072Z",
       "assessment": {
         "label": "strong_amplification_pattern",
         "coordination_indicator_score": 88,
@@ -74,7 +129,7 @@
     },
     {
       "cluster_id": "6dcd12b51b2c0ccf5127ae37",
-      "generated_at": "2026-12-31T06:53:58.764Z",
+      "generated_at": "2026-12-31T12:51:14.073Z",
       "assessment": {
         "label": "strong_amplification_pattern",
         "coordination_indicator_score": 88,
@@ -127,116 +182,8 @@
       "restricted_item_count": 0
     },
     {
-      "cluster_id": "3823358219c8320d4739a6d8",
-      "generated_at": "2026-12-31T06:53:58.764Z",
-      "assessment": {
-        "label": "strong_amplification_pattern",
-        "coordination_indicator_score": 88,
-        "confidence": "low_medium",
-        "attribution_grade": false,
-        "automation_finding": false
-      },
-      "counts": {
-        "items": 2,
-        "actors": 2,
-        "endpoints": 2,
-        "unique_content_hashes": 1,
-        "pair_edges": 1
-      },
-      "time": {
-        "start_at": "2026-12-28T07:53:34.000Z",
-        "end_at": "2026-12-28T08:47:22.000Z",
-        "span_minutes": 54
-      },
-      "signals": [
-        "exact_content_hash",
-        "shared_referenced_domain",
-        "within_90_minutes"
-      ],
-      "actor_ids": [
-        "ru_two_majors",
-        "ru_rybar"
-      ],
-      "endpoint_ids": [
-        "ru_two_majors__telegram__dva_majors",
-        "ru_rybar__telegram__rybar"
-      ],
-      "item_ids": [
-        "748193d289be55e99e8644b0288e2925",
-        "820f5035ad8d37c6cdc9d3f4139acedf"
-      ],
-      "platforms": {
-        "telegram": 2
-      },
-      "countries": {
-        "RU": 2
-      },
-      "actor_classes": {
-        "milblogger": 2
-      },
-      "shared_referenced_domains": {
-        "qr.nspk.ru": 1,
-        "t.me": 1
-      },
-      "restricted_item_count": 0
-    },
-    {
-      "cluster_id": "a93771344c9d55f671e21288",
-      "generated_at": "2026-12-31T06:53:58.764Z",
-      "assessment": {
-        "label": "strong_amplification_pattern",
-        "coordination_indicator_score": 88,
-        "confidence": "low_medium",
-        "attribution_grade": false,
-        "automation_finding": false
-      },
-      "counts": {
-        "items": 2,
-        "actors": 2,
-        "endpoints": 2,
-        "unique_content_hashes": 1,
-        "pair_edges": 1
-      },
-      "time": {
-        "start_at": "2026-12-28T07:34:22.000Z",
-        "end_at": "2026-12-28T08:47:11.000Z",
-        "span_minutes": 73
-      },
-      "signals": [
-        "exact_content_hash",
-        "shared_referenced_domain",
-        "within_90_minutes"
-      ],
-      "actor_ids": [
-        "ru_two_majors",
-        "ru_rybar"
-      ],
-      "endpoint_ids": [
-        "ru_two_majors__telegram__dva_majors",
-        "ru_rybar__telegram__rybar"
-      ],
-      "item_ids": [
-        "fde4213da89658aa86b27988f326a8ea",
-        "cc4da3a7725ce3051e2c4c6cc4574a29"
-      ],
-      "platforms": {
-        "telegram": 2
-      },
-      "countries": {
-        "RU": 2
-      },
-      "actor_classes": {
-        "milblogger": 2
-      },
-      "shared_referenced_domains": {
-        "qr.nspk.ru": 1,
-        "t.me": 1
-      },
-      "restricted_item_count": 0
-    },
-    {
       "cluster_id": "ef18dbfdc63f7df8246b18ea",
-      "generated_at": "2026-12-31T06:53:58.763Z",
+      "generated_at": "2026-12-31T12:51:14.072Z",
       "assessment": {
         "label": "elevated_amplification_pattern",
         "coordination_indicator_score": 75,
@@ -286,7 +233,7 @@
     },
     {
       "cluster_id": "225a964a8904ab447151c17a",
-      "generated_at": "2026-12-31T06:53:58.763Z",
+      "generated_at": "2026-12-31T12:51:14.072Z",
       "assessment": {
         "label": "elevated_amplification_pattern",
         "coordination_indicator_score": 69,
@@ -341,7 +288,7 @@
     },
     {
       "cluster_id": "eeb083650a628f013eedc02c",
-      "generated_at": "2026-12-31T06:53:58.763Z",
+      "generated_at": "2026-12-31T12:51:14.072Z",
       "assessment": {
         "label": "elevated_amplification_pattern",
         "coordination_indicator_score": 69,
@@ -394,63 +341,8 @@
       "restricted_item_count": 0
     },
     {
-      "cluster_id": "09871a1f61ba49e6b42ef3e9",
-      "generated_at": "2026-12-31T06:53:58.764Z",
-      "assessment": {
-        "label": "elevated_amplification_pattern",
-        "coordination_indicator_score": 69,
-        "confidence": "low_medium",
-        "attribution_grade": false,
-        "automation_finding": false
-      },
-      "counts": {
-        "items": 2,
-        "actors": 2,
-        "endpoints": 2,
-        "unique_content_hashes": 1,
-        "pair_edges": 1
-      },
-      "time": {
-        "start_at": "2026-12-28T07:19:40.000Z",
-        "end_at": "2026-12-29T06:03:34.000Z",
-        "span_minutes": 1364
-      },
-      "signals": [
-        "exact_content_hash",
-        "shared_referenced_domain"
-      ],
-      "actor_ids": [
-        "ru_colonelcassad",
-        "ru_mod"
-      ],
-      "endpoint_ids": [
-        "ru_colonelcassad__telegram__boris_rozhin",
-        "ru_mod__telegram__mod_russia"
-      ],
-      "item_ids": [
-        "30f132ebaf2b074257fb9f32c453d2bc",
-        "11030f7ed0bb2735a7c7be607e2ce11d"
-      ],
-      "platforms": {
-        "telegram": 2
-      },
-      "countries": {
-        "RU": 2
-      },
-      "actor_classes": {
-        "milblogger": 1,
-        "official_state_source": 1
-      },
-      "shared_referenced_domains": {
-        "dzen.ru": 1,
-        "max.ru": 1,
-        "vk.com": 1
-      },
-      "restricted_item_count": 0
-    },
-    {
       "cluster_id": "cd0eddfda88b59be74cee99a",
-      "generated_at": "2026-12-31T06:53:58.763Z",
+      "generated_at": "2026-12-31T12:51:14.072Z",
       "assessment": {
         "label": "elevated_amplification_pattern",
         "coordination_indicator_score": 66,
@@ -501,8 +393,67 @@
       "restricted_item_count": 0
     },
     {
+      "cluster_id": "12166ce336ba184b35eff0b3",
+      "generated_at": "2026-12-31T12:51:14.066Z",
+      "assessment": {
+        "label": "possible_amplification_pattern",
+        "coordination_indicator_score": 59,
+        "confidence": "low",
+        "attribution_grade": false,
+        "automation_finding": false
+      },
+      "counts": {
+        "items": 3,
+        "actors": 3,
+        "endpoints": 3,
+        "unique_content_hashes": 3,
+        "pair_edges": 2
+      },
+      "time": {
+        "start_at": "2026-12-31T06:47:39.000Z",
+        "end_at": "2026-12-31T11:47:14.000Z",
+        "span_minutes": 300
+      },
+      "signals": [
+        "similar_text",
+        "shared_referenced_domain",
+        "within_90_minutes",
+        "within_6_hours"
+      ],
+      "actor_ids": [
+        "ir_irna",
+        "ru_mfa",
+        "ru_mod"
+      ],
+      "endpoint_ids": [
+        "ir_irna__telegram__irna_en",
+        "ru_mfa__telegram__mfarussia",
+        "ru_mod__telegram__mod_russia_en"
+      ],
+      "item_ids": [
+        "e979daf180f84f755e4263a0f46396ac",
+        "2e73ab04096fca7934cd8a54cf2226d6",
+        "ef004aee361076ce503e18587a1d4abf"
+      ],
+      "platforms": {
+        "telegram": 3
+      },
+      "countries": {
+        "RU": 2,
+        "IR": 1
+      },
+      "actor_classes": {
+        "official_state_source": 2,
+        "state_media": 1
+      },
+      "shared_referenced_domains": {
+        "t.me": 2
+      },
+      "restricted_item_count": 0
+    },
+    {
       "cluster_id": "b25b5ddfdfdadc0dcd9d3b76",
-      "generated_at": "2026-12-31T06:53:58.764Z",
+      "generated_at": "2026-12-31T12:51:14.072Z",
       "assessment": {
         "label": "possible_amplification_pattern",
         "coordination_indicator_score": 57,
@@ -552,45 +503,51 @@
       "restricted_item_count": 0
     },
     {
-      "cluster_id": "c77bf32ac3f98929cfdcd1ae",
-      "generated_at": "2026-12-31T06:53:58.763Z",
+      "cluster_id": "dcd46216d7ff97fc3587400e",
+      "generated_at": "2026-12-31T12:51:14.072Z",
       "assessment": {
         "label": "possible_amplification_pattern",
-        "coordination_indicator_score": 50,
+        "coordination_indicator_score": 56,
         "confidence": "low",
         "attribution_grade": false,
         "automation_finding": false
       },
       "counts": {
-        "items": 15,
-        "actors": 4,
-        "endpoints": 4,
+        "items": 19,
+        "actors": 5,
+        "endpoints": 5,
         "unique_content_hashes": 1,
-        "pair_edges": 39
+        "pair_edges": 61
       },
       "time": {
         "start_at": "2026-12-28T18:15:47.000Z",
-        "end_at": "2026-12-31T05:42:21.000Z",
-        "span_minutes": 3567
+        "end_at": "2026-12-31T11:36:01.000Z",
+        "span_minutes": 3920
       },
       "signals": [
         "exact_content_hash",
-        "within_6_hours",
-        "within_90_minutes"
+        "within_90_minutes",
+        "within_6_hours"
       ],
       "actor_ids": [
-        "ru_rybar",
+        "ru_wargonzo",
         "ru_two_majors",
+        "ru_rybar",
         "by_mfa",
         "ru_embassy_germany"
       ],
       "endpoint_ids": [
-        "ru_rybar__telegram__rybar",
+        "ru_wargonzo__telegram__wargonzo",
         "ru_two_majors__telegram__dva_majors",
+        "ru_rybar__telegram__rybar",
         "by_mfa__telegram__belarusmfa",
         "ru_embassy_germany__telegram__rusembdeu"
       ],
       "item_ids": [
+        "47aa752e8ea318b73d938bd7e811e581",
+        "ea6743c3f157bb0b0fcc5cdf986b8338",
+        "e05a9d6d4b5b40b463d1df3e30044ddc",
+        "dd0f7ec5f94bd4597405b370a991d201",
         "ba81050c8187b00889e1a32244f8ce37",
         "996d31941cff011afdc95d68a379c6db",
         "d021609ff7c4a95f2da17f41cbdf9096",
@@ -608,22 +565,76 @@
         "ad365e8840e7f2bf523bd0f663f00fed"
       ],
       "platforms": {
-        "telegram": 15
+        "telegram": 19
       },
       "countries": {
-        "RU": 14,
+        "RU": 18,
         "BY": 1
       },
       "actor_classes": {
-        "milblogger": 13,
+        "milblogger": 17,
         "official_state_source": 2
       },
       "shared_referenced_domains": {},
       "restricted_item_count": 0
     },
     {
+      "cluster_id": "4fd8c5437db568ff67045713",
+      "generated_at": "2026-12-31T12:51:14.067Z",
+      "assessment": {
+        "label": "possible_amplification_pattern",
+        "coordination_indicator_score": 51,
+        "confidence": "low",
+        "attribution_grade": false,
+        "automation_finding": false
+      },
+      "counts": {
+        "items": 2,
+        "actors": 2,
+        "endpoints": 2,
+        "unique_content_hashes": 2,
+        "pair_edges": 1
+      },
+      "time": {
+        "start_at": "2026-12-31T09:53:56.000Z",
+        "end_at": "2026-12-31T11:40:30.000Z",
+        "span_minutes": 107
+      },
+      "signals": [
+        "near_duplicate_text",
+        "shared_referenced_domain",
+        "within_6_hours"
+      ],
+      "actor_ids": [
+        "ru_colonelcassad",
+        "ru_mod"
+      ],
+      "endpoint_ids": [
+        "ru_colonelcassad__telegram__boris_rozhin",
+        "ru_mod__telegram__mod_russia"
+      ],
+      "item_ids": [
+        "7c065a78fce172f6f9772dd4f7c04608",
+        "32ec4a8aa73a5dc6e1f53b88a6a8c0df"
+      ],
+      "platforms": {
+        "telegram": 2
+      },
+      "countries": {
+        "RU": 2
+      },
+      "actor_classes": {
+        "milblogger": 1,
+        "official_state_source": 1
+      },
+      "shared_referenced_domains": {
+        "max.ru": 1
+      },
+      "restricted_item_count": 0
+    },
+    {
       "cluster_id": "ce9d23c5684afc878f1a713e",
-      "generated_at": "2026-12-31T06:53:58.763Z",
+      "generated_at": "2026-12-31T12:51:14.072Z",
       "assessment": {
         "label": "possible_amplification_pattern",
         "coordination_indicator_score": 50,
@@ -674,7 +685,7 @@
     },
     {
       "cluster_id": "2310de1a7f48aafb2829000b",
-      "generated_at": "2026-12-31T06:53:58.756Z",
+      "generated_at": "2026-12-31T12:51:14.072Z",
       "assessment": {
         "label": "possible_amplification_pattern",
         "coordination_indicator_score": 44,
@@ -729,7 +740,7 @@
     },
     {
       "cluster_id": "ab2203589214615a343cb551",
-      "generated_at": "2026-12-31T06:53:58.763Z",
+      "generated_at": "2026-12-31T12:51:14.072Z",
       "assessment": {
         "label": "possible_amplification_pattern",
         "coordination_indicator_score": 42,
