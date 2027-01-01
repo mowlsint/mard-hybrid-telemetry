@@ -1,18 +1,18 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2027-01-01T00:58:57.049Z",
+  "generated_at": "2027-01-01T06:53:47.413Z",
   "title": "MARD Influence & Narrative Watch",
   "level": "elevated",
   "confidence": "low",
   "data_quality": {
     "state": "best_effort",
-    "successful_sources": 122,
+    "successful_sources": 109,
     "expected_sources": 268,
-    "coverage_ratio": 0.4552238805970149,
+    "coverage_ratio": 0.40671641791044777,
     "platforms": {
       "website": {
         "expected_sources": 131,
-        "successful_sources": 93,
+        "successful_sources": 89,
         "state": "partial_or_best_effort"
       },
       "instagram": {
@@ -32,8 +32,8 @@
       },
       "youtube": {
         "expected_sources": 9,
-        "successful_sources": 9,
-        "state": "partial_or_best_effort"
+        "successful_sources": 0,
+        "state": "unavailable"
       },
       "pattern": {
         "expected_sources": 9,
@@ -70,19 +70,19 @@
   "score_integration": false,
   "source_stage": "website_rss_telegram_bluesky_youtube_and_best_effort_x",
   "history": {
-    "total_items": 75399,
-    "current_run_items": 1292,
-    "items_24h": 894,
-    "items_7d": 6381,
-    "items_28d": 28704,
+    "total_items": 75547,
+    "current_run_items": 1100,
+    "items_24h": 849,
+    "items_7d": 6369,
+    "items_28d": 28626,
     "timestamp_basis": "published_at_only; website snapshots retained as context",
-    "undated_observations": 7964,
+    "undated_observations": 7993,
     "oldest_item_at": "2026-10-06T10:52:31.000Z",
-    "newest_item_at": "2027-01-01T00:58:34.230Z",
+    "newest_item_at": "2027-01-01T06:53:31.713Z",
     "retained_days": 90,
     "max_items": 100000,
     "max_bytes": 64000000,
-    "actual_bytes": 59857099
+    "actual_bytes": 59971206
   },
   "activity": {
     "active_actors_7d": 41,
@@ -90,8 +90,8 @@
     "final_selection_decisions": 0
   },
   "clusters": {
-    "total": 15,
-    "elevated": 8,
+    "total": 16,
+    "elevated": 9,
     "strong": 2,
     "top": [
       {
@@ -321,6 +321,44 @@
         "restricted_item_count": 0
       },
       {
+        "cluster_id": "dfdbfe3738d29bfba64ebb62",
+        "assessment": {
+          "label": "elevated_amplification_pattern",
+          "coordination_indicator_score": 66,
+          "confidence": "low_medium",
+          "attribution_grade": false,
+          "automation_finding": false
+        },
+        "counts": {
+          "items": 2,
+          "actors": 2,
+          "endpoints": 2,
+          "unique_content_hashes": 1,
+          "pair_edges": 1
+        },
+        "time": {
+          "start_at": "2026-12-31T06:48:38.000Z",
+          "end_at": "2027-01-01T06:02:06.000Z",
+          "span_minutes": 1393
+        },
+        "signals": [
+          "exact_content_hash",
+          "shared_referenced_domain"
+        ],
+        "platforms": {
+          "telegram": 2
+        },
+        "countries": {
+          "RU": 2
+        },
+        "actor_classes": {
+          "milblogger": 1,
+          "official_state_source": 1
+        },
+        "shared_domain_count": 1,
+        "restricted_item_count": 0
+      },
+      {
         "cluster_id": "b38519f0409508127627e5ed",
         "assessment": {
           "label": "elevated_amplification_pattern",
@@ -434,7 +472,7 @@
         "restricted_item_count": 0
       },
       {
-        "cluster_id": "3bb3edd42379d1dabf859136",
+        "cluster_id": "140f5eae21df2019a899fcdb",
         "assessment": {
           "label": "possible_amplification_pattern",
           "coordination_indicator_score": 56,
@@ -447,12 +485,12 @@
           "actors": 6,
           "endpoints": 6,
           "unique_content_hashes": 1,
-          "pair_edges": 148
+          "pair_edges": 165
         },
         "time": {
-          "start_at": "2026-12-29T03:23:41.000Z",
-          "end_at": "2026-12-31T21:25:34.000Z",
-          "span_minutes": 3962
+          "start_at": "2026-12-29T08:01:17.000Z",
+          "end_at": "2027-01-01T06:02:09.000Z",
+          "span_minutes": 4201
         },
         "signals": [
           "exact_content_hash",
